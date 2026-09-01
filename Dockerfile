@@ -5,21 +5,28 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     HOST=0.0.0.0 \
     PORT=8002 \
-    DEVICE=cpu
+    DEVICE=cpu \
+    CMAKE_ARGS="-DLLAMA_BLAS=OFF"
 
 WORKDIR /app
 
-# System deps
+# System dependencies including C/C++ compiler and build tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        cmake \
+        gcc \
+        g++ \
+        python3-dev \
         ffmpeg \
         libgomp1 \
         curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Python deps
+# Install pre-built CPU wheel for llama-cpp-python and pip dependencies
 COPY backend/requirements.txt ./requirements.txt
-RUN pip install --upgrade pip \
-    && pip install -r requirements.txt
+RUN pip install --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu \
+    && pip install --no-cache-dir -r requirements.txt
 
 # Application code & data
 COPY backend/ ./backend/
