@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-en="Knowledge Base - Krishi Bandhu" data-mr="माहिती केंद्र - कृषी बंधू">Knowledge Base - Krishi Bandhu</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <style>
+        .bg-farming-pattern {
+            background-image: url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h40v40H0V0zm20 20c-5.523 0-10-4.477-10-10S14.477 0 20 0s10 4.477 10 10-4.477 10-10 10zm0 20c-5.523 0-10-4.477-10-10s4.477-10 10-10 10 4.477 10 10-4.477 10-10 10z" fill="%232e7d32" fill-opacity="0.03" fill-rule="evenodd"/></svg>');
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        @media (min-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .bento-wide {
+                grid-column: span 2;
+            }
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(27, 58, 30, 0.1), 0 8px 10px -6px rgba(27, 58, 30, 0.1);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#88d982",
+                        "secondary": "#605e58",
+                        "on-background": "#1a1c1b",
+                        "surface-dim": "#dadad7",
+                        "on-secondary": "#ffffff",
+                        "outline": "#707a6c",
+                        "on-tertiary-fixed": "#341100",
+                        "secondary-container": "#e6e2d9",
+                        "surface-tint": "#1b6d24",
+                        "secondary-fixed-dim": "#cac6be",
+                        "on-secondary-fixed-variant": "#484740",
+                        "tertiary-container": "#ad5523",
+                        "on-primary-container": "#cbffc2",
+                        "secondary-fixed": "#e6e2d9",
+                        "inverse-primary": "#88d982",
+                        "inverse-surface": "#2f312f",
+                        "surface": "#f9f9f6",
+                        "inverse-on-surface": "#f1f1ee",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9f6",
+                        "primary-container": "#2e7d32",
+                        "surface-bright": "#f9f9f6",
+                        "on-surface": "#1a1c1b",
+                        "on-secondary-container": "#66645d",
+                        "on-tertiary-container": "#ffeee7",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#40493d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#a3f69c",
+                        "on-secondary-fixed": "#1c1c16",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-container-low": "#f4f4f1",
+                        "primary": "#0d631b",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "tertiary": "#8e3e0b",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bfcaba",
+                        "surface-container-high": "#e8e8e5",
+                        "surface-container": "#eeeeeb",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e3e0",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-primary-fixed": "#002204",
+                        "surface-container-highest": "#e2e3e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "margin-mobile": "16px",
+                        "sm": "12px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Montserrat"],
+                        "body-lg": ["Noto Sans"],
+                        "headline-sm": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Noto Sans"],
+                        "label-md": ["Noto Sans"],
+                        "body-sm": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container bg-farming-pattern min-h-screen flex flex-col relative">
+    <!-- Floating nature watermarks for organic vibe -->
+    <div class="fixed top-12 left-0 opacity-[0.04] pointer-events-none text-primary z-[-1] select-none">
+        <span class="material-symbols-outlined text-[300px]">psychiatry</span>
+    </div>
+    <div class="fixed bottom-12 right-0 opacity-[0.04] pointer-events-none text-tertiary z-[-1] select-none">
+        <span class="material-symbols-outlined text-[350px]">local_florist</span>
+    </div>
+    <div class="fixed top-1/2 left-1/3 opacity-[0.02] pointer-events-none text-primary-container z-[-1] select-none">
+        <span class="material-symbols-outlined text-[250px]">eco</span>
+    </div>
+
+    <!-- TopNavBar -->
+    <nav class="sticky top-0 bg-primary-container shadow-md flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base z-50">
+        <div class="flex items-center gap-md">
+            <a class="text-headline-md font-headline-md font-bold text-on-primary-container flex items-center gap-2" href="index.html">
+                <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">eco</span>
+                <span data-en="Krishi Bandhu" data-mr="कृषी बंधू">Krishi Bandhu</span>
+            </a>
+            <div class="hidden md:flex items-center gap-gutter ml-md">
+                <a class="font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container hover:bg-primary/10 transition-colors px-3 py-2 rounded-md" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+                <a class="font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container hover:bg-primary/10 transition-colors px-3 py-2 rounded-md" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+                <a class="font-label-md text-label-md text-on-primary-container border-b-2 border-on-primary-container pb-1 px-3 py-2" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+                <a class="font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container hover:bg-primary/10 transition-colors px-3 py-2 rounded-md" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-sm">
+            <button class="lang-switch flex items-center gap-1 font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-full transition-all">
+                <span class="material-symbols-outlined text-sm">language</span>
+                <span>English ⇄ मराठी</span>
+            </button>
+            <a href="chat.html" class="bg-on-primary-container text-primary-container font-label-md text-label-md px-4 py-2 rounded-full font-bold hover:bg-white transition-colors shadow-sm" data-en="Try Now" data-mr="आता पहा">Try Now</a>
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-on-primary-container p-2">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/50 hidden backdrop-blur-sm transition-all duration-300">
+        <div class="fixed top-0 right-0 w-72 h-full bg-background p-6 shadow-2xl flex flex-col gap-6">
+            <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+                <span class="font-headline-sm text-headline-sm text-primary font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined">eco</span>
+                    <span data-en="Menu" data-mr="मेनू">Menu</span>
+                </span>
+                <button id="close-drawer" class="text-on-surface p-1 hover:bg-surface-container rounded-full">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10 font-bold text-primary" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+            </nav>
+            <button class="lang-switch mt-auto bg-primary text-on-primary font-label-md text-label-md px-4 py-3 rounded-full font-bold flex items-center justify-center gap-2 shadow-md">
+                <span class="material-symbols-outlined text-sm">language</span>
+                <span>English ⇄ मराठी</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-grow px-margin-mobile md:px-margin-desktop pb-xl">
+        <!-- Header Section -->
+        <header class="mb-xl text-center max-w-3xl mx-auto pt-lg">
+            <div class="flex justify-center items-center gap-2 text-primary mb-2">
+                <span class="material-symbols-outlined text-3xl">psychiatry</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                <span class="material-symbols-outlined text-3xl">spa</span>
+            </div>
+            <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-sm flex items-center justify-center gap-2">
+                <span data-en="Onion Farming Knowledge Base" data-mr="कांदा शेती माहिती केंद्र">Onion Farming Knowledge Base</span>
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant" data-en="Expert guidance and traditional wisdom for every stage of your onion crop, from seed to market." data-mr="बियाण्यापासून ते थेट बाजारापर्यंत तुमच्या कांदा पिकाच्या प्रत्येक टप्प्यासाठी तज्ज्ञांचे मार्गदर्शन.">Expert guidance and traditional wisdom for every stage of your onion crop, from seed to market.</p>
+        </header>
+
+        <!-- Bento Grid -->
+        <div class="bento-grid">
+            <!-- Card 1 -->
+            <article class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-tertiary">water_drop</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="1. Climate and Soil" data-mr="१. हवामान आणि माती">1. Climate and Soil</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Best climates, optimum temperatures, and ideal soil conditions for successful onion farming." data-mr="कांद्याच्या यशस्वी शेतीसाठी योग्य हवामान, कमाल तापमान आणि मातीची स्थिती.">Best climates, optimum temperatures, and ideal soil conditions for successful onion farming.</p>
+                </div>
+                <button onclick="openModal('climate_soil')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-tertiary">calendar_month</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="2. Seasons" data-mr="२. कांदा हंगाम">2. Seasons</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Sowing, transplanting, and harvesting timelines across different Indian states." data-mr="भारतातील विविध राज्यांमधील बियाणे पेरणी, पुनर्लागवड आणि काढणीचे वेळापत्रक.">Sowing, transplanting, and harvesting timelines across different Indian states.</p>
+                </div>
+                <button onclick="openModal('seasons')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="bg-primary-container/5 rounded-xl p-md border border-primary/10 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between bento-wide">
+                <div class="flex flex-col md:flex-row gap-md items-start md:items-center">
+                    <div class="flex-grow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-sm">
+                            <span class="material-symbols-outlined text-primary">spa</span>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="3. Onion Varieties" data-mr="३. कांद्याचे वाण">3. Onion Varieties</h3>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-md max-w-md" data-en="Explore high-yielding varieties suited for different climates, including Bhima Super and Bhima Kiran." data-mr="भीमा सुपर आणि भीमा किरण यांसारख्या विविध हवामानासाठी योग्य आणि अधिक उत्पादन देणारे वाण.">Explore high-yielding varieties suited for different climates, including Bhima Super and Bhima Kiran.</p>
+                        <button onclick="openModal('varieties')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                            <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                            <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="w-full md:w-48 h-32 bg-secondary-container rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0CE-yYrA-_yciobV1pkrNJwTNC_ysjy3NWNevFvLn3vv6hQbkLat0rwTSZJmBByXxGnSFgTaLFzTMG5O8tMiNVsV_NheN2Xs1125DCh6JROQNB_NK_cKFPutSUi7LuOH9MnM4ormKueDIsAPCKBFwA_IREp6c4rop2bkSZt5vYpiwP-A6-TT34aY17eDosewEK8pVf44rOh5P0G1vsswKHNPv34NFsUD63XAcirZX46W3Rcm_wG39lQ')"></div>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="bg-primary-container/5 rounded-xl p-md border border-primary/10 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-primary">eco</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="4. Nursery" data-mr="४. रोपवाटिका">4. Nursery</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Proper nursery management, bed sizes, seed rates, and damping off control." data-mr="रोपवाटिकेचे योग्य व्यवस्थापन, वाफ्यांचे आकारमान, बियाण्यांचे प्रमाण आणि मर रोगाचे नियंत्रण.">Proper nursery management, bed sizes, seed rates, and damping off control.</p>
+                </div>
+                <button onclick="openModal('nursery')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-tertiary">landscape</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="5. Field Preparation" data-mr="५. रान बांधणी व मशागत">5. Field Preparation</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Plowing, organic manure application, and broad bed furrows (BBF) preparation." data-mr="नांगरणी, सेंद्रिय खतांचा वापर आणि रुंद वरंबे-सऱ्या (BBF) तयार करणे.">Plowing, organic manure application, and broad bed furrows (BBF) preparation.</p>
+                </div>
+                <button onclick="openModal('field')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="bg-primary-container/5 rounded-xl p-md border border-primary/10 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-primary">move_up</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="6. Transplanting" data-mr="६. पुनर्लागवड">6. Transplanting</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Seedling selection, spacing, root dipping treatment, and top leaf cutting." data-mr="रोपांची निवड, लागवडीचे अंतर, मुळांची बुरशीनाशक प्रक्रिया आणि पानांची छाटणी.">Seedling selection, spacing, root dipping treatment, and top leaf cutting.</p>
+                </div>
+                <button onclick="openModal('transplanting')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 7 -->
+            <article class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-tertiary">compost</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="7. Fertilizers" data-mr="७. खत व्यवस्थापन">7. Fertilizers</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Manure, NPK dose schedules, sulphur management, and biofertilizer use." data-mr="शेणखत, एनपीके मात्रा वेळापत्रक, गंधक व्यवस्थापन आणि जैविक खतांचा वापर.">Manure, NPK dose schedules, sulphur management, and biofertilizer use.</p>
+                </div>
+                <button onclick="openModal('fertilizer')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 8 -->
+            <article class="bg-primary-container/5 rounded-xl p-md border border-primary/10 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between bento-wide">
+                <div class="flex flex-col md:flex-row gap-md items-start md:items-center">
+                    <div class="w-full md:w-48 h-32 bg-secondary-container rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRQgJUTlkciv51DD9yB_2iX1ZJBsZwv3usJAhiWi95xvpHXTiwxgX9_XTCY7nLGDPbIcNFKW521zxUbwCNtnuOmUPVi7tLGXdF0W5atF8W5sxfqjkNH6-cU1AQccdYcMtKdY_eYkPhq1f1ihkjgG59cMQU-ismJRnwkTrlR7OaTC4NZEc09XJJED4BzMQK3-Um-YFZegOUYBPcE_ixnVlfN-2-4U0iOoZXDdRB0Mp0UZau8BkrZtGJYA')"></div>
+                    <div class="flex-grow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-sm">
+                            <span class="material-symbols-outlined text-primary">grass</span>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="8. Weeding" data-mr="८. तण नियंत्रण">8. Weeding</h3>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mb-md max-w-md" data-en="Weed competition prevention, manual weeding intervals, and recommended herbicide application." data-mr="तणांचा प्रादुर्भाव रोखणे, खुरपणीचे वेळापत्रक आणि शिफारस केलेल्या तणनाशकांचा वापर.">Weed competition prevention, manual weeding intervals, and recommended herbicide application.</p>
+                        <button onclick="openModal('weeding')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                            <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                            <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 9 -->
+            <article class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-tertiary">water_drop</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="9. Irrigation" data-mr="९. सिंचन व पाणी नियोजन">9. Irrigation</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Irrigation schedules, micro-sprinklers, drip systems, and fertigation methods." data-mr="सिंचनाचे वेळापत्रक, मायक्रो-स्प्रिंकलर, ठिबक सिंचन आणि फर्टिगेशन पद्धती.">Irrigation schedules, micro-sprinklers, drip systems, and fertigation methods.</p>
+                </div>
+                <button onclick="openModal('irrigation')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 10 -->
+            <article class="bg-primary-container/5 rounded-xl p-md border border-primary/10 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-primary">grain</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="10. Cropping System" data-mr="१०. पीक पद्धती">10. Cropping System</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Sequential crops, rotation benefits, and improving soil fertility with legumes." data-mr="सलग पिके, पीक फेरपालटीचे फायदे आणि कडधान्यांद्वारे जमिनीची सुपीकता वाढवणे.">Sequential crops, rotation benefits, and improving soil fertility with legumes.</p>
+                </div>
+                <button onclick="openModal('cropping')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 11 -->
+            <article class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-tertiary">join_right</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="11. Intercropping" data-mr="११. आंतरपीक पद्धती">11. Intercropping</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Onion intercrop with sugarcane, row spacing, and drip irrigation benefits." data-mr="ऊस पिकात कांदा आंतरपीक, ओळींमधील अंतर आणि ठिबक सिंचनाचे फायदे.">Onion intercrop with sugarcane, row spacing, and drip irrigation benefits.</p>
+                </div>
+                <button onclick="openModal('intercropping')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 12 -->
+            <article class="bg-primary-container/5 rounded-xl p-md border border-primary/10 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-primary">coronavirus</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="12. Pests and Diseases" data-mr="१२. कीड आणि रोग नियंत्रण">12. Pests and Diseases</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Managing thrips, purple blotch, anthracnose, damping off, and virus vector control." data-mr="थ्रीप्स, जांभळा करपा, मर रोग आणि विषाणूजन्य रोगांचे योग्य व्यवस्थापन.">Managing thrips, purple blotch, anthracnose, damping off, and virus vector control.</p>
+                </div>
+                <button onclick="openModal('pests_diseases')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 13 -->
+            <article class="bg-surface-container-low rounded-xl p-md border border-outline-variant/30 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-tertiary">sort</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="13. Grading" data-mr="१३. कांदा प्रतवारी">13. Grading</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Bulb size classification grades A/B/C, and grading machine efficiency." data-mr="कांदा आकाराचे वर्गीकरण ए/बी/सी ग्रेड आणि प्रतवारी यंत्रांची कार्यक्षमता.">Bulb size classification grades A/B/C, and grading machine efficiency.</p>
+                </div>
+                <button onclick="openModal('grading')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+
+            <!-- Card 14 -->
+            <article class="bg-primary-container/5 rounded-xl p-md border border-primary/10 shadow-[0_2px_8px_-2px_rgba(27,58,30,0.08)] card-hover transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-primary">warehouse</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs" data-en="14. Storage" data-mr="१४. कांदा साठवणूक">14. Storage</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mb-md" data-en="Storage structures (Kanda Chawl), cold storage guidelines, and sprout prevention." data-mr="कांदा चाळ साठवणूक रचना, शीतगृह मार्गदर्शक तत्त्वे आणि मोड येण्यास प्रतिबंध.">Storage structures (Kanda Chawl), cold storage guidelines, and sprout prevention.</p>
+                </div>
+                <button onclick="openModal('storage')" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-container transition-colors group text-left">
+                    <span data-en="Read More" data-mr="सविस्तर वाचा">Read More</span>
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </article>
+        </div>
+    </main>
+
+    <!-- Interactive Topic Detail Modal -->
+    <div id="topic-modal" class="fixed inset-0 z-50 bg-black/60 hidden backdrop-blur-sm justify-center items-center p-4">
+        <div class="bg-background max-w-2xl w-full rounded-2xl p-6 shadow-2xl relative border border-primary-container/20 flex flex-col gap-4 animate-[slideUpFade_0.2s_ease-out]">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-on-surface hover:bg-surface-container-high p-1.5 rounded-full transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-primary-container/10 text-primary-container rounded-full flex items-center justify-center">
+                    <span class="material-symbols-outlined text-2xl" id="modal-icon">spa</span>
+                </div>
+                <h2 class="font-headline-md text-headline-md text-primary" id="modal-title">Topic Detail</h2>
+            </div>
+            <hr class="border-outline-variant/30">
+            <div class="overflow-y-auto max-h-[60vh] pr-2">
+                <div class="font-body-md text-body-md text-on-surface-variant leading-relaxed whitespace-pre-wrap" id="modal-description">
+                    Details go here...
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 pt-2 border-t border-outline-variant/30">
+                <a id="modal-chat-btn" href="chat.html" class="bg-primary text-on-primary font-label-md text-label-md px-5 py-2.5 rounded-full flex items-center gap-1.5 hover:bg-primary/95 transition-colors">
+                    <span class="material-symbols-outlined text-sm">forum</span>
+                    <span data-en="Ask AI Assistant" data-mr="एआय विचारणा">Ask AI Assistant</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant/20 bg-primary-container flex flex-col md:flex-row justify-between items-center w-full px-margin-desktop py-lg space-y-md md:space-y-0 mt-auto">
+        <div class="font-headline-sm text-headline-sm text-on-primary-container flex items-center gap-2">
+            <span class="material-symbols-outlined">agriculture</span>
+            <span data-en="Krishi Bandhu" data-mr="कृषी बंधू">Krishi Bandhu</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-sm md:gap-md">
+            <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="about.html" data-en="About" data-mr="आमच्याबद्दल">About</a>
+            <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="chat.html" data-en="Contact" data-mr="संपर्क">Contact</a>
+            <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="#" data-en="Privacy" data-mr="गोपनीयता">Privacy</a>
+            <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="about.html#faq" data-en="Help" data-mr="मदत">Help</a>
+            <a class="font-label-md text-label-md text-on-primary-container underline font-bold hover:opacity-80 transition-opacity" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+        </div>
+        <div class="font-body-sm text-body-sm text-on-primary-container text-center md:text-right" data-en="© 2026 Krishi Bandhu. Made for Indian Farmers 🇮🇳" data-mr="© २०२६ कृषी बंधू. भारतीय शेतकऱ्यांसाठी समर्पित 🇮🇳">
+            © 2026 Krishi Bandhu. Made for Indian Farmers 🇮🇳
+        </div>
+    </footer>
+
+    <!-- Factual Data DB & Modals JavaScript -->
+    <script>
+        const topicsData = {
+            "climate_soil": {
+                "icon": "water_drop",
+                "title": { "en": "Climate and Soil", "mr": "हवामान आणि माती" },
+                "description": {
+                    "en": "CLIMATE:\nOnion is a temperate crop but can be grown under a wide range of climatic conditions such as temperate, tropical, and subtropical climates. The best performance is obtained in mild weather without extremes of cold and heat and excessive rainfall. The optimum temperature for the vegetative phase is 13-24°C, and for bulb development is 16-25°C. It requires about 70% relative humidity and an average annual rainfall of 650-750 mm.\n\nSOIL:\nOnion can be grown in all types of soils (sandy loam, clay loam, silt loam, and heavy soils). Deep, friable loam and alluvial soils with good drainage, moisture holding capacity, and sufficient organic matter are best. The optimum pH range is 6.0 - 7.5. It is highly sensitive to acidic (pH below 6.0), saline, and waterlogged soils. The threshold electrical conductivity (ECe) is 4.0 dS/m; above this, crop yield starts declining.",
+                    "mr": "हवामान:\nकांदा हे थंड हवामानातील पीक असले तरी ते समशीतोष्ण, उष्णकटिबंधीय आणि उपोष्णकटिबंधीय हवामानातही घेता येते. अति थंडी, अति उष्णता आणि जास्त पाऊस नसलेल्या सौम्य हवामानात या पिकाची वाढ उत्तम होते. शाकीय वाढीसाठी १३-२४°से. आणि कांदा पोसण्यासाठी १६-२५°से. तापमान योग्य असते. हवेत ७०% आर्द्रता आणि ६५०-७५० मिमी पाऊस आवश्यक असतो.\n\nमाती:\nकांदा वालुकामय दुमट, चिकन दुमट आणि गाळाच्या जमिनीत चांगला येतो. चांगला निचरा होणारी, सेंद्रिय कर्ब असलेली कसदार जमीन सर्वोत्तम ठरते. मातीचा पीएच ६.० ते ७.५ असावा. ६.० पेक्षा कमी पीएच असलेल्या आम्लयुक्त किंवा दलदलीच्या जमिनीत हे पीक चांगले येत नाही. पाण्याच्या क्षारतेचे प्रमाण (ECe) ४.० dS/m पेक्षा जास्त नसावे."
+                }
+            },
+            "seasons": {
+                "icon": "calendar_month",
+                "title": { "en": "Seasons Timelines", "mr": "लागवडीचे हंगाम व वेळापत्रक" },
+                "description": {
+                    "en": "TIMINGS FOR SOWING, TRANSPLANTING, AND HARVESTING:\n\n1. Maharashtra & Gujarat:\n• Early Kharif: Sow Feb-Mar, Transplant Apr-May, Harvest Aug-Sept.\n• Kharif: Sow May-June, Transplant July-Aug, Harvest Oct-Dec.\n• Late Kharif: Sow May-June, Transplant July-Aug, Harvest Oct-Dec.\n• Rabi: Sow Oct-Nov, Transplant Dec-Jan, Harvest Apr-May.\n\n2. Tamil Nadu, Karnataka & Andhra Pradesh:\n• Early Kharif: Sow Feb-April, Transplant April-June, Harvest July-Sept.\n• Kharif: Sow May-June, Transplant July-Aug, Harvest Oct-Dec.\n• Rabi: Sow Sept-Oct, Transplant Nov-Dec, Harvest Mar-Apr.\n\n3. Rajasthan, Haryana, Punjab, UP & Bihar:\n• Kharif: Sow June-July, Transplant July-Aug, Harvest Oct-Dec.\n• Rabi: Sow Oct-Nov, Transplant Dec-Jan, Harvest May-June.\n\n4. West Bengal & Orissa:\n• Kharif: Sow June-July, Transplant Aug-Sept, Harvest Nov-Dec.\n• Late Kharif: Sow June-July, Transplant Aug-Sept, Harvest Nov-Dec.\n• Rabi: Sow Sept-Oct, Transplant Nov-Dec, Harvest Mar-Apr.\n\n5. Hilly Areas:\n• Rabi: Sow Sept-Oct, Transplant Oct-Nov, Harvest June-July.\n• Summer (Long Day): Sow Nov-Dec, Transplant Feb-Mar, Harvest Aug-Oct.",
+                    "mr": "बियाणे पेरणी, पुनर्लागवड आणि काढणीचे वेळापत्रक:\n\n१. महाराष्ट्र आणि गुजरात:\n• आगम खरीप: पेरणी फेब्रु-मार्च, पुनर्लागवड एप्रिल-मे, काढणी ऑगस्ट-सप्टें.\n• खरीप: पेरणी मे-जून, पुनर्लागवड जुलै-ऑगस्ट, काढणी ऑक्टो-डिसें.\n• लेट खरीप: पेरणी मे-जून, पुनर्लागवड जुलै-ऑगस्ट, काढणी ऑक्टो-डिसें.\n• रब्बी: पेरणी ऑक्टो-नोव्हें, पुनर्लागवड डिसें-जाने, काढणी एप्रिल-मे.\n\n२. तमिळनाडू, कर्नाटक आणि आंध्र प्रदेश:\n• आगम खरीप: पेरणी फेब्रु-एप्रिल, पुनर्लागवड एप्रिल-जून, काढणी जुलै-सप्टें.\n• खरीप: पेरणी मे-जून, पुनर्लागवड जुलै-ऑगस्ट, काढणी ऑक्टो-डिसें.\n• रब्बी: पेरणी सप्टें-ऑक्टो, पुनर्लागवड नोव्हें-डिसें, काढणी मार्च-एप्रिल."
+                }
+            },
+            "varieties": {
+                "icon": "spa",
+                "title": { "en": "Onion Varieties", "mr": "कांद्याचे वाण" },
+                "description": {
+                    "en": "RECOMMENDED VARIETIES & CHARACTERISTICS:\n\n• Bhima Super (Red): Suited for Kharif (Maturity 100-105 days, Yield 20-22 t/ha, Storage poor 1-1.5 months) and Late Kharif (Maturity 110-120 days, Yield 40-45 t/ha, Storage medium 2-3 months).\n\n• Bhima Red (Red): Suited for Kharif (105-110 days, 19-21 t/ha, Storage poor 1-1.5 months), Late Kharif (110-120 days, 45-50 t/ha, Storage medium 2-3 months), and Rabi (110-120 days, 30-32 t/ha, Storage medium 3 months).\n\n• Bhima Raj (Dark Red): Kharif (100-105 days, 24-26 t/ha, Storage poor 2-3 months), Late Kharif (115-120 days, 40-45 t/ha), and Rabi (115-120 days, 25-30 t/ha).\n\n• Bhima Dark Red (Dark Red): Kharif (100-110 days, 22-24 t/ha, Storage poor 1-1.5 months).\n\n• Bhima Shakti (Red): Late Kharif (125-135 days, 35-40 t/ha) and Rabi (125-135 days, 28-30 t/ha). Excellent storability (5-6 months).\n\n• Bhima Kiran (Light Red): Rabi (125-135 days, 28-32 t/ha). Good storability (5-6 months).\n\n• Bhima Light Red (Light Red): Rabi (110-120 days, 36-40 t/ha). Good storability (5-6 months).\n\n• Bhima Shubra (White): Kharif (110-115 days, 18-20 t/ha) and Late Kharif (120-130 days, 36-42 t/ha). Storage 2-3 months.\n\n• Bhima Shweta (White): Kharif (110-120 days, 18-20 t/ha) and Rabi (110-120 days, 26-30 t/ha). Storage 2-3 months.\n\n• Bhima Safed (White): Kharif (110-120 days, 18-20 t/ha). Storage poor 1-1.5 months.",
+                    "mr": "सुधारित वाणांचे वर्गीकरण आणि वैशिष्ट्ये:\n\n• भीमा सुपर (लाल): खरीप (कालावधी १००-१०५ दिवस, उत्पादन २०-२२ टन/हे.) आणि लेट खरीप (कालावधी ११०-१२० दिवस, उत्पादन ४०-४५ टन/हे.) साठी योग्य.\n• भीमा रेड (लाल): खरीप (१९-२१ टन/हे.), लेट खरीप (४५-५० टन/हे.), आणि रब्बी (३०-३२ टन/हे.) साठी शिफारस केलेला वाण.\n• भीमा शक्ती (लाल): लेट खरीप आणि रब्बी हंगामासाठी उत्कृष्ट साठवणूक क्षमता (५ ते ६ महिने).\n• भीमा किरण (फिकट लाल): रब्बी हंगामासाठी (२८-३२ टन/हे.) आणि साठवणूक ५-६ महिने.\n• भीमा शुभ्रा (पांढरा) व भीमा श्वेता (पांढरा): प्रक्रिया आणि निर्यातीसाठी उत्तम वाण."
+                }
+            },
+            "nursery": {
+                "icon": "eco",
+                "title": { "en": "Nursery Raising", "mr": "रोपवाटिका व्यवस्थापन" },
+                "description": {
+                    "en": "NURSERY MANAGEMENT:\n• Bed Area: About 0.05 hectare nursery bed area is enough for getting seedlings to transplant in one hectare.\n• Field Prep: Plough 5-6 times. Mix 0.5 ton well-decomposed FYM in the nursery area.\n• Bed Size: Prepare raised beds of 10-15 cm height, 1.0 - 1.2 m width. Keep 30 cm distance between beds to facilitate drainage. Raised beds are highly recommended to prevent seeds from washing away.\n• Sowing: Sow seeds in lines 50 mm to 75 mm apart at a depth of 10-15 mm. Seed rate is 5-7 kg seeds per hectare.\n• Seed Treatment: Treat seeds with Thiram @ 2 g/kg seed or Trichoderma viride @ 1250 g/ha to manage damping-off disease.\n• Weed Control: Apply pre-emergence herbicide Pendimethalin @ 0.2%.\n• Irrigation & Diseases: Water lightly through drip or micro-sprinkler. Spray Benomyl @ 0.2% to manage soil-borne diseases. Spray Fipronil or Profenofos @ 0.1% for thrips. Seedlings are ready in 35-40 days for Kharif, and 45-50 days for Rabi.",
+                    "mr": "गादीवाफ्यावरील रोपवाटिका नियोजन:\n• वाफ्याचे क्षेत्र: १ हेक्टर लागवडीसाठी ०.०५ हेक्टर रोपवाटिका क्षेत्र पुरेसे असते.\n• खत व्यवस्थापन: जमिनीची चांगली मशागत करून ०.०५ हेक्टरमध्ये अर्धा टन चांगले कुजलेले शेणखत मिसळा.\n• वाफ्याची रचना: १०-१५ सेंमी उंच आणि १.० ते १.२ मीटर रुंद गादीवाफे बनवावेत. सपाट वाफ्यामध्ये पाणी साठून बी कुजण्याची शक्यता असते.\n• बियाणे प्रक्रिया: मर रोगाच्या नियंत्रणासाठी प्रति किलो बियाणास २ ग्रॅम थायरम किंवा ट्रायकोडर्मा ५ ग्रॅम चोळावे.\n• पुनर्लागवड कालावधी: खरीप रोपे ३५-४० दिवसांत तर रब्बी रोपे ४५-५० दिवसांत तयार होतात."
+                }
+            },
+            "field": {
+                "icon": "landscape",
+                "title": { "en": "Field Preparation", "mr": "मुख्य शेत मशागत" },
+                "description": {
+                    "en": "MAIN FIELD PREPARATION:\n• Land Prep: Plough and disk properly to eliminate debris and clods.\n• Organic Manures: Incorporate FYM @ 15 t/ha, or poultry manure @ 7.5 t/ha, or vermicompost @ 7.5 t/ha during the last ploughing.\n• Bed Types: Mostly flat beds of 1.5-2.0 m width and 4-6 m length are formed, but they should be avoided in the Kharif season to prevent waterlogging, which favors Anthracnose disease.\n• Broad Bed Furrows (BBF): Form beds of 15 cm height and 120 cm top width with 45 cm furrows. BBF is the best method for Kharif onion because excess water drains out, improving aeration and minimizing Anthracnose.",
+                    "mr": "कांदा लागवडीसाठी शेत तयार करणे:\n• मशागत: शेताची चांगली नांगरणी आणि कुळवणी करून जमीन सपाट करावी.\n• खत वापर: अंतिम नांगरणीच्या वेळी १५ टन शेणखत किंवा ७.५ टन गांडूळ खत प्रति हेक्टर जमिनीत चांगले मिसळावे.\n• वाफे प्रकार: खरीप हंगामात सपाट वाफे टाळावेत, कारण त्यात पाणी साठल्याने करपा रोगाचा प्रादुर्भाव वाढतो. १५ सेंमी उंच, १२० सेंमी रुंद गादीवाफे (BBF) आणि ४५ सेंमी सऱ्या बनवाव्यात ज्यामुळे पाण्याचा चांगला निचरा होतो."
+                }
+            },
+            "transplanting": {
+                "icon": "move_up",
+                "title": { "en": "Transplanting", "mr": "पुनर्लागवड तंत्रज्ञान" },
+                "description": {
+                    "en": "TRANSPLANTING OPERATION:\n• Selection: Select healthy seedlings of 45-60 days age. Avoid over-aged and under-aged seedlings for better establishment.\n• Top Cutting: Cut one-third of the seedling top prior to transplanting to reduce transpiration water loss.\n• Root Dipping: Dip roots in Carbendazim solution (0.1%) for two hours to reduce soil-borne fungal infections.\n• Spacing: Plant seedlings at an optimum spacing of 15 cm between rows and 10 cm between plants.\n• Drainage: Ensure proper drainage channels are created to remove excess rainwater.",
+                    "mr": "कांदा पुनर्लागवडीची काळजी:\n• रोप निवड: पुनर्लागवडीसाठी जास्त जुनी किंवा फार कोवळी रोपे निवडू नयेत. मध्यम जाडीची निरोगी रोपे निवडावीत.\n• शेंडे छाटणे: पानांतून होणारे बाष्पीभवन कमी करण्यासाठी पुनर्लागवडीपूर्वी रोपांच्या वरचा १/३ शेंड्याचा भाग कापून घ्यावा.\n• मूळ प्रक्रिया: बुरशीजन्य रोगांचा प्रादुर्भाव रोखण्यासाठी रोपांची मुळे ०.१% कार्बेंडॉझिम द्रावणात २ तास बुडवून ठेवावीत.\n• लागवड अंतर: लागवडीचे अंतर दोन ओळीत १५ सेंमी आणि दोन रोपांत १० सेंमी असावे."
+                }
+            },
+            "fertilizer": {
+                "icon": "compost",
+                "title": { "en": "Fertilizers and Manures", "mr": "खते आणि पोषण व्यवस्थापन" },
+                "description": {
+                    "en": "FERTILIZER SCHEDULE (PER HECTARE):\n\n1. Kharif Onion:\n• Basal: N: 25 kg, P2O5: 40 kg, K2O: 40 kg + organic manure equivalent to 75 kg N.\n• Top Dress (30 DAT & 45 DAT): 25 kg Nitrogen each.\n• Total: N: 75 kg, P: 40 kg, K: 40 kg.\n\n2. Late Kharif and Rabi:\n• Basal: N: 40 kg, P2O5: 40 kg, K2O: 60 kg + organic manure equivalent to 75 kg N.\n• Top Dress (30 DAT & 45 DAT): 35 kg Nitrogen each.\n• Total: N: 110 kg, P: 40 kg, K: 60 kg.\n\n3. Long Day Onion (Hills):\n• Basal: N: 60 kg, P2O5: 60 kg, K2O: 70 kg.\n• Top Dress (30 DAT & 60 DAT): 60 kg Nitrogen each.\n• Total: N: 180 kg, P: 60 kg, K: 70 kg.\n\n• Sulphur: Apply 15-30 kg/ha as basal at transplanting (50 kg/ha for long day crops) to improve bulb pungency and yield.\n• Micronutrients: Soil application of ZnSO4 @ 10 kg/ha or Borax @ 10 kg/ha for deficiencies. Apply foliar mixture at 45 & 60 DAT.\n• Biofertilizers: Apply Azospirillum and Phosphobacteria @ 5 kg/ha each to enhance nutrient uptake.",
+                    "mr": "खत व्यवस्थापन वेळापत्रक (प्रति हेक्टर):\n\n• खरीप कांदा: एकूण ७५ किलो नत्र, ४० किलो स्फुरद, आणि ४० किलो पालाश. पेरणी/लागवडीच्या वेळी नत्राचा तिसरा हिस्सा, संपूर्ण स्फुरद व पालाश आणि उर्वरित नत्र ३० व ४५ दिवसांनी समान हप्त्यात द्यावे.\n• रब्बी कांदा: एकूण ११० किलो नत्र, ४० किलो स्फुरद, आणि ६० किलो पालाश.\n• गंधक (सल्फर): कांद्याची तिखटपणा आणि गुणवत्ता वाढवण्यासाठी लागवडीच्या वेळी १५ ते ३० किलो प्रति हेक्टर गंधक देणे शिफारसीय आहे.\n• जैविक खत: अझोस्पिरीलम आणि स्फुरद विरघळवणारे जिवाणू ५ किलो प्रति हेक्टर वापरावे."
+                }
+            },
+            "weeding": {
+                "icon": "grass",
+                "title": { "en": "Weed Management", "mr": "तण नियंत्रण व्यवस्थापन" },
+                "description": {
+                    "en": "WEED MANAGEMENT:\n• Susceptibility: Onion is highly susceptible to weeds due to slow initial growth, short stature, sparse foliage, and shallow roots.\n• Weed Loss: Heavy weed growth can reduce bulb yields by up to 60%.\n• Control Schedule: Apply Oxyfluorfen @ 23.5% EC (1.5-2.0 ml/L) or Pendimethalin @ 30% EC (3.5-4.0 ml/L) before transplanting or immediately after transplanting, followed by one hand weeding at 40-60 days after transplanting.",
+                    "mr": "तण नियंत्रण:\n• तणांचा प्रादुर्भाव: कांदा रोपे सुरुवातीला हळूहळू वाढत असल्याने आणि पाने विरळ असल्याने तण मोठ्या प्रमाणावर वाढतात. तणांमुळे कांद्याचे उत्पादन ६०% पर्यंत कमी होऊ शकते.\n• तणनाशकाचा वापर: लागवडीपूर्वी किंवा लागवडीनंतर लगेच ऑक्सिफ्लुरोफेन किंवा पेंडीमिथेलीन तणनाशकाची फवारणी करावी.\n• खुरपणी: तणनाशकाच्या वापरानंतर लागवडीनंतर ४० ते ६० दिवसांनी एक खुरपणी करावी."
+                }
+            },
+            "irrigation": {
+                "icon": "water_drop",
+                "title": { "en": "Irrigation Management", "mr": "सिंचन व पाणी नियोजन" },
+                "description": {
+                    "en": "IRRIGATION SCHEDULE:\n• Frequency: Shallow rooted crop, needs frequent light irrigation. Water at transplanting, 3 days after, and every 7-10 days interval.\n• Total Irrigations: Kharif needs 5-8, Late Kharif needs 10-12, Rabi needs 12-15.\n• Maturity: Stop irrigation 10-15 days before harvest when tops start falling to reduce rotting in storage.\n• Drip Irrigation: Plant in BBF. Drip at 100% Pan Evaporation saves 35-40% water, increases yield by 15-25%, and reduces labor.\n• Fertigation: Apply NPK 40:40:60 kg/ha basal, and the remaining 70 kg Nitrogen in seven splits through the drip irrigation system.",
+                    "mr": "सिंचन आणि पाणी व्यवस्थापन:\n• सिंचनाची वारंवारता: कांद्याला नियमित हलके पाणी द्यावे लागते. लागवडीच्या वेळी आणि लागवडीनंतर ३ दिवसांनी, त्यानंतर जमिनीच्या मगदुरानुसार ७ ते १० दिवसांनी पाणी द्यावे.\n• एकूण पाणी संख्या: खरीप ५-८ वेळा, लेट खरीप १०-१२ वेळा आणि रब्बी १२-१५ वेळा पाणी लागते.\n• पाणी तोडणे: काढणीच्या १०-१५ दिवस आधी पाणी देणे थांबवावे.\n• ठिबक सिंचन: ठिबकमुळे ३५-४०% पाण्याची बचत होते आणि उत्पादनात १५-२५% वाढ होते."
+                }
+            },
+            "cropping": {
+                "icon": "grain",
+                "title": { "en": "Cropping System", "mr": "पीक फेरपालट पद्धत" },
+                "description": {
+                    "en": "RECOMMENDED CROPPING SEQUENCES:\n• System: Onion is a shallow-rooted crop. The unused mineral nutrients present in the subsoil can be recovered by succeeding deep-rooted crops.\n• Recommendations: Legume-onion sequences are recommended to improve soil fertility and monetary returns.\n• Sequences:\n  1. Soybean (Kharif) followed by Onion (Rabi).\n  2. Groundnut (Summer) followed by Onion (Late Kharif).",
+                    "mr": "पीक फेरपालट आणि जमिनीची सुपीकता:\n• महत्त्व: कांदा हे उथळ मुळे असलेले पीक आहे. उपजाऊ घटक योग्य प्रकारे वापरण्यासाठी खोल मुळांच्या पिकांची फेरपालट करणे गरजेचे आहे.\n• शिफारस: द्विदल धान्यानंतर कांदा पिकाची लागवड जमिनीचे आरोग्य सुधारते.\n• शिफारसीय फेरपालट:\n  १. खरीप सोयाबीन - रब्बी कांदा.\n  २. उन्हाळी भुईमूग - लेट खरीप कांदा."
+                }
+            },
+            "intercropping": {
+                "icon": "join_right",
+                "title": { "en": "Intercropping", "mr": "कांदा आंतरपीक व्यवस्थापन" },
+                "description": {
+                    "en": "INTERCROPPING IN SUGARCANE:\n• System: Onion is highly suitable for intercropping with paired row planting of sugarcane (planted in Nov-Dec).\n• Spacing: Prepare sugarcane ridges at 90 cm distance. Prepare flat beds of 180 cm top width for planting onion between the sugarcane rows.\n• Benefits: Saves 25-30% water under drip systems and maximizes returns on sugarcane land.",
+                    "mr": "ऊस पिकातील कांदा आंतरपीक:\n• लागवड पद्धत: नोव्हेंबर-डिसेंबर दरम्यान जोड ओळ पद्धतीने लावलेल्या उसाच्या सऱ्यांमध्ये कांदा आंतरपीक म्हणून घेता येतो.\n• लागवड अंतर: उसाच्या दोन ओळींमध्ये १८० सेंमी रुंद सपाट वाफ्यात कांदा लागवड करावी.\n• फायदा: ठिबक सिंचनाखाली ऊस आणि कांदा घेतल्यास २५-३०% पाण्याची बचत होते आणि अतिरिक्त उत्पन्न मिळते."
+                }
+            },
+            "pests_diseases": {
+                "icon": "coronavirus",
+                "title": { "en": "Pests and Diseases", "mr": "कीड आणि रोगांचे नियंत्रण" },
+                "description": {
+                    "en": "PESTS AND DISEASES CONTROL:\n\n• Thrips (Thrips tabaci): Silver or white patches on leaves. Foliar spray of Profenofos (0.1%), Carbosulfan (0.2%), or Fipronil (0.1%). Economic threshold is 30 thrips/plant.\n• Eriophyid Mite: Curling and yellow mottling on edges. Spray Dicofol (0.2%) or Sulphur @ 0.05%.\n• Purple Blotch (Alternaria porri): Purplish-brown lesions. Spray Mancozeb @ 0.25%, Hexaconazole @ 0.1%, or Propiconazole @ 0.1%.\n• Stemphylium Blight (Stemphylium vesicarium): Yellow streaks turning spindle-shaped with pinkish margin. Spray Mancozeb @ 0.25%.\n• Anthracnose / Twister: Curling, abnormal neck elongation.sunken sunken lesions. Soil treatment with Benomyl @ 0.2%, spray Mancozeb @ 0.25%.\n• Damping-off: Seedling rot at ground level. Seed treatment with Thiram @ 0.3% and drenching with Copper oxychloride @ 0.3%.\n• Iris Yellow Spot Virus (IYSV) & OYDV: Diamond-shaped straw-colored lesions or yellow stripes. Plant virus-free seedlings, practice crop rotation, and control aphid/thrip vectors.",
+                    "mr": "कांद्यावरील रोग व कीड व्यवस्थापन:\n\n• फुलकिडे (थ्रीप्स): पानांवर पांढरे-चंदेरी चट्टे पडतात. नियंत्रणासाठी फिप्रोनिल (०.१%) किंवा प्रोफेनोफॉस (०.१%) ची फवारणी करावी.\n• जांभळा करपा (पर्पल ब्लॉच): पानांवर लंबगोलाकार जांभळे डाग पडतात. मँकोझेब (०.२५%) किंवा हेक्झाकोनॅझोल (०.१%) ची फवारणी उपयुक्त ठरते.\n• मर रोग (डॅम्पिंग ऑफ): रोपे जमिनीलगत कुजून खाली पडतात. बियाण्यास थायरम चोळावे आणि वाफे कॉपर ऑक्सिक्लोराईडने भिजवावेत."
+                }
+            },
+            "grading": {
+                "icon": "sort",
+                "title": { "en": "Grading", "mr": "कांदा प्रतवारी तंत्रज्ञान" },
+                "description": {
+                    "en": "ONION GRADING:\n• Classification: Classified into three sizes: A (> 80 mm), B (50-80 mm), and C (30-50 mm) grades.\n• Mechanization: Manual operated grading machines improve efficiency by 5 times. Motorized grading machines improve efficiency by almost 20 times over manual grading.\n• Accuracy: Mechanical grading yields 90% sorting accuracy, compared to 70% with manual hand-sorting.",
+                    "mr": "कांदा प्रतवारी आणि प्रतवारी यंत्र:\n• वर्गवारी: कांदा आकारावरून तीन वर्गात विभागला जातो: ए ग्रेड (> ८० मिमी), बी ग्रेड (५०-८० मिमी) आणि सी ग्रेड (३०-५० मिमी).\n• मशीन ग्रेडिंग: हस्तचलित प्रतवारी यंत्रामुळे मजुरीची बचत होऊन अचूकता वाढते. विद्युत चलित यंत्रामुळे काम २० पटीने जलद होते.\n• अचूकता: प्रतवारी यंत्राची अचूकता ९०% असते तर मानवी पद्धतीने केवळ ७०% अचूकता मिळते."
+                }
+            },
+            "storage": {
+                "icon": "warehouse",
+                "title": { "en": "Onion Storage", "mr": "कांदा साठवणूक आणि चाळ व्यवस्थापन" },
+                "description": {
+                    "en": "STORAGE PRACTICES:\n• Potential: Rabi harvested crop has the best storage life. Light red varieties (N-2-4-1, Bhima Kiran, Bhima Shakti) have the highest potential.\n• Curing: Curing bulbs in the shade helps protect from sun scalding and dries outer scales. Use medium-sized (50-80 mm) bulbs for storage.\n• Ambient Storage: Stack in ventilated bags up to 5 feet in bottom-ventilated structures (Kanda Chawls). Best conditions: 30-35°C and 65-70% RH.\n• Cold Storage: Optimal storage at 0°C and 65-70% RH minimizes post-harvest loss to only 5% after six months. Gradual decrease in temperature (preconditioning) before taking out is essential.\n• Sprout Prevention: Gamma irradiation at 60 Gr completely controls sprouting.",
+                    "mr": "कांदा साठवणूक पद्धती:\n• साठवणूक क्षमता: रब्बी हंगामातील कांदा साठवणुकीसाठी सर्वोत्तम असतो. एन-२-४-१, भीमा किरण, आणि भीमा शक्ती हे वाण ५-६ महिने टिकतात.\n• कांदा चाळ: हवेशीर कांदा चाळीत साठवणूक करावी. कांद्याची थप्पी ५ फुटांपेक्षा उंच करू नये.\n• शीतगृह साठवणूक: शीतगृहात ०°से. तापमान आणि ६५-७०% आर्द्रता ठेवून कांदा ६ महिने साठवल्यास केवळ ५% नुकसान होते. कोंब येणे थांबवण्यासाठी गॅमा किरणोत्सर्गाचा (६० ग्रॅ.) वापर केला जातो."
+                }
+            }
+        };
+
+        function getLang() {
+            return localStorage.getItem('lang') || 'en';
+        }
+
+        function openModal(topicKey) {
+            const topic = topicsData[topicKey];
+            if (!topic) return;
+
+            const modal = document.getElementById('topic-modal');
+            const titleEl = document.getElementById('modal-title');
+            const descEl = document.getElementById('modal-description');
+            const iconEl = document.getElementById('modal-icon');
+            const chatBtn = document.getElementById('modal-chat-btn');
+
+            titleEl.textContent = topic.title[getLang()];
+            descEl.textContent = topic.description[getLang()];
+            iconEl.textContent = topic.icon;
+
+            // Link the Ask AI button to auto-ask that topic
+            chatBtn.href = `chat.html?q=${topicKey}`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('topic-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('lang') || 'en';
+            const newLang = currentLang === 'en' ? 'mr' : 'en';
+            localStorage.setItem('lang', newLang);
+            applyLanguage(newLang);
+
+            // If modal is open, dynamically translate it as well
+            const modal = document.getElementById('topic-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                const titleText = document.getElementById('modal-title').textContent;
+                let foundKey = null;
+                for (let key in topicsData) {
+                    if (topicsData[key].title.en === titleText || topicsData[key].title.mr === titleText) {
+                        foundKey = key;
+                        break;
+                    }
+                }
+                if (foundKey) {
+                    openModal(foundKey);
+                }
+            }
+        }
+
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+                        el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('lang') || 'en';
+            applyLanguage(savedLang);
+            
+            document.querySelectorAll('.lang-switch').forEach(btn => {
+                btn.addEventListener('click', toggleLanguage);
+            });
+
+            // Close modal when clicking outside
+            const modal = document.getElementById('topic-modal');
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Mobile Menu Drawer Functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const closeDrawerBtn = document.getElementById('close-drawer');
+
+            if (mobileMenuBtn && mobileDrawer && closeDrawerBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileDrawer.classList.remove('hidden');
+                });
+                closeDrawerBtn.addEventListener('click', () => {
+                    mobileDrawer.classList.add('hidden');
+                });
+                mobileDrawer.addEventListener('click', (e) => {
+                    if (e.target === mobileDrawer) {
+                        mobileDrawer.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

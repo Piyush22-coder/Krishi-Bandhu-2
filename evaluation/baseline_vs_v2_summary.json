@@ -1,0 +1,31 @@
+{
+  "total_questions": 80,
+  "language_distribution": {
+    "en": 59,
+    "mr": 12,
+    "roman-mr": 6,
+    "mixed": 3
+  },
+  "retrieval": {
+    "overall": "48/70 = 68.6%",
+    "by_language": {
+      "en": "36/51 = 70.6%",
+      "mr": "7/10 = 70.0%",
+      "roman-mr": "3/6 = 50.0%",
+      "mixed": "2/3 = 66.7%"
+    }
+  },
+  "domain_guard": {
+    "true_positive": 74,
+    "true_negative": 6,
+    "false_positive": 0,
+    "false_negative": 0,
+    "note": "FN = out-of-domain question that leaked through as general"
+  },
+  "latency_s": {
+    "avg": 12.41,
+    "median": 8.9,
+    "p95": 39.71,
+    "max": 59.12
+  }
+}

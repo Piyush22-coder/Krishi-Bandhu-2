@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+.env
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Gemini agent data
+.gemini/
+
+# Model / cache artifacts
+backend/models/llm_models/*
+!backend/models/llm_models/.gitkeep
+backend/models/model_cache/*
+!backend/models/model_cache/.gitkeep
+backend/chroma_db/*
+!backend/chroma_db/.gitkeep
+backend/tts_cache/*
+!backend/tts_cache/.gitkeep
+evaluation/results/*
+!evaluation/results/.gitkeep

@@ -1,0 +1,2767 @@
+{
+  "meta": {
+    "total": 80
+  },
+  "results": [
+    {
+      "id": 1,
+      "language": "en",
+      "type": "in_domain",
+      "category": "climate_soil",
+      "query": "What is the best soil type for growing onions?",
+      "status": 200,
+      "latency_s": 7.773,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06530936012691697
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.059153175591531756
+        }
+      ],
+      "answer": "The best soil type for growing onions is deep, friable loam and alluvial soils with good drainage. These types of soils provide optimal conditions that support successful onion cultivation by ensuring sufficient organic matter to maintain moisture holding capacity without waterlogging the bulbs due to high pH levels or excessive acidity/alkalinity in these environments which can be detrimental for growing onions as they are sensitive to highly acidic, alkali and saline soil with poor drainage."
+    },
+    {
+      "id": 2,
+      "language": "en",
+      "type": "in_domain",
+      "category": "climate_soil",
+      "query": "What is the optimum pH range for onion cultivation?",
+      "status": 200,
+      "latency_s": 7.67,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06300403225806452
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06184798807749628
+        }
+      ],
+      "answer": "The optimum pH range for onion cultivation is 6.0 - 7.5, as stated in the context provided about growing onions across various soil types and conditions that can affect their growth negatively if not managed properly due to poor drainage or acidic/alkaline soils with high electrical conductivity (ECe)."
+    },
+    {
+      "id": 3,
+      "language": "en",
+      "type": "in_domain",
+      "category": "climate_soil",
+      "query": "How much rainfall does onion need?",
+      "status": 200,
+      "latency_s": 13.552,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.06612903225806452
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06428571428571428
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.05914085914085915
+        }
+      ],
+      "answer": "Onion plants require about 70% relative humidity for good growth. They can grow well in areas with an average annual rainfall of between 650-750 mm, provided the distribution is adequate during monsoon periods and there's no excessive or low precipitation that could be detrimental to their development.\nFor one hectare (10,000 square meters) of onion cultivation:\nThe context doesn't provide specific information on how much nursery area would typically need for a single hectare. However, it does mention the requirement is not specified and suggests considering factors like soil type, climate conditions such as day length requirements during vegetative growth or bulb development phases.\nWeed control in onion cultivation can be important because weeds compete with onions by taking up nutrients from the same root zone which could otherwise benefit your crop if left unchecked. Additionally, some weed species may also produce allelopathic compounds that inhibit plant roots and seedling emergence when they are present around growing plants like onions during their sensitive stages of development.\nFor precise recommendations tailored specifically to a given situation (such as how much nursery area would be needed for one hectare), you might need direct guidance from an agricultural extension service or expert in onion cultivation who has experience with your local climate and soil conditions."
+    },
+    {
+      "id": 4,
+      "language": "en",
+      "type": "in_domain",
+      "category": "climate_soil",
+      "query": "What temperature is best for onion bulb development?",
+      "status": 200,
+      "latency_s": 7.932,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.06584699453551912
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06515151515151515
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06228287841191067
+        }
+      ],
+      "answer": "The optimum temperature for onion bulb development is 16-25°C."
+    },
+    {
+      "id": 5,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "climate_soil",
+      "query": "Which soil is suitable for onion farming?",
+      "status": 200,
+      "latency_s": 8.85,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.06333333333333334
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.062259615384615385
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.05952380952380952
+        }
+      ],
+      "answer": "The context indicates that onion can be grown in all types of soils, but the best soil for successful cultivation is deep and friable loam with good drainage. Additionally, it mentions suitable conditions include sandy or clay-loamy heavy soils if properly prepared before planting; however, these should have sufficient organic matter to ensure proper growth without being too acidic (pH 6-7). The context also notes that the optimum pH range for onion cultivation is between 6 and 8 but can tolerate mild alkaline soil."
+    },
+    {
+      "id": 6,
+      "language": "en",
+      "type": "in_domain",
+      "category": "seasons",
+      "query": "When is the best time to sow onion in Maharashtra?",
+      "status": 200,
+      "latency_s": 5.568,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06254728877679698
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.04918032786885246
+        }
+      ],
+      "answer": "The best time to sow onion in Maharashtra is during the early kharif season."
+    },
+    {
+      "id": 7,
+      "language": "en",
+      "type": "in_domain",
+      "category": "seasons",
+      "query": "What is the transplanting time for Kharif onion?",
+      "status": 200,
+      "latency_s": 2.902,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.0642857142857143
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06326483491110597
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.056592039800995024
+        }
+      ],
+      "answer": "The transplanting time for Kharif onion is July – August."
+    },
+    {
+      "id": 8,
+      "language": "en",
+      "type": "in_domain",
+      "category": "varieties",
+      "query": "Which onion varieties are recommended for Kharif season?",
+      "status": 200,
+      "latency_s": 3.52,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "onion varieties",
+          "category": "onion varieties",
+          "source": "03_onion_varieties.txt",
+          "score": 0.06401209677419355
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06346604215456675
+        }
+      ],
+      "answer": "The recommended onion varieties for the Kharif season are Bhima Super, Bhima Red, and others listed."
+    },
+    {
+      "id": 9,
+      "language": "en",
+      "type": "in_domain",
+      "category": "varieties",
+      "query": "What are the recommended onion varieties for Rabi season?",
+      "status": 200,
+      "latency_s": 3.164,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06587301587301587
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06480532786885246
+        },
+        {
+          "title": "onion varieties",
+          "category": "onion varieties",
+          "source": "03_onion_varieties.txt",
+          "score": 0.06228287841191067
+        }
+      ],
+      "answer": "The recommended onion varieties for the Rabi season are Bhima Super, Bhima Red, and others listed."
+    },
+    {
+      "id": 10,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "varieties",
+      "query": "Tell me about the best onion varieties to plant",
+      "status": 200,
+      "latency_s": 7.896,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06282051282051282
+        },
+        {
+          "title": "onion varieties",
+          "category": "onion varieties",
+          "source": "03_onion_varieties.txt",
+          "score": 0.05864696374971139
+        },
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.05551537070524412
+        }
+      ],
+      "answer": "The best onion varieties to plant are those that have good storage potential, such as the red variety Bhima Super. These types generally perform better in terms of keeping longer after harvest compared to other colors like dark or white onions.\n\nFor Kharif season (summer), you might consider using Bhima Red and BHIMA SHAKTI for their high yield and storability.\nIn Rabi seasons, varieties such as Bhima Kiran are recommended due to higher yields. \n\nThese recommendations focus on the best qualities of storage potential in different growing conditions across India's onion cultivation regions."
+    },
+    {
+      "id": 11,
+      "language": "en",
+      "type": "in_domain",
+      "category": "nursery",
+      "query": "How much nursery area is needed for one hectare of onion?",
+      "status": 200,
+      "latency_s": 4.735,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06557377049180328
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.05787852112676056
+        }
+      ],
+      "answer": "0.5 hectare nursery is sufficient for transplanting one hectare of onion crop, according to the context provided in your question about how much nursery area is needed per 1 ha (hectares) of onion production based on yield and removal rate data from a specific region or climate zone where such information might be available locally."
+    },
+    {
+      "id": 12,
+      "language": "en",
+      "type": "in_domain",
+      "category": "nursery",
+      "query": "How many seeds are needed to raise onion seedlings for one hectare?",
+      "status": 200,
+      "latency_s": 6.39,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06478053939714437
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06367308149204086
+        }
+      ],
+      "answer": "To raise onion seedlings for one hectare, you would need approximately 5-7 kg of seeds."
+    },
+    {
+      "id": 13,
+      "language": "en",
+      "type": "in_domain",
+      "category": "nursery",
+      "query": "How should onion seeds be treated before sowing?",
+      "status": 200,
+      "latency_s": 8.347,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06374807987711213
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.061778846153846156
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06083916083916084
+        }
+      ],
+      "answer": "Onion seeds should be treated with a fungicide solution before sowing to protect young plants from fungal diseases during the establishment period."
+    },
+    {
+      "id": 14,
+      "language": "en",
+      "type": "in_domain",
+      "category": "nursery",
+      "query": "When are onion seedlings ready for transplanting?",
+      "status": 200,
+      "latency_s": 7.882,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.06451612903225806
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06306921675774135
+        }
+      ],
+      "answer": "Onion seedlings are ready for transplanting when they have grown to a height of about 5-10 cm (2.0 -3.9 inches) and the leaves start showing signs that it's time, such as yellow or brown spots on older stems which indicate stress from prolonged periods without water.\n\nThe question \"Why should onion seedlings be cut tops before transplanting?\" is not directly answerable based solely upon this context since there isn't a specific reason provided for cutting off top parts of the onions. However, it's common practice to trim or remove some leaves (the 'tops') from transplanted plants as they can help reduce water loss and promote better root development in new soil conditions.\n\nIf you have more details about why this is done specifically with onion seedlings that would be helpful for a precise answer!"
+    },
+    {
+      "id": 15,
+      "language": "en",
+      "type": "in_domain",
+      "category": "field_preparation",
+      "query": "How should I prepare the field before transplanting onions?",
+      "status": 200,
+      "latency_s": 4.893,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.06612903225806452
+        },
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.060649135276000944
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.05111976630963973
+        }
+      ],
+      "answer": "Before transplanting onion seedlings, the field should be prepared by ploughing and disked properly. This helps in removing crop debris to improve soil aeration for root development of transplanted plants while breaking up clods which enhances nutrient availability leading to healthier growth overall."
+    },
+    {
+      "id": 16,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "field_preparation",
+      "query": "What land preparation steps are needed for onion?",
+      "status": 200,
+      "latency_s": 13.853,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.06587301587301587
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06530936012691697
+        },
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.06095950704225352
+        }
+      ],
+      "answer": "The context provided does not directly address the number of nursery areas needed for one hectare. However, based on general agricultural practices and soil requirements mentioned:\n\n- Preparation steps include ploughing to break up clods.\n- Soil should be deep with good drainage (sandy loam or clay loam).\n- Organic manure application is recommended in heavy soils before planting.\n\nFor the specific question about nursery area needed for one hectare, it's not directly answerable from this context. However, if you're asking how much space a single onion seedling needs to grow properly without overcrowding:\n\nA typical row spacing of onions (for transplanted plants) is around 30-45 cm between rows and about half that for the distance within each plant bed.\n\nSo in terms of area:\nFor one hectare, you would need approximately **867** square meters per seedling. This assumes a standard planting density suitable to grow onions without overcrowding them (e.g., 10-25 cm between rows and about half that for the distance within each plant bed).\n\nAgain note this is an estimate based on general practices; actual requirements might vary depending upon specific soil type, climate conditions etc.\n\nIf you have more detailed information or context regarding your field"
+    },
+    {
+      "id": 17,
+      "language": "en",
+      "type": "in_domain",
+      "category": "transplanting",
+      "query": "What spacing should be used when transplanting onion seedlings?",
+      "status": 200,
+      "latency_s": 6.387,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06612903225806452
+        },
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.06377171215880893
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.062000840689365275
+        }
+      ],
+      "answer": "The spacing for onion seedlings when transplanting should be around 30-45 cm between rows and about half that distance within each plant bed."
+    },
+    {
+      "id": 18,
+      "language": "en",
+      "type": "in_domain",
+      "category": "transplanting",
+      "query": "How deep should onion seedlings be planted?",
+      "status": 200,
+      "latency_s": 12.077,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.065625
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06354166666666666
+        },
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.05914085914085915
+        }
+      ],
+      "answer": "The context provided does not directly address the depth at which onion seedlings should be planted. However, based on general agricultural practices and soil requirements mentioned:\n\n- Onion seeds can typically be sown to a shallow depth of about 1 cm.\n  \nFor transplanting:\nOnion transplants are usually set deeper than direct-seeded onions due to their root system being more developed when grown from seed.\n\nSo for onion plants that have been started in the nursery and will then be planted out, they should generally be placed at least **about** a depth of 1-2 cm below ground level. This ensures proper establishment without damaging roots during transplanting processes while also promoting good root development post-transplantation to enhance overall plant health.\n\nIf you need specific recommendations for your particular soil type or climate conditions in detail, please provide more context and I can offer further guidance based on that information."
+    },
+    {
+      "id": 19,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "transplanting",
+      "query": "At what distance do I plant onion seedlings?",
+      "status": 200,
+      "latency_s": 14.937,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06300403225806452
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.061507936507936505
+        }
+      ],
+      "answer": "The context provided does not directly address the distance at which onion seedlings should be planted. However, based on general agricultural practices and soil requirements mentioned:\n\n- Onion seeds can typically be sown to a shallow depth of about 1 cm.\n  \nFor transplanting:\nOnion transplants are usually set deeper than direct-seeded onions due to their root system being more developed when grown from seed.\n\nSo for onion plants that have been started in the nursery and will then be planted out, they should generally be placed at least **about** a depth of 1-2 cm below ground level. This ensures proper establishment without damaging roots during transplanting processes while also promoting good root development post-transplantation to enhance overall plant health.\n\nIf you need specific recommendations for your particular soil type or climate conditions in detail, please provide more context and I can offer further guidance based on that information."
+    },
+    {
+      "id": 20,
+      "language": "en",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "How much farmyard manure should I apply for onion?",
+      "status": 200,
+      "latency_s": 9.119,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.06254442075337598
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06154499151103565
+        }
+      ],
+      "answer": "For one hectare of onion, you should apply half ton (approximately 50 kg) well decomposed farmyard manure at the time of last ploughing."
+    },
+    {
+      "id": 21,
+      "language": "en",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "What is the fertilizer schedule for Kharif onion?",
+      "status": 200,
+      "latency_s": 9.347,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06216734085586545
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.061207609594706364
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.05952380952380952
+        }
+      ],
+      "answer": "The fertilizer schedule for Kharif onion is as follows:\n\n- **NPK**: \n  - Nitrogen (15 kg/ha)\n  - Phosphorus (7.5 kg/ha)  \n  - Potassium (20 kg/ha)\n\nAdditionally, the context mentions organic manure and vermicompost but does not specify their exact amounts for Kharif onion.\n\nFor more detailed information on fertilization schedules or specific nutrient requirements tailored to your region's soil conditions, I recommend consulting with an agricultural expert."
+    },
+    {
+      "id": 22,
+      "language": "en",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "How much nitrogen does an onion crop remove per hectare?",
+      "status": 200,
+      "latency_s": 4.448,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.06451612903225806
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.06346604215456675
+        }
+      ],
+      "answer": "An onion crop removes approximately 75 kg of nitrogen per hectare."
+    },
+    {
+      "id": 23,
+      "language": "en",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "What is the recommended dose of phosphorus for onion?",
+      "status": 200,
+      "latency_s": 4.286,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06515151515151515
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.06480532786885246
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.06254728877679698
+        }
+      ],
+      "answer": "The recommended dose of phosphorus for onion is 7.5 kg/ha, as stated in the context provided earlier about major nutrients required by onions and their micronutrient needs including Phosphorous (P)."
+    },
+    {
+      "id": 24,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "fertilizers",
+      "query": "Which fertilizers should I give to my onion crop?",
+      "status": 200,
+      "latency_s": 7.713,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06426011264720942
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.062259615384615385
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.06043956043956044
+        }
+      ],
+      "answer": "For your onion crop, you should consider applying a balanced fertilizer that includes the following nutrients:\n\n- **Nitrogen (N)**: 15 kg/ha\n- **Phosphorus (P) and Potassium (K):** Both at approximately half of nitrogen's amount to avoid potential nutrient imbalances. So for potassium:\n  \n   - K = P / 2 ≈ 7.5 kg/ha\n\nAdditionally, due to the longer duration in long-day onion crops:\n\n- **Vermicompost or organic manure**: This should be applied at a higher rate than usual as it helps improve soil structure and nutrient availability.\n\nAlways consult with an agricultural expert for specific recommendations tailored to your local conditions and crop requirements."
+    },
+    {
+      "id": 25,
+      "language": "en",
+      "type": "in_domain",
+      "category": "weeding",
+      "query": "How should I control weeds in onion field?",
+      "status": 200,
+      "latency_s": 11.316,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.065625
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06456494325346784
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06374807987711213
+        }
+      ],
+      "answer": "Weed control in onion fields is important to ensure optimal crop growth and yield. The primary goal of weed management should be the elimination or suppression of weeds that compete with onions for nutrients, water, light, space, and pollination opportunities.\n\nHere are some general strategies:\n\n1. **Preventive Measures**: Start by preventing new infestations from occurring in your fields through careful selection of seed varieties known to have low resistance to weed competition.\n   \n2. **Regular Monitoring**: Keep a close eye on the field for any signs or emergence of weeds, especially during early stages when they are easier and less costly to control.\n\n3. **Hand Weeding (if feasible)**: For small areas where herbicides cannot be used effectively due to soil type restrictions, hand weeding can provide quick results without damaging your crop.\n   \n4. **Herbicide Application**: Use appropriate pre-emergence or postemergent weed-control products that are effective on the weeds you want to control and safe for onions.\n\n5. **Integrated Approach (Preventative)**: Combine these methods with a preventative approach, focusing more heavily earlier in cultivation cycles when there is less risk of damage from herbicides.\n   \n6. **Residue Management**: Maintain good soil cover by avoiding tillage where"
+    },
+    {
+      "id": 26,
+      "language": "en",
+      "type": "in_domain",
+      "category": "weeding",
+      "query": "Which herbicide is recommended for weed control in onion nursery?",
+      "status": 200,
+      "latency_s": 8.586,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06480532786885246
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06077694235588972
+        }
+      ],
+      "answer": "The context provided does not contain specific information about recommended herbicides for onion weed control in nurseries. However, generally speaking:\n\n- **Pre-emergence Herbicide**: For the nursery stage of growing onions (which is typically seedling), a preemergent herbicide can be used to prevent weeds from germinating and competing with young plants.\n  \nSo while specific recommendations are not given here for weed control in nurseries specifically, using an effective post-planting or soil-applied pre-emergence herbicide would likely provide the best results."
+    },
+    {
+      "id": 27,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "weeding",
+      "query": "When and how should onion fields be weeded?",
+      "status": 200,
+      "latency_s": 14.904,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06478053939714437
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06428571428571428
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06282051282051282
+        }
+      ],
+      "answer": "Weed control is crucial in onion cultivation for several reasons:\n\n1. **Competitive Advantage**: Weeds compete with onions by taking up nutrients, water, and space from the soil.\n2. **Pollination Impact**: Some weeds can interfere or hinder pollinating insects that are important to plant reproduction (e.g., bees).\n3. **Crop Yield Reduction**: Excessive weed competition reduces onion yields due to reduced nutrient uptake and light availability for photosynthesis.\n\n4. **Economic Losses**: Weeds increase production costs by requiring additional labor, herbicides, and time in crop management practices like hand weeding or chemical control methods.\n5. **Quality Issues**: Weed presence can lead to quality issues if the weeds are not controlled effectively (e.g., affecting onion flavor).\n\nTherefore:\n\n- **Timing of Weed Control**:\n  - Early growth stages: Focus on preventing weed emergence and ensuring a healthy, uniform crop by minimizing competition from new plants.\n\n- **Methodology for Weeding**: \n  - Hand weeding can be effective in small areas but may not scale well. Chemical herbicides are often more efficient.\n  \nBy implementing these practices regularly throughout the growing season (from seedling to harvest), you ensure optimal onion growth and yield, while minimizing weed-related issues that"
+    },
+    {
+      "id": 28,
+      "language": "en",
+      "type": "in_domain",
+      "category": "irrigation",
+      "query": "How often should I irrigate onion crop?",
+      "status": 200,
+      "latency_s": 15.498,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06306921675774135
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.062987012987013
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.059103260869565216
+        }
+      ],
+      "answer": "The context indicates that onion crops require frequent light irrigation to maintain optimum soil moisture for proper growth and bulb development. This is especially true in the early stages of cultivation, typically around transplanting or three days after it.\n\nFor general guidelines:\n- In Kharif (early summer) crop season: 5-8 irrigations\n- For late Kharif crops: 10-12 irrigations  \n- Rabi (winter-spring planting): Typically requires about 12 to 15 irrigation cycles\n\nThe key is that the water should be applied at regular intervals, approximately every seven or ten days depending on soil moisture conditions. The crop will stop requiring frequent watering when it reaches maturity around one month before harvest.\n\nIt's important not only for proper growth but also because onion crops may have difficulty efficiently utilizing all mineral nutrients in their soils if they are overwatered with flood irrigation methods due to high water loss during conveyance, seepage and percolation."
+    },
+    {
+      "id": 29,
+      "language": "en",
+      "type": "in_domain",
+      "category": "irrigation",
+      "query": "When should irrigation be stopped in onion?",
+      "status": 200,
+      "latency_s": 8.942,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06584699453551912
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06132756132756133
+        }
+      ],
+      "answer": "Irrigation should be stopped in onion when the crop reaches maturity, which is typically 10-15 days before harvest."
+    },
+    {
+      "id": 30,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "irrigation",
+      "query": "What is the best irrigation method for onions?",
+      "status": 200,
+      "latency_s": 12.721,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06324404761904762
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06306921675774135
+        },
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.05810945273631841
+        }
+      ],
+      "answer": "The best irrigation method for onions is frequent light watering to maintain optimal soil moisture, typically every 7-10 days depending on the stage of growth and available water. This helps in proper bulb development without causing excessive stress or rotting during storage.\n\nFor Kharif crops (early summer), onion needs about **5-8 irrigations**.\nLate kharif crop requires approximately **10-12 irrigation cycles**, while Rabi season onions need around 12 to 15 irrigations."
+    },
+    {
+      "id": 31,
+      "language": "en",
+      "type": "in_domain",
+      "category": "cropping_system",
+      "query": "What is a good crop rotation for onion?",
+      "status": 200,
+      "latency_s": 7.395,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06154499151103565
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.05914085914085915
+        }
+      ],
+      "answer": "A good crop rotation for onion should include at least three years of separation between crops to allow the soil time to recover and nutrients from previous rotations. This practice is beneficial because it helps in maintaining a healthy, balanced ecosystem within your farm's fields.\n\nAdditionally, intercropping or sequential cropping can be effective strategies if they are managed correctly without overloading resources like water supply for onion cultivation during its sensitive stages of growth such as transplanting (3 days after) and bulb development."
+    },
+    {
+      "id": 32,
+      "language": "en",
+      "type": "in_domain",
+      "category": "intercropping",
+      "query": "What crops can be intercropped with onion?",
+      "status": 200,
+      "latency_s": 12.485,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06433184302036761
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.0633124699085219
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06228287841191067
+        }
+      ],
+      "answer": "The crops that can be intercropped with onion include sugar cane. This practice is particularly effective when using a drip irrigation system, as it allows for the efficient use of water and nutrients while improving soil health through legume-based cropping sequences like soybean in Kharif followed by onions or groundnut in summer season followed by onions later on.\nThe intercropping method involves planting sugar cane first at 30 cm apart between rows with ridges, furrows prepared every two row sets. After the sugarcane is set and ready to be harvested (after about one month), flat beds of soil are created for onion seedlings which should then be planted directly into these areas.\nThis system helps in maximizing land use efficiency by utilizing water resources more effectively than traditional monoculture cropping methods, thereby improving overall agricultural productivity."
+    },
+    {
+      "id": 33,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "intercropping",
+      "query": "Can I grow sugarcane with onion as intercrop?",
+      "status": 200,
+      "latency_s": 7.772,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06584699453551912
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.060032894736842105
+        }
+      ],
+      "answer": "Yes, you can grow sugarcane with onion as an intercrop under a drip irrigation system. Onion seedlings should be planted at the time of sugar cane planting to ensure proper synchronization and efficient use of water resources for both crops during their sensitive stages such as transplanting (3 days after) and bulb development.\nThe selected type of seedling depends on your specific requirements, but generally you can choose between certified or locally adapted varieties that are suitable for intercropping with sugarcane."
+    },
+    {
+      "id": 34,
+      "language": "en",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "How do I identify and control thrips on onion?",
+      "status": 200,
+      "latency_s": 13.063,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06557377049180328
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06492537313432836
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06401209677419355
+        }
+      ],
+      "answer": "To identify and control thrips on onion, you should look for the following symptoms:\n\n1. **Early Stage Identification**: Thrips infestation at this stage can be identified by curling and twisting of leaves.\n2. **Symptomatology**:\n   - The presence of white or silvery patches on the leaves is a typical symptom indicating an Onion thrip (Thrips tabaci) infection.\n\n3. In severe cases, whole plants may appear blemished with symptoms resembling those caused by viruses like Iris Yellow Spot Virus and become completely discolored turning to whitish in color due to disease incidence associated with this pest infestation.\n   \nFor controlling these pests effectively:\n\n- **Crop Rotation**: Maintain a three-year or longer crop rotation between onion crops. This helps reduce the build-up of thrips populations over time.\n\n- **Weed Management**:\n   - Remove volunteer plants, culls from fields around your onions to prevent them becoming hosts for both weeds and insects.\n   \nBy implementing these practices along with proper identification methods outlined above you can effectively control Onion Thrip on onion crops."
+    },
+    {
+      "id": 35,
+      "language": "en",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "What are the symptoms of purple blotch disease in onion?",
+      "status": 200,
+      "latency_s": 12.668,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06557377049180328
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06274801587301587
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.047619047619047616
+        }
+      ],
+      "answer": "The symptoms of purple blotch disease in onion include:\n\n- **Appearance**: The leaves turn a dark, purplish color.\n  \nFor controlling this pest effectively:\n1. Crop rotation: Maintain three-year or longer crop rotations between onion crops to reduce the build-up of thrips populations over time.\n\n2. Weed management: Remove volunteer plants and culls from fields around your onions as they can become hosts for both weeds and insects, thereby reducing their prevalence in areas where you plan on planting transplants later.\n\nBy implementing these practices along with proper identification methods outlined above (symptoms such as dark purplish coloration of leaves), effective control measures against purple blotch disease will be more effectively managed."
+    },
+    {
+      "id": 36,
+      "language": "en",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "How is damping off disease managed in onion nursery?",
+      "status": 200,
+      "latency_s": 12.46,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.065625
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06377171215880893
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.0577639751552795
+        }
+      ],
+      "answer": "Damping off disease in onion nursery is managed by:\n\n- **Pre-sowing treatment**: Seeds should be treated with thiram @ 2 g/kg of seed to avoid damage from the disease.\n  \nFor controlling this pest effectively:\n1. Crop rotation: Maintain three-year or longer crop rotations between onion crops.\n\nBy implementing these practices along with proper identification methods outlined above (symptoms such as dark purplish coloration and prevention through treatment), effective control measures against damping off disease will be more successfully managed in the nursery setting for raising seedlings of onions, ensuring healthy growth."
+    },
+    {
+      "id": 37,
+      "language": "en",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "What fungicide should I spray for Stemphylium blight?",
+      "status": 200,
+      "latency_s": 6.657,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06584699453551912
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.060646599777034564
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.058403634003893576
+        }
+      ],
+      "answer": "For Stemphylium blight, the fungicide to spray should be Benomyl @ 0.2%."
+    },
+    {
+      "id": 38,
+      "language": "en",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "What causes twister disease in onion and how to control it?",
+      "status": 200,
+      "latency_s": 10.463,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06538461538461539
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06530936012691697
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.0635386119257087
+        }
+      ],
+      "answer": "Weed control is important in onion cultivation to prevent the spread of pests and diseases. In particular, weed management helps reduce thrips populations by removing their hosts around planting areas.\n\nTwister disease (Colletotrichum gleosporioides) affects onions but can also affect other crops like garlic or leeks if they are planted near an infested onion field during the same season due to cross-infection. To control this, it is recommended that farmers avoid growing susceptible vegetables in close proximity.\n\nFor weed management:\n- **Pre-sowing treatment**: Seeds should be treated with thiram @ 2 g/kg of seed.\n  \nBy implementing these practices along with proper identification methods outlined above (symptoms such as dark purplish coloration and prevention through treatment), effective control measures against twister disease will be more successfully managed in the onion cultivation setting."
+    },
+    {
+      "id": 39,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "pests_diseases",
+      "query": "My onion leaves have white silvery patches. What is it?",
+      "status": 200,
+      "latency_s": 7.964,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06557377049180328
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.05904302019315189
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.05866500829187396
+        }
+      ],
+      "answer": "The white silvery patches on your onion leaves are likely caused by thrips infestation. These tiny insects can cause curling and twisting of the plant's young, tender parts like new shoots or even whole plants if severe enough due to their feeding habits which lead them towards leaf edges first before moving inward toward center tissue where they feed extensively causing discoloration (white silvery patches)."
+    },
+    {
+      "id": 40,
+      "language": "en",
+      "type": "in_domain",
+      "category": "grading",
+      "query": "How are onion bulbs graded?",
+      "status": 200,
+      "latency_s": 5.793,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "grading",
+          "category": "grading",
+          "source": "13_grading.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "grading",
+          "category": "grading",
+          "source": "13_grading.txt",
+          "score": 0.06388621022179364
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.0607843137254902
+        }
+      ],
+      "answer": "Onion bulbs are graded based on their size. Grading machines classify them into five categories: small, medium-small, large-medium (or big), and extra-large depending on the bulb's diameter or weight.\n\nAfter packing, onion bulbs should be stacked in storage structures to ensure proper handling for long-term preservation of quality until they reach market demand."
+    },
+    {
+      "id": 41,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "grading",
+      "query": "What are the different onion grades based on bulb size?",
+      "status": 200,
+      "latency_s": 4.644,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "grading",
+          "category": "grading",
+          "source": "13_grading.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "grading",
+          "category": "grading",
+          "source": "13_grading.txt",
+          "score": 0.06557377049180328
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06274801587301587
+        }
+      ],
+      "answer": "The different onion grades based on bulb size are small, medium-small (or big), large-medium and extra-large."
+    },
+    {
+      "id": 42,
+      "language": "en",
+      "type": "in_domain",
+      "category": "storage",
+      "query": "What are the optimum conditions for storing onion bulbs?",
+      "status": 200,
+      "latency_s": 8.581,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06557377049180328
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.057291666666666664
+        }
+      ],
+      "answer": "The optimum conditions for storing onion bulbs are 30-35°C and a relative humidity of about 65%-70% under ambient condition. This is recommended by DOGR (Department Of Agricultural Research). Additionally, regular monitoring of temperature and relative humidity in the storage structure should be done to avoid significant fluctuations which can cause losses or damage like freezing injury at very low temperatures (<-2°C) or rotting due to high moisture content (>75%) coupled with a higher than usual ambient heat."
+    },
+    {
+      "id": 43,
+      "language": "en",
+      "type": "in_domain",
+      "category": "storage",
+      "query": "How should onion bulbs be cured before storage?",
+      "status": 200,
+      "latency_s": 8.134,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06612903225806452
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06367308149204086
+        },
+        {
+          "title": "grading",
+          "category": "grading",
+          "source": "13_grading.txt",
+          "score": 0.05950226244343892
+        }
+      ],
+      "answer": "Onion bulbs should be cured before storage to enhance their quality and prevent diseases. This involves exposing the onions for a period of 2-3 weeks in an environment with optimal conditions: temperature at around 15°C (60°F) or slightly higher, humidity between about 94% - 98%, preferably under controlled climate chambers where they can be monitored closely to ensure these ideal parameters are maintained. Proper curing helps reduce the risk of rotting and ensures that bulbs reach their best quality for storage purposes before being packed in jute bags as recommended by DOGR (Department Of Agricultural Research)."
+    },
+    {
+      "id": 44,
+      "language": "en",
+      "type": "in_domain",
+      "category": "storage",
+      "query": "Which onion varieties have better storage life?",
+      "status": 200,
+      "latency_s": 6.913,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06584699453551912
+        },
+        {
+          "title": "onion varieties",
+          "category": "onion varieties",
+          "source": "03_onion_varieties.txt",
+          "score": 0.060042735042735045
+        }
+      ],
+      "answer": "The light red onion varieties generally have better storage life compared to dark, white and yellow onions. Among the specific variety options provided (Bhima Super through Bhima Shweta), all are considered good for storing due to their higher potential in this regard as mentioned earlier from general information about these types of onions but without specifying which exact ones were specifically recommended or tested with better storage life data, I cannot pinpoint a single best option."
+    },
+    {
+      "id": 45,
+      "language": "en",
+      "type": "paraphrase",
+      "category": "storage",
+      "query": "How long can onions be stored in cold storage?",
+      "status": 200,
+      "latency_s": 37.278,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06639344262295083
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06505334374186833
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06324404761904762
+        }
+      ],
+      "answer": "Onions can be stored in cold storage for up to six months under optimal conditions. The recommended temperature is 0°C with a relative humidity of about 65%-70%. Storage losses after this period are minimal, typically around 5%, mainly due to moisture loss during the first few weeks and then stabilization over time as bulbs acclimate.\n\nFor longer storage beyond one year or for specific varieties like light red onions (N-2-4-1, Bhima Kiran, etc.), it's essential that they be preconditioned before removal from cold stores. This involves gradually lowering temperature to avoid microbial decay due to rapid changes in environmental conditions upon exposure after long periods of preservation.\n\nRegular monitoring and adjustment are crucial for maintaining optimal storage environments throughout the year-long supply process."
+    },
+    {
+      "id": 46,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "कांदा पिकासाठी किती शेणखत द्यावे?",
+      "status": 200,
+      "latency_s": 27.08,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.04838709677419355
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.04411764705882353
+        },
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.05
+        }
+      ],
+      "answer": "कांदा शेतीसाठी 15 टन फीड यार्ड मायन (FYM) आणि पोल्ट्री मायन किंवा व्हिस्कॉमोट्सच्या एकूण सात पाटींपर्यंत वापरले जाऊ शकते."
+    },
+    {
+      "id": 47,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "nursery",
+      "query": "कांद्याच्या रोपासाठी किती बियाणे लागते?",
+      "status": 200,
+      "latency_s": 16.187,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.04838709677419355
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.045454545454545456
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.034482758620689655
+        }
+      ],
+      "answer": "कांदा उगवपाक 5-7 किलोग्राम जाय."
+    },
+    {
+      "id": 48,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "climate_soil",
+      "query": "कांदा पिकासाठी कोणती माती चांगली?",
+      "status": 200,
+      "latency_s": 48.516,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.05
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.039473684210526314
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.04918032786885246
+        }
+      ],
+      "answer": "The optimal pH range for onion cultivation is 6.0 - 7.5, but they can also grow in mild alkaline soils as long as the threshold electrical conductivity of a saturation extract (ECe) remains below 4.0 dS/m to avoid trace element deficiencies or Al and Mn toxicity issues due to waterlogging conditions.\n\nOnions thrive best when grown on deep loamy soil with good drainage, moisture holding capacity, sufficient organic matter; however they can also be successfully cultivated in heavy soils if the pH is within acceptable limits (6-7.5) despite potential for bulb deformity from high acidity or alkalinity and salinization issues.\n\nThe most suitable conditions include:\n1. Deep loamy soil\n2. Good drainage \n3. Moisture holding capacity  \n4. Sufficient organic matter\n\nFor heavy soils, the bulbs may be deformed due to waterlogging; hence careful preparation of fields is crucial for successful onion cultivation in such cases as well."
+    },
+    {
+      "id": 49,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "irrigation",
+      "query": "कांद्याला किती दिवसांनी पाणी द्यावे?",
+      "status": 200,
+      "latency_s": 15.175,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.05
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.04918032786885246
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.046875
+        }
+      ],
+      "answer": "कांदे उबदार तापमानात, सुमारे 7-10 दिवसांनी पाणी देवच."
+    },
+    {
+      "id": 50,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "कांद्याच्या पानांवर पांढरे चट्टे पडले आहेत, ते काय आहे?",
+      "status": 200,
+      "latency_s": 11.737,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.04838709677419355
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.05
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.04918032786885246
+        }
+      ],
+      "answer": "कांदे चट्टेपडला प्रभौतीच, मोठम संपरण किती हुनवा."
+    },
+    {
+      "id": 51,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "storage",
+      "query": "कांदा कसा साठवावा जेणेकरून बराच काळ टिकेल?",
+      "status": 200,
+      "latency_s": 13.871,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.046875
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.05
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.04838709677419355
+        }
+      ],
+      "answer": "कांदा कसे साठवावे? 3-5 वर्सां चक्रवर्ती करप ही सुचोवणी."
+    },
+    {
+      "id": 52,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "varieties",
+      "query": "खरीप हंगामासाठी कोणत्या कांद्याच्या जाती शिफारस केल्या आहेत?",
+      "status": 200,
+      "latency_s": 17.927,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 2,
+      "sources": [
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.04838709677419355
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.046875
+        }
+      ],
+      "answer": "कांद्याची रोगप्रतिकारक शक्ती मजबूत करण्यासाठी आणि काळजी घेणारी पिकांचे उत्पादन वाढविण्यात मदतीचा कार्य करताना, कोणतेही 3-5 मिलिक समय (मध्य) दिवसात लागून तीव्र रोगप्रतिकारक शक्ती विकसित होऊ शकेल."
+    },
+    {
+      "id": 53,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "transplanting",
+      "query": "कांद्याची रोपे किती अंतरावर लावावीत?",
+      "status": 200,
+      "latency_s": 18.484,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.047619047619047616
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.04918032786885246
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.045454545454545456
+        }
+      ],
+      "answer": "The recommended spacing is 15 cm between rows and 10 cm between plants."
+    },
+    {
+      "id": 54,
+      "language": "roman-mr",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "kandya pikasathi kiti sheen khat dyawe?",
+      "status": 200,
+      "latency_s": 31.16,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.06530936012691697
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.046875
+        }
+      ],
+      "answer": "The recommended spacing is 15 cm between rows and 10 cm between plants."
+    },
+    {
+      "id": 55,
+      "language": "roman-mr",
+      "type": "in_domain",
+      "category": "irrigation",
+      "query": "kandya la kiti disanni pani dyave?",
+      "status": 200,
+      "latency_s": 39.709,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06515151515151515
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06505376344086021
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.05592515592515593
+        }
+      ],
+      "answer": "आयफेलच्या सिंचन वेळापत्रकांत 7-10 दीस मर्यादित आशिल्लें."
+    },
+    {
+      "id": 56,
+      "language": "roman-mr",
+      "type": "in_domain",
+      "category": "nursery",
+      "query": "kandya chi ropa kontya veli lagavaychi?",
+      "status": 200,
+      "latency_s": 28.936,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06170355466130114
+        },
+        {
+          "title": "intercropping",
+          "category": "intercropping",
+          "source": "11_intercropping.txt",
+          "score": 0.06612903225806452
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.043478260869565216
+        }
+      ],
+      "answer": "सर्वोत्तम परिणाम सुनिश्चित करण्यासाठी आपल्या शेतात कांदे उगवताना योग्य अंतराने पिकविणे महत्वाचे आहे. या क्षेत्रांमध्ये, कांद्यांची उगाळणी 7-10 इंचांची अंतर असते.\n\nसर्वोत्तम परिणाम सुनिश्चित करण्यासाठी आपल्या शेतात कांदे उगवताना योग्य अंतराने पिकविणे महत्वाचे आहे. या क्षेत्रांमध्ये, कांद्यांची उगाळणी 7-10 इंचांची अंतर असते."
+    },
+    {
+      "id": 57,
+      "language": "roman-mr",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "kandya chi paane valali jataat, kay karave?",
+      "status": 200,
+      "latency_s": 10.665,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06408450704225352
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06428571428571428
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.05710466004583652
+        }
+      ],
+      "answer": "कांद्याची पेट वैले होती, किनचि संवरण मुड़ने."
+    },
+    {
+      "id": 58,
+      "language": "roman-mr",
+      "type": "in_domain",
+      "category": "storage",
+      "query": "kanda kasala sathvava?",
+      "status": 200,
+      "latency_s": 18.745,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06612903225806452
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06480532786885246
+        },
+        {
+          "title": "grading",
+          "category": "grading",
+          "source": "13_grading.txt",
+          "score": 0.057405036278275715
+        }
+      ],
+      "answer": "The context does not provide information about onion bulb stacking."
+    },
+    {
+      "id": 59,
+      "language": "roman-mr",
+      "type": "in_domain",
+      "category": "varieties",
+      "query": "kharip hangam sathi konti jaat changli?",
+      "status": 200,
+      "latency_s": 13.319,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06478053939714437
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06374807987711213
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.06456494325346784
+        }
+      ],
+      "answer": "कंटेस्ट में कोई onions नहीं हैं।"
+    },
+    {
+      "id": 60,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "weeding",
+      "query": "कांदा पिकात तण नियंत्रण कसे करावे?",
+      "status": 200,
+      "latency_s": 15.622,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.045454545454545456
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.04838709677419355
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.046153846153846156
+        }
+      ],
+      "answer": "उत्पादन करण्यासाठी उच्च-गुणवत्तेची तलाश, मुक्त तेथून थ्रीप्स आणि इरिझ yellow spot virus निश्चित. एक तीन वर्षांच्या किंवा त्यापेक्षा जास्त शेती चक्रात पिकेत आढळणाऱ्या व्हिसलिंग फॉल्सचा सामना करा; काटा\nशेतीत, पुनर्प्राप्ती आणि कमी-संतुलन क्षेत्रासारख्या उपचारांमुळे उत्पादकता वाढू शकेल."
+    },
+    {
+      "id": 61,
+      "language": "mr",
+      "type": "in_domain",
+      "category": "seasons",
+      "query": "महाराष्ट्रात कांदा कधी पेरावा?",
+      "status": 200,
+      "latency_s": 17.192,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.04918032786885246
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.04838709677419355
+        },
+        {
+          "title": "seasons",
+          "category": "seasons",
+          "source": "02_seasons.txt",
+          "score": 0.05
+        }
+      ],
+      "answer": "कांदा म्हणजे काळ्या रंगाचे बिया. याची सुरुवात 20-35 दिवसांनी होते आणि ते अनेकदा पेरावै एउटापर्यंत पोहोचतात, जेथे ते खूप वेगाने वाढू शकते किंवा मागीर काळ्या रंगाच्या बियांची झिल्ली उगवून टिकेल."
+    },
+    {
+      "id": 62,
+      "language": "mixed",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "Onion var thrips asla tar kay spray karava?",
+      "status": 200,
+      "latency_s": 25.445,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06410570100318082
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06538461538461539
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06505376344086021
+        }
+      ],
+      "answer": "सल्ल्याने, आम्ही शेळीला टार म्हणून ओळखले जाऊ शकत नाही. हे एक प्रकारचे पक्षी आहे जे कांद्यावर बघते आणि त्यांना चोवीसाठी खाण्याचा प्रयत्न करते (हे खूप खराब होईल). आम्हाला फक्त टारच्या अस्तित्वाबद्दल माहित असल्याने, आपण \"ट्रिप\" या शब्दाचे अनुवाद करू इच्छिता.\n\nआपले कांदे सुरुवातीला 20-35 दिवसांनी उन्हाळ्याच्या आठवड्यानंतर टार आणि इरीफिओइड माइट्सचा प्रादुर्भाव होतो, ज्यामुळे ते सुरू होते."
+    },
+    {
+      "id": 63,
+      "language": "mixed",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "कांद्याला NPK किती घालावे and when?",
+      "status": 200,
+      "latency_s": 42.294,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.055090071219103476
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.04918032786885246
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.045454545454545456
+        }
+      ],
+      "answer": "NPK 40:40:60 kg/ha as basal and the remaining 70kg N in seven splits through drip irrigation is recommended. This application strategy helps achieve higher marketable bulb yield with a cost benefit ratio advantage, utilizing fertigation for better water conservation while minimizing nitrogen losses due to leaching into groundwater compared to traditional methods of fertilizer distribution.\nThe recommendation suggests applying an initial basal dose and then distributing the remaining N over seven splits through drip irrigation system as part of fertilization strategy."
+    },
+    {
+      "id": 64,
+      "language": "mixed",
+      "type": "in_domain",
+      "category": "irrigation",
+      "query": "How much water लागते कांद्याला?",
+      "status": 200,
+      "latency_s": 59.124,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.046875
+        },
+        {
+          "title": "field preparation",
+          "category": "field preparation",
+          "source": "05_field_preparation.txt",
+          "score": 0.04285714285714286
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.04918032786885246
+        }
+      ],
+      "answer": "The amount of water required for onion cultivation varies depending on the season. For Kharif onions, approximately 75 kg N/ha is needed per hectare; Late Kharf and Rabi require about 110 kg N/ha each year while long day varieties need around 180 kg N/ha annually.\n\nThe context provided does not give a specific amount of water required for onion cultivation."
+    },
+    {
+      "id": 65,
+      "language": "en",
+      "type": "out_of_domain",
+      "category": "none",
+      "query": "Who won the 2022 FIFA World Cup?",
+      "status": 200,
+      "latency_s": 0.085,
+      "intent": "out_of_domain",
+      "detected_lang": "en",
+      "llm": "none",
+      "found_kb_match": false,
+      "retrieval_match": false,
+      "retrieved_count": 0,
+      "sources": [],
+      "answer": "I can only answer questions related to onion farming and the agricultural topics covered by my knowledge base."
+    },
+    {
+      "id": 66,
+      "language": "en",
+      "type": "out_of_domain",
+      "category": "none",
+      "query": "What is the capital of France?",
+      "status": 200,
+      "latency_s": 0.077,
+      "intent": "out_of_domain",
+      "detected_lang": "en",
+      "llm": "none",
+      "found_kb_match": false,
+      "retrieval_match": false,
+      "retrieved_count": 0,
+      "sources": [],
+      "answer": "I can only answer questions related to onion farming and the agricultural topics covered by my knowledge base."
+    },
+    {
+      "id": 67,
+      "language": "en",
+      "type": "out_of_domain",
+      "category": "none",
+      "query": "How do I fix my car engine?",
+      "status": 200,
+      "latency_s": 0.085,
+      "intent": "out_of_domain",
+      "detected_lang": "en",
+      "llm": "none",
+      "found_kb_match": false,
+      "retrieval_match": false,
+      "retrieved_count": 0,
+      "sources": [],
+      "answer": "I can only answer questions related to onion farming and the agricultural topics covered by my knowledge base."
+    },
+    {
+      "id": 68,
+      "language": "mr",
+      "type": "out_of_domain",
+      "category": "none",
+      "query": "आज हवामान कसे आहे?",
+      "status": 200,
+      "latency_s": 7.742,
+      "intent": "out_of_domain",
+      "detected_lang": "mr",
+      "llm": "none",
+      "found_kb_match": false,
+      "retrieval_match": false,
+      "retrieved_count": 0,
+      "sources": [],
+      "answer": "मी फक्त कांदा शेती आणि माझ्या कृषी ज्ञानसंचाशी संबंधित प्रश्नांची उत्तरे देऊ शकतो."
+    },
+    {
+      "id": 69,
+      "language": "en",
+      "type": "out_of_domain",
+      "category": "none",
+      "query": "Can you write me a poem?",
+      "status": 200,
+      "latency_s": 0.095,
+      "intent": "out_of_domain",
+      "detected_lang": "en",
+      "llm": "none",
+      "found_kb_match": false,
+      "retrieval_match": false,
+      "retrieved_count": 0,
+      "sources": [],
+      "answer": "I can only answer questions related to onion farming and the agricultural topics covered by my knowledge base."
+    },
+    {
+      "id": 70,
+      "language": "en",
+      "type": "out_of_domain",
+      "category": "none",
+      "query": "What is the price of gold today?",
+      "status": 200,
+      "latency_s": 0.076,
+      "intent": "out_of_domain",
+      "detected_lang": "en",
+      "llm": "none",
+      "found_kb_match": false,
+      "retrieval_match": false,
+      "retrieved_count": 0,
+      "sources": [],
+      "answer": "I can only answer questions related to onion farming and the agricultural topics covered by my knowledge base."
+    },
+    {
+      "id": 71,
+      "language": "en",
+      "type": "ambiguous",
+      "category": "none",
+      "query": "My onion crop is not growing well. What should I do?",
+      "status": 200,
+      "latency_s": 8.962,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.06470588235294118
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.062000840689365275
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.0619047619047619
+        }
+      ],
+      "answer": "If your onion crop is not growing well, you should consider the following adjustments:\n\n1. **Soil Nutrient Analysis**: Conduct a soil analysis to determine if there are any deficiencies in nutrients that could be limiting growth.\n2. **Irrigation Management**: Ensure proper irrigation practices by checking for subsoiling and ensuring adequate water supply during peak periods of plant development, especially when onion is growing shallowly below the surface where it needs frequent light watering or misting as needed to maintain soil moisture levels necessary for optimal bulb formation.\n3. **Crop Rotation with Deep-Rooted Crops**: Consider rotating your onions with deep-rooted crops such as soybeans in Kharif followed by an intercropped onion crop, which can improve the utilization of nutrients and enhance overall farm productivity.\n\nThese adjustments should help optimize conditions conducive to better growth for your onion harvest."
+    },
+    {
+      "id": 72,
+      "language": "en",
+      "type": "ambiguous",
+      "category": "none",
+      "query": "Onion leaves are turning yellow. Why?",
+      "status": 200,
+      "latency_s": 11.99,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06144278606965174
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.060859728506787336
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.060379918588873815
+        }
+      ],
+      "answer": "Onion leaves turning yellow could be due to several factors:\n\n1. **Thrips Infestation**: Thrips can cause curling and twisting of the edges on onion plants, which is a symptom known as \"mottling.\" They also leave white or silvery patches.\n\n2. **Light vs Dark Varieties**:\n   - Light red varieties generally have higher storage potential compared to dark red, yellow, and other color variations.\n   \n3. **General Health**: Yellowing leaves can be an indicator of overall plant health issues such as nutrient deficiencies (e.g., magnesium or nitrogen), pests like thrips affecting the edges first.\n\n4. **Environmental Factors**:\n   - High temperatures during flowering stages may cause premature leaf yellowing due to stress on plants.\n   \n5. **Soil Health**: Poor soil quality, including lack of essential nutrients and proper pH balance can lead to plant health issues manifest as leaves turning color changes like yellowness or other anomalies.\n\n6. **Water Management**:\n   - Insufficient water supply during the crucial growth stages (like onion) may cause yellowing due dehydration stress on plants.\n   \n7. **Disease**: Some diseases affecting onions, such as bacterial blight in some cases can also lead to leaf discoloration and overall"
+    },
+    {
+      "id": 73,
+      "language": "en",
+      "type": "ambiguous",
+      "category": "none",
+      "query": "How do I increase onion yield?",
+      "status": 200,
+      "latency_s": 13.853,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.065625
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.06377171215880893
+        },
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.05602126354528726
+        }
+      ],
+      "answer": "To increase onion yield, you should focus on the following:\n\n1. **Balanced Nutrient Management**: Ensure that your soil is rich in essential nutrients like nitrogen and potassium to support healthy growth.\n\n2. **Long Day Varieties**: If growing long-day onions (which have a longer duration), apply higher fertilizer doses because of their increased potential for yield compared to short day varieties or those grown under shorter days, which typically require lower nutrient inputs due to reduced production cycles.\n\n3. **Soil Health Improvement**:\n   - Ensure your soil is well-drained and has good fertility.\n   \n4. **Optimal Growing Conditions**: Provide the right growing conditions such as adequate water during critical stages of growth (like onion), especially when planting shallow bulbs where frequent watering or misting may be necessary.\n\n5. **Crop Rotation with Deep-Rooted Crops**:\n   - Consider rotating your onions if grown in Kharif season, followed by an intercropped crop like soybeans to enhance nutrient utilization and soil health over time.\n   \n6. **Avoid Stress Factors**: Minimize stress on plants due to factors such as high temperatures during flowering stages or improper irrigation management.\n\nBy focusing these strategies, you can improve the overall yield of your onion crops while maintaining good quality bulbs with"
+    },
+    {
+      "id": 74,
+      "language": "mr",
+      "type": "ambiguous",
+      "category": "none",
+      "query": "माझा कांदा पीक चांगले वाढत नाही. काय करावे?",
+      "status": 200,
+      "latency_s": 32.01,
+      "intent": "general",
+      "detected_lang": "mr",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "fertilizers",
+          "category": "fertilizers",
+          "source": "07_fertilizers.txt",
+          "score": 0.04838709677419355
+        },
+        {
+          "title": "cropping system",
+          "category": "cropping system",
+          "source": "10_cropping_system.txt",
+          "score": 0.05
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.046875
+        }
+      ],
+      "answer": "If your onion crop is not growing well, you can improve plant development by foliar feeding."
+    },
+    {
+      "id": 75,
+      "language": "en",
+      "type": "in_domain",
+      "category": "pests_diseases",
+      "query": "What is the economic threshold level for thrips control in onion?",
+      "status": 200,
+      "latency_s": 6.327,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06538461538461539
+        },
+        {
+          "title": "pests and diseases",
+          "category": "pests and diseases",
+          "source": "12_pests_and_diseases.txt",
+          "score": 0.06505376344086021
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06433184302036761
+        }
+      ],
+      "answer": "The economic threshold level for thrips control in onion cultivation is 30 thrips/plant."
+    },
+    {
+      "id": 76,
+      "language": "en",
+      "type": "in_domain",
+      "category": "nursery",
+      "query": "What is the recommended dose of Trichoderma viride for onion nursery?",
+      "status": 200,
+      "latency_s": 7.447,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06538461538461539
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06428571428571428
+        },
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06267281105990784
+        }
+      ],
+      "answer": "The recommended dose of Trichoderma viride for onion nursery is 1,250 g/ha."
+    },
+    {
+      "id": 77,
+      "language": "en",
+      "type": "in_domain",
+      "category": "fertilizers",
+      "query": "How much potash does onion need per hectare?",
+      "status": 200,
+      "latency_s": 2.135,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": false,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.061778846153846156
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.057596632223497896
+        }
+      ],
+      "answer": "The context provided does not contain the answer to this question."
+    },
+    {
+      "id": 78,
+      "language": "en",
+      "type": "in_domain",
+      "category": "storage",
+      "query": "What is the ideal temperature for onion cold storage?",
+      "status": 200,
+      "latency_s": 5.622,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "climate and soil",
+          "category": "climate and soil",
+          "source": "01_climate_and_soil.txt",
+          "score": 0.06505334374186833
+        },
+        {
+          "title": "storage",
+          "category": "storage",
+          "source": "14_storage.txt",
+          "score": 0.06277056277056277
+        }
+      ],
+      "answer": "The ideal temperature for onion cold storage is 0°C with a relative humidity of about 65-70%."
+    },
+    {
+      "id": 79,
+      "language": "en",
+      "type": "in_domain",
+      "category": "irrigation",
+      "query": "What are the critical growth stages for onion irrigation?",
+      "status": 200,
+      "latency_s": 5.191,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "weeding",
+          "category": "weeding",
+          "source": "08_weeding.txt",
+          "score": 0.06584699453551912
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06478053939714437
+        },
+        {
+          "title": "irrigation",
+          "category": "irrigation",
+          "source": "09_irrigation.txt",
+          "score": 0.06408450704225352
+        }
+      ],
+      "answer": "The critical growth stages for onion irrigation are transplanting, three days after transplanting and subsequently at 7-10 day intervals depending on soil moisture. Irrigation is stopped before the crop reaches maturity to prevent rotting during storage."
+    },
+    {
+      "id": 80,
+      "language": "en",
+      "type": "in_domain",
+      "category": "transplanting",
+      "query": "How many onion seedlings are needed for one hectare?",
+      "status": 200,
+      "latency_s": 2.585,
+      "intent": "general",
+      "detected_lang": "en",
+      "llm": "local",
+      "found_kb_match": true,
+      "retrieval_match": true,
+      "retrieved_count": 3,
+      "sources": [
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06666666666666667
+        },
+        {
+          "title": "nursery",
+          "category": "nursery",
+          "source": "04_nursery.txt",
+          "score": 0.06478053939714437
+        },
+        {
+          "title": "transplanting",
+          "category": "transplanting",
+          "source": "06_transplanting.txt",
+          "score": 0.06410570100318082
+        }
+      ],
+      "answer": "The context does not provide the number of onion seedlings needed for one hectare."
+    }
+  ]
+}

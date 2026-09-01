@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "description": "Marathi-specific evaluation set for Krishi Bandhu V2. Designed to expose terminology and language-quality failures.",
+    "scoring": {
+      "correctness": "0=incorrect 1=mostly incorrect 2=partially correct 3=mostly correct 4=fully correct",
+      "marathi_quality": "0=unusable 1=heavily code-mixed 2=understandable but unnatural 3=good Marathi 4=natural Marathi",
+      "terminology": "0=incorrect 1=several incorrect terms 2=mostly correct 3=fully correct"
+    }
+  },
+  "questions": [
+    { "id": 1, "category": "soil", "query": "कांद्यासाठी कोणती माती चांगली आहे?" },
+    { "id": 2, "category": "soil", "query": "कांदा पिकासाठी मातीची pH किती असावी?" },
+    { "id": 3, "category": "soil", "query": "जड मातीत कांदा पिकवता येतो का?" },
+    { "id": 4, "category": "fertilizer", "query": "कांद्याला कोणते खत वापरावे?" },
+    { "id": 5, "category": "fertilizer", "query": "कांद्याच्या पिकाला किती नत्र द्यावे?" },
+    { "id": 6, "category": "fertilizer", "query": "कांद्यासाठी स्फुरद आणि पालाश किती लागते?" },
+    { "id": 7, "category": "fertilizer", "query": "कांद्याला शेणखत किती घालावे?" },
+    { "id": 8, "category": "irrigation", "query": "कांद्याच्या पिकाला किती वेळा पाणी द्यावे?" },
+    { "id": 9, "category": "irrigation", "query": "कांद्याला ठिबक सिंचन चांगले आहे का?" },
+    { "id": 10, "category": "nursery", "query": "रोपवाटिकेसाठी कोणती माती योग्य आहे?" },
+    { "id": 11, "category": "nursery", "query": "रोपवाटिकेसाठी किती बियाणे लागते?" },
+    { "id": 12, "category": "nursery", "query": "कांद्याच्या बियाण्यावर कोणते प्रक्रिया करावी?" },
+    { "id": 13, "category": "nursery", "query": "रोपवाटिकेत तण नियंत्रणासाठी काय करावे?" },
+    { "id": 14, "category": "transplanting", "query": "कांद्याची रोपे किती अंतरावर लावावीत?" },
+    { "id": 15, "category": "transplanting", "query": "कांद्याची रोपे किती खोलीवर लावावीत?" },
+    { "id": 16, "category": "varieties", "query": "खरीप हंगामासाठी कोणत्या कांद्याच्या जाती आहेत?" },
+    { "id": 17, "category": "varieties", "query": "रब्बी हंगामासाठी कोणती कांदा जात शिफारस केली आहे?" },
+    { "id": 18, "category": "pests", "query": "कांद्यामध्ये थ्रिप्सचा प्रादुर्भाव कसा ओळखावा?" },
+    { "id": 19, "category": "pests", "query": "कांद्याच्या पानांवर पांढरे ठिपके दिसत आहेत, काय करावे?" },
+    { "id": 20, "category": "diseases", "query": "कांद्याला जांभळा करपा रोग कसा ओळखावा?" },
+    { "id": 21, "category": "diseases", "query": "कांद्यात डँपिंग ऑफ रोग कसा नियंत्रित करावा?" },
+    { "id": 22, "category": "diseases", "query": "कांद्याच्या पानांवर तपकिरी ठिपके पडले आहेत, कोणत्या रोगाची लक्षणे आहेत?" },
+    { "id": 23, "category": "storage", "query": "कांदा दीर्घकाळ साठवण्यासाठी काय करावे?" },
+    { "id": 24, "category": "storage", "query": "कांदा थंडगार साठवणीत किती तापमान ठेवावे?" },
+    { "id": 25, "category": "storage", "query": "कोणत्या कांद्याच्या जातींची साठवणूक क्षमता चांगली आहे?" },
+    { "id": 26, "category": "grading", "query": "कांद्याचे प्रतवारीकरण कसे करावे?" },
+    { "id": 27, "category": "climate", "query": "कांदा पिकासाठी किती पाऊस आवश्यक आहे?" },
+    { "id": 28, "category": "climate", "query": "कांद्याच्या वाढीसाठी किती तापमान योग्य आहे?" },
+    { "id": 29, "category": "cropping", "query": "कांद्यासाठी कोणते पीक फेरपालट चांगले आहे?" },
+    { "id": 30, "category": "intercropping", "query": "कांद्यासोबत आंतरपीक म्हणून काय लावता येते?" },
+    { "id": 31, "category": "field_preparation", "query": "कांदा लागवडीपूर्वी शेताची मशागत कशी करावी?" },
+    { "id": 32, "category": "weeding", "query": "कांदा पिकातील तण नियंत्रण कसे करावे?" },
+    { "id": 33, "category": "transplanting", "query": "कांद्याची रोपे लावण्यासाठी कोणता हंगाम योग्य आहे?" },
+    { "id": 34, "category": "diseases", "query": "कांद्यात ऑनियन थ्रिप्स नियंत्रणासाठी कोणते कीटकनाशक वापरावे?" },
+    { "id": 35, "category": "diseases", "query": "कांद्याचा ट्विस्टर रोग म्हणजे काय आणि त्यावर नियंत्रण कसे करावे?" }
+  ]
+}

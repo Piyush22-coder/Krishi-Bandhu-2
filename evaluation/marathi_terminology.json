@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "description": "Controlled Marathi agricultural terminology validation list. These terms must be preserved accurately by the Marathi generation/translation layer. The system must NEVER substitute an onion-specific term with a different crop (e.g., onion -> बाजरी/आलू)."
+  },
+  "terminology": [
+    { "en": "onion", "mr": "कांदा", "note": "Must never be rendered as another crop" },
+    { "en": "fertilizer", "mr": "खत" },
+    { "en": "nitrogen", "mr": "नत्र" },
+    { "en": "phosphorus", "mr": "स्फुरद" },
+    { "en": "potash / potassium", "mr": "पालाश" },
+    { "en": "farmyard manure", "mr": "शेणखत", "alt": "सेंद्रिय खत" },
+    { "en": "vermicompost", "mr": "केंचुआ खत", "alt": "व्हर्मीकंपोस्ट" },
+    { "en": "thrips", "mr": "थ्रिप्स", "note": "pest name, keep as-is" },
+    { "en": "blight", "mr": "करपा" },
+    { "en": "purple blotch", "mr": "जांभळा करपा" },
+    { "en": "damping off", "mr": "डँपिंग ऑफ", "note": "disease name" },
+    { "en": "twister disease", "mr": "ट्विस्टर रोग" },
+    { "en": "irrigation", "mr": "सिंचन" },
+    { "en": "drip irrigation", "mr": "ठिबक सिंचन" },
+    { "en": "soil", "mr": "माती" },
+    { "en": "nursery", "mr": "रोपवाटिका" },
+    { "en": "seedling", "mr": "रोप" },
+    { "en": "seed", "mr": "बियाणे" },
+    { "en": "cultivation / planting", "mr": "लागवड" },
+    { "en": "transplanting", "mr": "पुनर्लागवड" },
+    { "en": "weeding", "mr": "तण नियंत्रण" },
+    { "en": "weed", "mr": "तण" },
+    { "en": "storage", "mr": "साठवणूक" },
+    { "en": "grading", "mr": "प्रतवारी" },
+    { "en": "spacing", "mr": "अंतर" },
+    { "en": "crop rotation", "mr": "पीक फेरपालट" },
+    { "en": "intercropping", "mr": "आंतरपीक" },
+    { "en": "kharif", "mr": "खरीप" },
+    { "en": "rabi", "mr": "रब्बी" },
+    { "en": "fungicide", "mr": "बुरशीनाशक" },
+    { "en": "insecticide", "mr": "कीटकनाशक" },
+    { "en": "yield", "mr": "उत्पादन" },
+    { "en": "hectare", "mr": "हेक्टर" },
+    { "en": "rainfall", "mr": "पाऊस" },
+    { "en": "temperature", "mr": "तापमान" }
+  ],
+  "forbidden_substitutions": [
+    "onion -> बाजरी (millet)",
+    "onion -> आलू (potato)",
+    "onion -> गहू (wheat)",
+    "FYM -> machine/मशीनरी",
+    "vermicompost -> unrelated term"
+  ]
+}

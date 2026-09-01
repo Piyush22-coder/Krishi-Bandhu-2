@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-en="Krishi Bandhu - Your AI Farming Companion" data-mr="कृषी बंधू - तुमचा एआय शेती सोबती">Krishi Bandhu - Your AI Farming Companion</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#88d982",
+                      "secondary": "#605e58",
+                      "on-background": "#1a1c1b",
+                      "surface-dim": "#dadad7",
+                      "on-secondary": "#ffffff",
+                      "outline": "#707a6c",
+                      "on-tertiary-fixed": "#341100",
+                      "secondary-container": "#e6e2d9",
+                      "surface-tint": "#1b6d24",
+                      "secondary-fixed-dim": "#cac6be",
+                      "on-secondary-fixed-variant": "#484740",
+                      "tertiary-container": "#ad5523",
+                      "on-primary-container": "#cbffc2",
+                      "secondary-fixed": "#e6e2d9",
+                      "inverse-primary": "#88d982",
+                      "inverse-surface": "#2f312f",
+                      "surface": "#f9f9f6",
+                      "inverse-on-surface": "#f1f1ee",
+                      "on-primary": "#ffffff",
+                      "background": "#f9f9f6",
+                      "primary-container": "#2e7d32",
+                      "surface-bright": "#f9f9f6",
+                      "on-surface": "#1a1c1b",
+                      "on-secondary-container": "#66645d",
+                      "on-tertiary-container": "#ffeee7",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#40493d",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#a3f69c",
+                      "on-secondary-fixed": "#1c1c16",
+                      "tertiary-fixed": "#ffdbcb",
+                      "surface-container-low": "#f4f4f1",
+                      "primary": "#0d631b",
+                      "on-tertiary-fixed-variant": "#793000",
+                      "tertiary": "#8e3e0b",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#bfcaba",
+                      "surface-container-high": "#e8e8e5",
+                      "surface-container": "#eeeeeb",
+                      "tertiary-fixed-dim": "#ffb692",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e2e3e0",
+                      "on-primary-fixed-variant": "#005312",
+                      "on-primary-fixed": "#002204",
+                      "surface-container-highest": "#e2e3e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "48px",
+                      "margin-mobile": "16px",
+                      "sm": "12px",
+                      "gutter": "16px",
+                      "base": "8px",
+                      "xl": "80px",
+                      "md": "24px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Montserrat"],
+                      "body-lg": ["Noto Sans"],
+                      "headline-sm": ["Montserrat"],
+                      "headline-lg": ["Montserrat"],
+                      "headline-md": ["Montserrat"],
+                      "body-md": ["Noto Sans"],
+                      "label-md": ["Noto Sans"],
+                      "body-sm": ["Noto Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .texture-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .ambient-shadow {
+            box-shadow: 0 4px 24px rgba(27, 58, 30, 0.08);
+        }
+        .ambient-shadow-hover:hover {
+            box-shadow: 0 2px 12px rgba(27, 58, 30, 0.04);
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col relative overflow-x-hidden">
+    <!-- Background Texture/Imagery -->
+    <div class="fixed inset-0 z-[-1] opacity-60 blur-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARNE9N3QbPHFj3VdehOXG1pYzW-Puexgusd5tERDFgb8iRr4rp8vQyFHA7dj4SK5FNIb8kXfbsfw4f6yKW_8CL2QlLo2je5EqrZ4h4bv_nc3da7kp7NWc9mw7ywumZ0O3y5S1mW-SXpRHjFD3Z0Jz6_-J9vNI9_s7ZUD8jEFxl_I1DiDKRTUmcAPPo5SPiONqYkbGyV7aUg-8IXdkZc9_U1doYjdrvxlaCsSXB5r99_EGm8EPRGWAjKQvrwiiug8qAIzY'); background-size: cover; background-position: center center;"></div>
+    <div class="fixed inset-0 z-[-1] texture-overlay"></div>
+
+    <!-- TopNavBar -->
+    <header class="bg-primary-container dark:bg-primary-container shadow-md sticky top-0 z-50">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base h-16 md:h-20">
+            <!-- Brand -->
+            <a class="text-headline-md font-headline-md font-bold text-on-primary-container flex items-center gap-2" href="index.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+                <span data-en="Krishi Bandhu" data-mr="कृषी बंधू">Krishi Bandhu</span>
+            </a>
+            <!-- Navigation - Desktop Only -->
+            <nav class="hidden md:flex items-center gap-md">
+                <a class="font-label-md text-label-md text-on-primary-container border-b-2 border-on-primary-container pb-1 hover:bg-primary/10 transition-colors px-2 py-1 rounded-sm" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+                <a class="font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container hover:bg-primary/10 transition-colors px-2 py-1 rounded-sm" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+                <a class="font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container hover:bg-primary/10 transition-colors px-2 py-1 rounded-sm" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+                <a class="font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container hover:bg-primary/10 transition-colors px-2 py-1 rounded-sm" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+            </nav>
+            <!-- Actions -->
+            <div class="flex items-center gap-sm md:gap-md">
+                <button class="lang-switch flex items-center gap-1 font-label-md text-label-md text-on-primary-container/80 hover:text-on-primary-container bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-full transition-all">
+                    <span class="material-symbols-outlined text-sm">language</span>
+                    <span>English ⇄ मराठी</span>
+                </button>
+                <a href="chat.html" class="bg-on-primary-container text-primary-container font-label-md text-label-md px-4 py-2 rounded-full font-bold hover:opacity-90 transition-opacity flex items-center gap-2">
+                    <span data-en="Try Now" data-mr="आता वापरून पहा">Try Now</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden text-on-primary-container p-2">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/50 hidden backdrop-blur-sm transition-all duration-300">
+        <div class="fixed top-0 right-0 w-72 h-full bg-background p-6 shadow-2xl flex flex-col gap-6">
+            <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+                <span class="font-headline-sm text-headline-sm text-primary font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined">eco</span>
+                    <span data-en="Menu" data-mr="मेनू">Menu</span>
+                </span>
+                <button id="close-drawer" class="text-on-surface p-1 hover:bg-surface-container rounded-full">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10 font-bold text-primary" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+            </nav>
+            <button class="lang-switch mt-auto bg-primary text-on-primary font-label-md text-label-md px-4 py-3 rounded-full font-bold flex items-center justify-center gap-2 shadow-md">
+                <span class="material-symbols-outlined text-sm">language</span>
+                <span>English ⇄ मराठी</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-grow flex flex-col relative z-0">
+        <!-- Hero Section -->
+        <section class="w-full px-margin-mobile md:px-margin-desktop py-xl lg:py-[120px] flex flex-col-reverse lg:flex-row items-center gap-xl">
+            <!-- Left: Typography & Actions -->
+            <div class="flex-1 flex flex-col items-start gap-md z-10 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-outline-variant/30 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    <span class="font-label-md text-label-md text-on-surface-variant" data-en="Smart Agriculture Companion" data-mr="स्मार्ट कृषी मार्गदर्शक">Smart Agriculture Companion</span>
+                </div>
+                <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">
+                    <span data-en="Your AI Farming Companion for" data-mr="कांदा लागवडीसाठी तुमचा">Your AI Farming Companion for</span> <span class="text-primary relative inline-block">
+                        <span data-en="Onion Cultivation" data-mr="एआय शेती सोबती">Onion Cultivation</span>
+                        <!-- Subtle underline decorative element -->
+                        <svg class="absolute w-full h-3 -bottom-1 left-0 text-tertiary-container/40" preserveAspectRatio="none" viewBox="0 0 100 10">
+                            <path d="M0,5 Q50,10 100,5" fill="none" stroke="currentColor" stroke-width="2"></path>
+                        </svg>
+                    </span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl" data-en="Get expert onion farming guidance through voice and text — in English or Marathi. From soil preparation to market prices, Krishi Bandhu is here to help you grow better." data-mr="आवाज आणि मजकुराद्वारे तज्ज्ञ कांदा शेती मार्गदर्शन मिळवा — इंग्रजी किंवा मराठीत. माती तयार करण्यापासून ते बाजारातील दरांपर्यंत, कृषी बंधू तुम्हाला अधिक चांगलं पीक घेण्यास मदत करेल.">
+                    Get expert onion farming guidance through voice and text — in English or Marathi. From soil preparation to market prices, Krishi Bandhu is here to help you grow better.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-sm w-full sm:w-auto mt-4">
+                    <a href="chat.html" class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3.5 rounded-full flex justify-center items-center gap-2 border-t border-white/20 shadow-sm hover:bg-primary/90 transition-all active:scale-95 text-center">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                        <span data-en="Start Chatting" data-mr="चॅट सुरू करा">Start Chatting</span>
+                    </a>
+                    <a href="knowledge-base.html" class="bg-secondary-container text-on-background font-label-md text-label-md px-6 py-3.5 rounded-full flex justify-center items-center gap-2 border border-outline-variant hover:bg-surface-container-high transition-all active:scale-95 text-center">
+                        <span class="material-symbols-outlined">menu_book</span>
+                        <span data-en="Explore Knowledge Base" data-mr="माहिती केंद्र पहा">Explore Knowledge Base</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Right: Illustration / Visual -->
+            <div class="flex-1 relative w-full max-w-lg lg:max-w-none flex justify-center lg:justify-end">
+                <!-- Decorative traditional pattern frame -->
+                <div class="absolute inset-0 border-2 border-tertiary-container/10 rounded-3xl transform rotate-3 scale-105 hidden md:block"></div>
+                <!-- Main Image Container -->
+                <div class="relative w-full aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden ambient-shadow border border-surface-container-high bg-surface">
+                    <img class="w-full h-full object-cover" alt="Indian farmer in onion field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR1iffZSX2SXQd4Z2bhu3AKnOG2uMCyKLyqoLl9ZcAnlDpc-NxQmduCkHz7JO5BZhIIX9WP6WULZ0fZNtaDO-VAXnu0CVyGPlkW8Wa967aYhTLySptOeiQAzB4Y1HL9hrjskLxC18G0hlHG7kSXlrI-Rjn8fQMh35CG2_VTy3_sQe280XoYyT3irIbz3LKXPe6-s9BzfpyPCPTOxCllruzJnZCuhn8G5i4pDH1ytxinPOnkPPcuPlzXg">
+                </div>
+                <!-- Floating UI Elements -->
+                <div class="absolute -bottom-6 -left-6 md:bottom-12 md:-left-12 bg-surface rounded-xl p-4 ambient-shadow border border-outline-variant/20 flex items-center gap-3 animate-[bounce_4s_ease-in-out_infinite]">
+                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                        <span class="material-symbols-outlined">mic</span>
+                    </div>
+                    <div>
+                        <p class="font-label-md text-label-md text-on-surface" data-en="Voice Input Ready" data-mr="आवाज नोंदणी तयार">Voice Input Ready</p>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant" data-en="Speak in Marathi" data-mr="मराठीत बोला">Speak in Marathi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider Motif -->
+        <div class="w-full flex justify-center py-8 opacity-40">
+            <svg class="text-primary" fill="currentColor" height="20" viewBox="0 0 40 20" width="40">
+                <path d="M20 0C20 0 30 10 40 10C30 10 20 20 20 20C20 20 10 10 0 10C10 10 20 0 20 0Z"></path>
+            </svg>
+        </div>
+
+        <!-- Features Section (Bento Grid Style) -->
+        <section class="w-full px-margin-mobile md:px-margin-desktop py-xl bg-surface-container-low rounded-t-[40px] border-t border-outline-variant/10">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <h2 class="font-headline-md text-headline-md text-on-background mb-4" data-en="Empowering Farmers with Technology" data-mr="शेतकऱ्यांना तंत्रज्ञानाने सक्षम बनवणे">Empowering Farmers with Technology</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant" data-en="Simple, accessible tools designed specifically for the unique needs of onion cultivators in India." data-mr="भारतातील कांदा उत्पादकांच्या विशिष्ट गरजांसाठी डिझाइन केलेली सोपी आणि सुलभ साधने.">Simple, accessible tools designed specifically for the unique needs of onion cultivators in India.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-sm md:gap-gutter">
+                <!-- Card 1 -->
+                <div class="bg-surface rounded-2xl p-6 border border-secondary-container ambient-shadow ambient-shadow-hover transition-all duration-300 flex flex-col h-full group">
+                    <div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">smart_toy</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-background mb-2" data-en="AI Farming Assistant" data-mr="एआय शेती सहाय्यक">AI Farming Assistant</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow" data-en="Instant answers to your farming questions, from pest control to irrigation scheduling." data-mr="कीड नियंत्रणापासून ते सिंचन नियोजनापर्यंत तुमच्या शेतीविषयक प्रश्नांची झटपट उत्तरे.">
+                        Instant answers to your farming questions, from pest control to irrigation scheduling.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-surface rounded-2xl p-6 border border-secondary-container ambient-shadow ambient-shadow-hover transition-all duration-300 flex flex-col h-full group lg:translate-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">mic</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-background mb-2" data-en="Voice Support" data-mr="ऑडिओ सपोर्ट">Voice Support</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow" data-en="No typing needed. Just ask your questions out loud and get spoken responses." data-mr="टाईप करण्याची गरज नाही. फक्त तुमचे प्रश्न बोला आणि मराठी किंवा इंग्रजीत उत्तर मिळवा.">
+                        No typing needed. Just ask your questions out loud and get spoken responses.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-surface rounded-2xl p-6 border border-secondary-container ambient-shadow ambient-shadow-hover transition-all duration-300 flex flex-col h-full group">
+                    <div class="w-12 h-12 rounded-xl bg-primary-fixed-dim text-on-primary-fixed flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">translate</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-background mb-2" data-en="English + Marathi" data-mr="इंग्रजी + मराठी">English + Marathi</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow" data-en="Fully bilingual interface and assistance. Switch languages effortlessly at any time." data-mr="पूर्णपणे द्विभाषिक इंटरफेस आणि मदत. कोणत्याही वेळी सहज भाषा बदला.">
+                        Fully bilingual interface and assistance. Switch languages effortlessly at any time.
+                    </p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-surface rounded-2xl p-6 border border-secondary-container ambient-shadow ambient-shadow-hover transition-all duration-300 flex flex-col h-full group lg:translate-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-surface-tint text-on-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">spa</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm text-on-background mb-2" data-en="Onion Expertise" data-mr="कांदा लागवडीचे ज्ञान">Onion Expertise</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow" data-en="Specialized knowledge base focused entirely on the lifecycle of onion crops." data-mr="कांदा पिकाच्या संपूर्ण जीवनचक्रावर आधारित विशेष माहिती आणि उपाय.">
+                        Specialized knowledge base focused entirely on the lifecycle of onion crops.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-container dark:bg-primary-container border-t border-outline-variant/20 relative z-10 mt-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-lg space-y-md md:space-y-0">
+            <!-- Brand Logo -->
+            <div class="font-headline-sm text-headline-sm text-on-primary-container flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+                <span data-en="Krishi Bandhu" data-mr="कृषी बंधू">Krishi Bandhu</span>
+            </div>
+            <!-- Links -->
+            <nav class="flex flex-wrap justify-center gap-md">
+                <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="about.html" data-en="About" data-mr="आमच्याबद्दल">About</a>
+                <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="chat.html" data-en="Contact" data-mr="संपर्क साधा">Contact</a>
+                <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="#" data-en="Privacy" data-mr="गोपनीयता">Privacy</a>
+                <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="about.html#faq" data-en="Help" data-mr="मदत">Help</a>
+                <a class="font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container hover:opacity-80 transition-opacity" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+            </nav>
+            <!-- Copyright -->
+            <div class="font-body-sm text-body-sm text-on-primary-container/80 text-center md:text-right" data-en="© 2026 Krishi Bandhu. Made for Indian Farmers 🇮🇳" data-mr="© २०२६ कृषी बंधू. भारतीय शेतकऱ्यांसाठी समर्पित 🇮🇳">
+                © 2026 Krishi Bandhu. Made for Indian Farmers 🇮🇳
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bilingual Toggle and Mobile Drawer JS Script -->
+    <script>
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('lang') || 'en';
+            const newLang = currentLang === 'en' ? 'mr' : 'en';
+            localStorage.setItem('lang', newLang);
+            applyLanguage(newLang);
+        }
+
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+                        el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('lang') || 'en';
+            applyLanguage(savedLang);
+            
+            document.querySelectorAll('.lang-switch').forEach(btn => {
+                btn.addEventListener('click', toggleLanguage);
+            });
+
+            // Mobile Menu Drawer Functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const closeDrawerBtn = document.getElementById('close-drawer');
+
+            if (mobileMenuBtn && mobileDrawer && closeDrawerBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileDrawer.classList.remove('hidden');
+                });
+                closeDrawerBtn.addEventListener('click', () => {
+                    mobileDrawer.classList.add('hidden');
+                });
+                mobileDrawer.addEventListener('click', (e) => {
+                    if (e.target === mobileDrawer) {
+                        mobileDrawer.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

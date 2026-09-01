@@ -1,0 +1,933 @@
+ <!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-en="Krishi Bandhu - AI Chat Assistant" data-mr="कृषी बंधू - एआय चॅट सहाय्यक">Krishi Bandhu - AI Chat Assistant</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#88d982",
+                      "secondary": "#605e58",
+                      "on-background": "#1a1c1b",
+                      "surface-dim": "#dadad7",
+                      "on-secondary": "#ffffff",
+                      "outline": "#707a6c",
+                      "on-tertiary-fixed": "#341100",
+                      "secondary-container": "#e6e2d9",
+                      "surface-tint": "#1b6d24",
+                      "secondary-fixed-dim": "#cac6be",
+                      "on-secondary-fixed-variant": "#484740",
+                      "tertiary-container": "#ad5523",
+                      "on-primary-container": "#cbffc2",
+                      "secondary-fixed": "#e6e2d9",
+                      "inverse-primary": "#88d982",
+                      "inverse-surface": "#2f312f",
+                      "surface": "#f9f9f6",
+                      "inverse-on-surface": "#f1f1ee",
+                      "on-primary": "#ffffff",
+                      "background": "#f9f9f6",
+                      "primary-container": "#2e7d32",
+                      "surface-bright": "#f9f9f6",
+                      "on-surface": "#1a1c1b",
+                      "on-secondary-container": "#66645d",
+                      "on-tertiary-container": "#ffeee7",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#40493d",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#a3f69c",
+                      "on-secondary-fixed": "#1c1c16",
+                      "tertiary-fixed": "#ffdbcb",
+                      "surface-container-low": "#f4f4f1",
+                      "primary": "#0d631b",
+                      "on-tertiary-fixed-variant": "#793000",
+                      "tertiary": "#8e3e0b",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#bfcaba",
+                      "surface-container-high": "#e8e8e5",
+                      "surface-container": "#eeeeeb",
+                      "tertiary-fixed-dim": "#ffb692",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e2e3e0",
+                      "on-primary-fixed-variant": "#005312",
+                      "on-primary-fixed": "#002204",
+                      "surface-container-highest": "#e2e3e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "48px",
+                      "margin-mobile": "16px",
+                      "sm": "12px",
+                      "gutter": "16px",
+                      "base": "8px",
+                      "xl": "80px",
+                      "md": "24px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Montserrat"],
+                      "body-lg": ["Noto Sans"],
+                      "headline-sm": ["Montserrat"],
+                      "headline-lg": ["Montserrat"],
+                      "headline-md": ["Montserrat"],
+                      "body-md": ["Noto Sans"],
+                      "label-md": ["Noto Sans"],
+                      "body-sm": ["Noto Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .texture-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .slide-up-fade {
+            animation: slideUpFade 0.3s ease-out forwards;
+        }
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbars */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(234, 238, 235, 0.4);
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(46, 125, 50, 0.25);
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(46, 125, 50, 0.5);
+        }
+    </style>
+</head>
+<body class="h-full bg-background flex flex-col font-body-md text-on-surface relative overflow-hidden">
+    <!-- Floating nature watermarks -->
+    <div class="fixed top-12 left-0 opacity-[0.03] pointer-events-none text-primary z-0 select-none">
+        <span class="material-symbols-outlined text-[300px]">psychiatry</span>
+    </div>
+    <div class="fixed bottom-12 right-0 opacity-[0.03] pointer-events-none text-tertiary z-0 select-none">
+        <span class="material-symbols-outlined text-[350px]">local_florist</span>
+    </div>
+
+    <!-- TopNavBar -->
+    <header class="bg-primary-container dark:bg-primary-container shadow-md flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base h-16 md:h-20 z-50 shrink-0">
+        <a class="text-headline-md font-headline-md font-bold text-on-primary-container flex items-center gap-2" href="index.html">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+            <span data-en="Krishi Bandhu" data-mr="कृषी बंधू">Krishi Bandhu</span>
+        </a>
+        <nav class="hidden md:flex space-x-md items-center">
+            <a class="text-on-primary-container/80 hover:text-on-primary-container font-label-md text-label-md hover:bg-primary/10 transition-colors px-3 py-2 rounded-md" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+            <a class="text-on-primary-container border-b-2 border-on-primary-container pb-1 font-label-md text-label-md px-3 py-2 font-bold" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+            <a class="text-on-primary-container/80 hover:text-on-primary-container font-label-md text-label-md hover:bg-primary/10 transition-colors px-3 py-2 rounded-md" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+            <a class="text-on-primary-container/80 hover:text-on-primary-container font-label-md text-label-md hover:bg-primary/10 transition-colors px-3 py-2 rounded-md" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+        </nav>
+        <div class="flex items-center space-x-sm">
+            <button id="tts-toggle" onclick="toggleTts()" class="flex items-center gap-1 font-label-md text-label-md text-on-primary-container/90 bg-primary/20 hover:bg-primary/30 px-3 py-1.5 rounded-full transition-all border border-on-primary-container/20">
+                <span class="material-symbols-outlined text-sm" id="tts-icon">volume_up</span>
+                <span id="tts-status" data-en="Voice Output: ON" data-mr="आवाज उत्तर: सुरू">Voice Output: ON</span>
+            </button>
+            <button class="lang-switch flex items-center gap-1 font-label-md text-label-md text-on-primary-container/90 hover:text-on-primary-container bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-full transition-all border border-on-primary-container/20">
+                <span class="material-symbols-outlined text-sm">language</span>
+                <span>English ⇄ मराठी</span>
+            </button>
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-on-primary-container p-2">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/50 hidden backdrop-blur-sm transition-all duration-300">
+        <div class="fixed top-0 right-0 w-72 h-full bg-background p-6 shadow-2xl flex flex-col gap-6">
+            <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+                <span class="font-headline-sm text-headline-sm text-primary font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined">eco</span>
+                    <span data-en="Menu" data-mr="मेनू">Menu</span>
+                </span>
+                <button id="close-drawer" class="text-on-surface p-1 hover:bg-surface-container rounded-full">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10 font-bold text-primary" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+            </nav>
+            <button class="lang-switch mt-auto bg-primary text-on-primary font-label-md text-label-md px-4 py-3 rounded-full font-bold flex items-center justify-center gap-2 shadow-md">
+                <span class="material-symbols-outlined text-sm">language</span>
+                <span>English ⇄ मराठी</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Chat Workspace -->
+    <main class="flex-1 flex overflow-hidden texture-bg z-10 h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)]">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-surface-container-low/90 backdrop-blur-sm border-r border-outline-variant/30 hidden md:flex flex-col p-md shrink-0">
+            <!-- Sidebar Graphic Banner -->
+            <div class="mb-md rounded-2xl overflow-hidden shadow-sm border border-primary-container/20 relative group shrink-0">
+                <img src="sidebar_banner.png" alt="Krishi Bandhu AI Onion Assistant" class="w-full h-40 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-3 flex flex-col justify-end">
+                    <span class="text-xs font-bold text-emerald-300 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">eco</span>
+                        <span data-en="Krishi Bandhu AI" data-mr="कृषी बंधू एआय">Krishi Bandhu AI</span>
+                    </span>
+                    <p class="text-[11px] text-white/90 leading-tight font-medium mt-0.5" data-en="Smart Onion Cultivation & Disease Advisory Portal" data-mr="कांदा लागवड व रोग नियंत्रण मार्गदर्शक">Smart Onion Cultivation & Disease Advisory Portal</p>
+                </div>
+            </div>
+
+            <h2 class="font-headline-sm text-headline-sm text-primary mb-sm flex items-center gap-1.5 font-bold" data-en="Topics" data-mr="विषय">
+                <span class="material-symbols-outlined text-lg">grid_view</span>
+                <span data-en="Topics" data-mr="विषय">Topics</span>
+            </h2>
+            <div class="space-y-1 mb-md overflow-y-auto pr-1 flex-1 custom-scrollbar">
+                <button onclick="setTopic('01_climate_and_soil')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-variant transition-colors flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-tertiary text-[18px]">water_drop</span>
+                    <span data-en="Climate & Soil" data-mr="हवामान आणि माती">Climate & Soil</span>
+                </button>
+                <button onclick="setTopic('02_seasons')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-variant transition-colors flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-tertiary text-[18px]">calendar_month</span>
+                    <span data-en="Seasons" data-mr="हंगाम">Seasons</span>
+                </button>
+                <button onclick="setTopic('03_onion_varieties')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-variant transition-colors flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-tertiary text-[18px]">spa</span>
+                    <span data-en="Varieties" data-mr="वाण">Varieties</span>
+                </button>
+                <button onclick="setTopic('04_nursery')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-variant transition-colors flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-tertiary text-[18px]">eco</span>
+                    <span data-en="Nursery" data-mr="रोपवाटिका">Nursery</span>
+                </button>
+                <button onclick="setTopic('07_fertilizers')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-variant transition-colors flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-tertiary text-[18px]">compost</span>
+                    <span data-en="Fertilizers" data-mr="खते">Fertilizers</span>
+                </button>
+                <button onclick="setTopic('12_pests_and_diseases')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-variant transition-colors flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-tertiary text-[18px]">coronavirus</span>
+                    <span data-en="Pests & Diseases" data-mr="कीड आणि रोग">Pests & Diseases</span>
+                </button>
+                <button onclick="setTopic('14_storage')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-variant transition-colors flex items-center space-x-2 text-on-surface-variant font-body-sm text-body-sm">
+                    <span class="material-symbols-outlined text-tertiary text-[18px]">warehouse</span>
+                    <span data-en="Storage" data-mr="साठवणूक">Storage</span>
+                </button>
+            </div>
+            <div class="pt-2 border-t border-outline-variant/30">
+                <button onclick="openSettingsModal()" class="w-full px-3 py-2 rounded-xl bg-surface hover:bg-surface-variant text-on-surface-variant font-label-md text-xs flex items-center justify-between border border-outline-variant/20 transition-all">
+                    <span class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm">settings</span>
+                        <span data-en="Settings" data-mr="सेटिंग्ज">Settings</span>
+                    </span>
+                    <span class="material-symbols-outlined text-xs">chevron_right</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area: Native Bilingual RAG Assistant -->
+        <div class="flex-1 flex flex-col relative w-full h-full p-2 md:p-4 max-w-6xl mx-auto overflow-hidden min-h-0">
+            <div class="w-full h-full flex-1 rounded-2xl overflow-hidden shadow-xl border border-primary-container/20 bg-surface/95 backdrop-blur-md flex flex-col min-h-0">
+                <!-- Action Header Bar -->
+                <div class="flex items-center justify-between px-4 py-3 bg-primary-container text-on-primary-container border-b border-primary/20 shrink-0">
+                    <div class="flex items-center gap-2 font-label-md text-label-md font-bold">
+                        <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+                        <span data-en="AI Onion Farming Assistant" data-mr="एआय कांदा शेती मार्गदर्शक">AI Onion Farming Assistant</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Language Selector Dropdown (Auto / English / Marathi) -->
+                        <div class="flex items-center gap-1 bg-on-primary-container/10 px-2 py-1 rounded-lg border border-on-primary-container/20">
+                            <span class="material-symbols-outlined text-sm text-on-primary-container/80">translate</span>
+                            <select id="chat-lang-select" class="bg-transparent text-on-primary-container font-label-md text-xs border-none focus:ring-0 cursor-pointer pr-1 py-0.5">
+                                <option value="auto" class="bg-surface text-on-surface" data-en="Auto Detect" data-mr="आपोआप (Auto)">Auto Detect</option>
+                                <option value="en" class="bg-surface text-on-surface">English</option>
+                                <option value="mr" class="bg-surface text-on-surface">मराठी (Marathi)</option>
+                            </select>
+                        </div>
+
+                        <button onclick="startVoiceInput()" class="flex items-center gap-1 px-3 py-1.5 bg-on-primary-container/10 hover:bg-on-primary-container/20 text-on-primary-container rounded-full font-label-md text-xs transition-all border border-on-primary-container/20 active:scale-95">
+                            <span class="material-symbols-outlined text-sm text-red-400" style="font-variation-settings: 'FILL' 1;">mic</span>
+                            <span data-en="Voice" data-mr="बोलून">Voice</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Voice Listening Indicator Banner -->
+                <div id="voice-indicator" class="hidden px-4 py-2 bg-red-500/10 border-b border-red-500/20 flex items-center justify-center gap-3 animate-pulse shrink-0">
+                    <span class="w-3 h-3 rounded-full bg-red-600 animate-ping"></span>
+                    <span class="font-label-md text-label-md text-red-700 font-bold" data-en="Listening to voice... Speak your question now!" data-mr="आवाज ऐकत आहे... आता तुमचा प्रश्न बोला!">Listening to voice... Speak your question now!</span>
+                </div>
+
+                <!-- Scrollable Messages Container -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar flex flex-col">
+                    <!-- Welcome Message -->
+                    <div class="flex gap-3 max-w-3xl slide-up-fade">
+                        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md">
+                            <span class="material-symbols-outlined text-lg">smart_toy</span>
+                        </div>
+                        <div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-4 text-on-surface space-y-2 shadow-sm">
+                            <div class="flex items-center gap-2 text-xs font-bold text-primary">
+                                <span class="material-symbols-outlined text-sm">eco</span>
+                                <span data-en="Krishi Bandhu RAG Assistant" data-mr="कृषी बंधू आरएजी सहाय्यक">Krishi Bandhu RAG Assistant</span>
+                            </div>
+                            <p class="font-body-md text-sm leading-relaxed" data-en="Welcome! Ask me any question about onion cultivation, nursery, fertilizers, irrigation, pest/disease control, harvesting, or storage. I answer in English or Marathi based on verified agricultural knowledge." data-mr="नमस्कार! कांदा लागवड, रोपवाटिका, खते, सिंचन, कीड व रोग नियंत्रण, काढणी किंवा साठवणुकीबद्दल काहीही विचारा. मी इंग्रजी आणि मराठीत अचूक माहिती देईन.">
+                                Welcome! Ask me any question about onion cultivation, nursery, fertilizers, irrigation, pest/disease control, harvesting, or storage. I answer in English or Marathi based on verified agricultural knowledge.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading / Thinking Indicator -->
+                <div id="chat-loading" class="hidden px-4 py-2 flex items-center gap-3 text-primary text-xs font-bold shrink-0 bg-surface-container-low/50 border-t border-outline-variant/20">
+                    <div class="flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0ms"></span>
+                        <span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 150ms"></span>
+                        <span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 300ms"></span>
+                    </div>
+                    <span data-en="Searching Onion Knowledge Base & generating answer..." data-mr="माहिती केंद्रात शोध घेत आहे...">Searching Onion Knowledge Base & generating answer...</span>
+                </div>
+
+                <!-- Chat Input Form Bar -->
+                <form id="chat-form" onsubmit="return handleChatSubmit(event)" class="p-3 bg-surface-container-lowest border-t border-outline-variant/30 flex items-center gap-2 shrink-0">
+                    <input type="text" id="chat-input" class="flex-1 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface text-on-surface text-sm px-4 py-3 outline-none" placeholder="Ask your question here in English or Marathi..." data-en="Ask your question here in English or Marathi..." data-mr="तुमचा प्रश्न येथे विचार किंवा टाईप करा (मराठी/English)..." autocomplete="off">
+                    <button type="submit" id="send-btn" class="bg-primary text-on-primary hover:bg-primary-container px-5 py-3 rounded-xl font-bold font-label-md flex items-center gap-1 shadow-md transition-all active:scale-95 shrink-0">
+                        <span data-en="Send" data-mr="पाठवा">Send</span>
+                        <span class="material-symbols-outlined text-sm">send</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Disease Predictor Modal (Decision Tree) -->
+    <div id="disease-modal" class="fixed inset-0 z-50 bg-black/60 hidden backdrop-blur-sm justify-center items-center p-4">
+        <div class="bg-background max-w-lg w-full rounded-2xl p-6 shadow-2xl relative border border-primary/20 flex flex-col gap-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeDiseaseModal()" class="absolute top-4 right-4 text-on-surface p-1 hover:bg-surface-container rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="flex items-center gap-2 text-primary font-bold font-headline-sm">
+                <span class="material-symbols-outlined text-2xl">nature_people</span>
+                <span data-en="Decision Tree Disease Doctor" data-mr="डिसिजन ट्री रोग निदान">Decision Tree Disease Doctor</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant" data-en="Select the symptoms observed on your onion crop:" data-mr="तुमच्या कांदा पिकावर दिसणारी लक्षणे निवडा:">Select the symptoms observed on your onion crop:</p>
+            <div class="space-y-2 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-curling" class="rounded text-primary focus:ring-primary"> Curling & twisting leaves</label>
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-yellow" class="rounded text-primary focus:ring-primary"> Yellow mottling on leaf edges</label>
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-purple" class="rounded text-primary focus:ring-primary"> Purplish-brown spots on foliage</label>
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-spindle" class="rounded text-primary focus:ring-primary"> Spindle-shaped spots with pink border</label>
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-twisted" class="rounded text-primary focus:ring-primary"> Abnormally elongated twisted neck</label>
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-topple" class="rounded text-primary focus:ring-primary"> Nursery seedlings toppling over</label>
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-diamond" class="rounded text-primary focus:ring-primary"> Diamond-shaped straw-colored spots</label>
+                <label class="flex items-center gap-2 text-sm text-on-surface p-2 rounded-lg hover:bg-surface-container cursor-pointer"><input type="checkbox" id="sym-silvery" class="rounded text-primary focus:ring-primary"> Silvery-white patches on foliage</label>
+            </div>
+            <button onclick="runDiseasePrediction()" class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold font-label-md hover:bg-primary-container transition-all shadow-md">
+                <span data-en="Diagnose Disease (Run Decision Tree)" data-mr="रोग निदान करा (डिसिजन ट्री)">Diagnose Disease (Run Decision Tree)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Risk Predictor Modal (Random Forest) -->
+    <div id="risk-modal" class="fixed inset-0 z-50 bg-black/60 hidden backdrop-blur-sm justify-center items-center p-4">
+        <div class="bg-background max-w-lg w-full rounded-2xl p-6 shadow-2xl relative border border-tertiary/20 flex flex-col gap-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeRiskModal()" class="absolute top-4 right-4 text-on-surface p-1 hover:bg-surface-container rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="flex items-center gap-2 text-tertiary font-bold font-headline-sm">
+                <span class="material-symbols-outlined text-2xl">cloud_sync</span>
+                <span data-en="Random Forest Outbreak Predictor" data-mr="रँडम फॉरेस्ट रोग धोका अंदाज">Random Forest Outbreak Predictor</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant" data-en="Enter current field weather & environmental parameters:" data-mr="सध्याच्या वातावरणाची माहिती प्रविष्ट करा:">Enter current field weather & environmental parameters:</p>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-on-surface block">Temperature (°C): <span id="val-temp" class="text-tertiary">28</span></label>
+                    <input type="range" id="rf-temp" min="10" max="45" value="28" oninput="document.getElementById('val-temp').innerText=this.value" class="w-full accent-tertiary">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-on-surface block">Humidity (%): <span id="val-hum" class="text-tertiary">85</span></label>
+                    <input type="range" id="rf-hum" min="30" max="100" value="85" oninput="document.getElementById('val-hum').innerText=this.value" class="w-full accent-tertiary">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-on-surface block">Rainfall (mm): <span id="val-rain" class="text-tertiary">120</span></label>
+                    <input type="range" id="rf-rain" min="0" max="300" value="120" oninput="document.getElementById('val-rain').innerText=this.value" class="w-full accent-tertiary">
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="rf-waterlogged" class="rounded text-tertiary focus:ring-tertiary" checked>
+                    <label for="rf-waterlogged" class="text-sm text-on-surface font-bold">Field is Waterlogged</label>
+                </div>
+            </div>
+            <button onclick="runRiskPrediction()" class="w-full bg-tertiary text-on-tertiary py-3 rounded-xl font-bold font-label-md hover:bg-tertiary-container transition-all shadow-md">
+                <span data-en="Predict Outbreak Risk (Run Random Forest)" data-mr="धोक्याचा अंदाज घ्या (रँडम फॉरेस्ट)">Predict Outbreak Risk (Run Random Forest)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/60 hidden backdrop-blur-sm justify-center items-center p-4">
+        <div class="bg-background max-w-md w-full rounded-2xl p-6 shadow-2xl relative border border-outline-variant/30 flex flex-col gap-4">
+            <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-on-surface p-1 hover:bg-surface-container rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="flex items-center gap-2 text-primary font-bold font-headline-sm">
+                <span class="material-symbols-outlined text-2xl">settings</span>
+                <span data-en="Onion AI Settings" data-mr="कांदा एआय सेटिंग्ज">Onion AI Settings</span>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <button onclick="clearChatMemory()" class="w-full bg-error/10 text-error hover:bg-error/20 py-2.5 rounded-xl font-label-md text-xs font-bold transition-colors flex items-center justify-center gap-1.5 border border-error/20">
+                        <span class="material-symbols-outlined text-sm">delete_sweep</span>
+                        <span data-en="Clear Chat History" data-mr="संभाषण इतिहास पुसा">Clear Chat History</span>
+                    </button>
+                </div>
+            </div>
+            <button onclick="closeSettingsModal()" class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold font-label-md hover:bg-primary-container transition-all shadow-md">
+                <span data-en="Done" data-mr="झाले">Done</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/rag-engine.js"></script>
+    <script src="js/ml-engine.js"></script>
+
+    <script>
+        const BACKEND_URL = "http://localhost:8002/api/chat";
+        const STT_URL = "http://localhost:8002/api/stt";
+        const TTS_URL = "http://localhost:8002/api/tts";
+        let enableTts = true;
+        let sessionId = "session_" + Math.random().toString(36).substring(2, 9);
+
+        function getLang() {
+            return localStorage.getItem('lang') || 'en';
+        }
+
+        function toggleTts() {
+            enableTts = !enableTts;
+            const statusEl = document.getElementById('tts-status');
+            const iconEl = document.getElementById('tts-icon');
+            if (enableTts) {
+                statusEl.setAttribute('data-en', 'Voice Output: ON');
+                statusEl.setAttribute('data-mr', 'आवाज उत्तर: सुरू');
+                statusEl.textContent = getLang() === 'mr' ? 'आवाज उत्तर: सुरू' : 'Voice Output: ON';
+                iconEl.textContent = 'volume_up';
+            } else {
+                statusEl.setAttribute('data-en', 'Voice Output: OFF');
+                statusEl.setAttribute('data-mr', 'आवाज उत्तर: बंद');
+                statusEl.textContent = getLang() === 'mr' ? 'आवाज उत्तर: बंद' : 'Voice Output: OFF';
+                iconEl.textContent = 'volume_off';
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            }
+        }
+
+        function speakText(text) {
+            if (!enableTts || !text) return;
+            const cleanText = text.replace(/[*_#`~]/g, '').trim();
+            if (!cleanText) return;
+
+            // Try browser speechSynthesis first
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                const lang = getLang() === 'mr' ? 'mr-IN' : 'en-US';
+                utterance.lang = lang;
+
+                // Try to find Marathi voice, fall back to English
+                const voices = window.speechSynthesis.getVoices();
+                const mrVoice = voices.find(v => v.lang === 'mr-IN' || v.name.toLowerCase().includes('marathi'));
+                utterance.voice = mrVoice || voices.find(v => v.lang === 'en-US');
+
+                utterance.rate = 0.95;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                window.speechSynthesis.speak(utterance);
+                return;
+            }
+
+            // Fallback: use backend TTS
+            fetch(TTS_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: cleanText, language: getLang() })
+            })
+                .then(res => {
+                    if (!res.ok) throw new Error('TTS failed');
+                    return res.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const audio = new Audio(url);
+                    audio.onended = () => URL.revokeObjectURL(url);
+                    audio.play().catch(() => {});
+                })
+                .catch(err => {
+                    console.warn('TTS Backend Error:', err);
+                });
+        }
+
+        function appendUserMessage(message) {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex justify-end gap-3 max-w-3xl ml-auto slide-up-fade';
+            msgDiv.innerHTML = `
+                <div class="bg-primary text-on-primary rounded-2xl rounded-tr-none px-4 py-3 shadow-md max-w-lg">
+                    <p class="font-body-md text-sm whitespace-pre-wrap">${escapeHtml(message)}</p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 shadow-sm font-bold text-xs">
+                    <span class="material-symbols-outlined text-sm">person</span>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+            saveChatState();
+        }
+
+        function appendAssistantMessage(answer, intent, sources, lang, speakOutLoud = false) {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex gap-3 max-w-3xl slide-up-fade';
+
+            let formattedAnswer = escapeHtml(answer)
+                .replace(/\n\n/g, '</p><p class="mt-2">')
+                .replace(/\n/g, '<br>')
+                .replace(/•\s*(.*?)(?=<br>|<\/p>|$)/g, '<li class="ml-4 list-disc">$1</li>');
+
+            let sourcesHtml = '';
+            if (sources && sources.length > 0) {
+                sourcesHtml = `
+                    <div class="mt-3 pt-2 border-t border-outline-variant/30 text-xs text-on-surface-variant">
+                        <span class="font-bold flex items-center gap-1 text-primary">
+                            <span class="material-symbols-outlined text-xs">auto_stories</span>
+                            Source Knowledge Chunks:
+                        </span>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            ${sources.slice(0, 3).map(s => `
+                                <span class="bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full text-[11px] font-medium" title="${escapeHtml(s.title || '')}">
+                                    ${escapeHtml(s.title || s.category || 'KB Section')} (${Math.round((s.score || 0) * 100)}%)
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            let intentBadge = intent ? `<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-md text-[10px] uppercase font-bold tracking-wider">${escapeHtml(intent)}</span>` : '';
+
+            msgDiv.innerHTML = `
+                <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md">
+                    <span class="material-symbols-outlined text-lg">smart_toy</span>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-4 text-on-surface space-y-2 shadow-sm flex-1">
+                    <div class="flex items-center justify-between gap-2 text-xs font-bold text-primary border-b border-outline-variant/20 pb-1.5">
+                        <span class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-sm">eco</span>
+                            Krishi Bandhu AI
+                        </span>
+                        ${intentBadge}
+                    </div>
+                    <div class="font-body-md text-sm leading-relaxed whitespace-pre-wrap">
+                        ${formattedAnswer}
+                    </div>
+                    ${sourcesHtml}
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+            saveChatState();
+
+            if (speakOutLoud) {
+                speakText(answer);
+            }
+        }
+
+        function appendErrorMessage(errText) {
+            const container = document.getElementById('chat-messages');
+            if (!container) return;
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex gap-3 max-w-3xl slide-up-fade';
+            msgDiv.innerHTML = `
+                <div class="w-9 h-9 rounded-full bg-error text-on-error flex items-center justify-center shrink-0 shadow-md">
+                    <span class="material-symbols-outlined text-lg">error</span>
+                </div>
+                <div class="bg-error/10 border border-error/20 rounded-2xl p-4 text-error space-y-1 shadow-sm flex-1">
+                    <div class="font-bold text-xs flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">warning</span>
+                        Connection Warning
+                    </div>
+                    <p class="text-xs leading-relaxed">${escapeHtml(errText)}</p>
+                </div>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+            saveChatState();
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        async function handleChatSubmit(event, isVoiceInput = false) {
+            if (event) event.preventDefault();
+            if (event && event.stopPropagation) event.stopPropagation();
+
+            const inputEl = document.getElementById('chat-input');
+            const langSelect = document.getElementById('chat-lang-select');
+            const loadingEl = document.getElementById('chat-loading');
+            const sendBtn = document.getElementById('send-btn');
+
+            const message = inputEl.value.trim();
+            if (!message) return;
+
+            const selectedLang = langSelect ? langSelect.value : "auto";
+
+            appendUserMessage(message);
+            inputEl.value = '';
+
+            if (loadingEl) loadingEl.classList.remove('hidden');
+            if (sendBtn) sendBtn.disabled = true;
+
+            try {
+                const response = await fetch(BACKEND_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        language: selectedLang,
+                        session_id: sessionId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server status ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                appendAssistantMessage(
+                    data.answer || "I could not retrieve an answer.",
+                    data.intent || "general",
+                    data.sources || [],
+                    data.language || selectedLang,
+                    isVoiceInput
+                );
+
+            } catch (err) {
+                console.error("RAG Backend Error:", err);
+                appendErrorMessage(
+                    getLang() === 'mr'
+                    ? "सर्व्हरशी संपर्क होऊ शकला नाही. कृपया बॅकएंड सर्व्हर सुरू असल्याची खात्री करा."
+                    : "Could not reach the backend server. Please make sure the backend server is running."
+                );
+            } finally {
+                if (loadingEl) loadingEl.classList.add('hidden');
+                if (sendBtn) sendBtn.disabled = false;
+            }
+        }
+
+        let recognition = null;
+        let isListening = false;
+
+        function getRecognitionLang() {
+            const selectedLang = document.getElementById('chat-lang-select')?.value || 'auto';
+            if (selectedLang === 'mr') return 'mr-IN';
+            if (selectedLang === 'en') return 'en-US';
+            return getLang() === 'mr' ? 'mr-IN' : 'en-US';
+        }
+
+        function toggleVoiceIndicator(active) {
+            const indicator = document.getElementById('voice-indicator');
+            if (indicator) {
+                if (active) indicator.classList.remove('hidden');
+                else indicator.classList.add('hidden');
+            }
+        }
+
+        function startVoiceInput() {
+            if (recognition) {
+                try { recognition.stop(); } catch (e) {}
+                recognition = null;
+            }
+
+            if (!('SpeechRecognition' in window) && !('webkitSpeechRecognition' in window)) {
+                appendErrorMessage(getLang() === 'mr'
+                    ? "तुमच्या ब्राउझरमध्ये आवाज ओळखण्याची सुविधा उपलब्ध नाही. कृपया प्रश्न टाईप करा."
+                    : "Speech recognition is not supported in your browser. Please type your question.");
+                return;
+            }
+
+            const recognitionLang = getRecognitionLang();
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = recognitionLang;
+
+            const micBtn = document.querySelector('[onclick="startVoiceInput()"]');
+
+            recognition.onstart = () => {
+                isListening = true;
+                toggleVoiceIndicator(true);
+                if (micBtn) micBtn.classList.add('opacity-60');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.trim();
+                toggleVoiceIndicator(false);
+                if (micBtn) micBtn.classList.remove('opacity-60');
+                isListening = false;
+                if (transcript) {
+                    const inputEl = document.getElementById('chat-input');
+                    if (inputEl) {
+                        inputEl.value = transcript;
+                        handleChatSubmit(null, true);
+                    }
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.warn('SpeechRecognition error:', event.error);
+                toggleVoiceIndicator(false);
+                if (micBtn) micBtn.classList.remove('opacity-60');
+                isListening = false;
+                if (event.error === 'not-allowed') {
+                    appendErrorMessage(getLang() === 'mr'
+                        ? "मायक्रोफोन वापरण्याची परवानगी नाकारली गेली. कृपया ब्राउझरमध्ये मायक्रोफोन परवानगी द्या."
+                        : "Microphone permission was denied. Please allow microphone access in your browser settings.");
+                } else if (event.error !== 'no-speech') {
+                    appendErrorMessage(getLang() === 'mr'
+                        ? "आवाज स्पष्टपणे ओळखता आला नाही. कृपया पुन्हा प्रयत्न करा."
+                        : "Could not recognize speech clearly. Please try again.");
+                }
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                toggleVoiceIndicator(false);
+                if (micBtn) micBtn.classList.remove('opacity-60');
+            };
+
+            try {
+                recognition.start();
+            } catch (e) {
+                console.error("Speech recognition start failed:", e);
+            }
+        }
+
+        function openDiseaseModal() {
+            document.getElementById('disease-modal').classList.remove('hidden');
+            document.getElementById('disease-modal').classList.add('flex');
+        }
+        function closeDiseaseModal() {
+            document.getElementById('disease-modal').classList.remove('flex');
+            document.getElementById('disease-modal').classList.add('hidden');
+        }
+        function openRiskModal() {
+            document.getElementById('risk-modal').classList.remove('hidden');
+            document.getElementById('risk-modal').classList.add('flex');
+        }
+        function closeRiskModal() {
+            document.getElementById('risk-modal').classList.remove('flex');
+            document.getElementById('risk-modal').classList.add('hidden');
+        }
+
+        function openSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        function clearChatMemory() {
+            fetch(BACKEND_URL.replace('/api/chat', '/api/clear-history'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_id: sessionId })
+            }).catch(err => console.warn('Clear history backend error:', err));
+            sessionId = "session_" + Math.random().toString(36).substring(2, 9);
+            clearChatState();
+            const msgContainer = document.getElementById('chat-messages');
+            if (msgContainer) {
+                msgContainer.innerHTML = `
+                    <div class="flex gap-3 max-w-3xl slide-up-fade">
+                        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md">
+                            <span class="material-symbols-outlined text-lg">smart_toy</span>
+                        </div>
+                        <div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-4 text-on-surface space-y-2 shadow-sm">
+                            <div class="flex items-center gap-2 text-xs font-bold text-primary">
+                                <span class="material-symbols-outlined text-sm">eco</span>
+                                <span data-en="Krishi Bandhu RAG Assistant" data-mr="कृषी बंधू आरएजी सहाय्यक">Krishi Bandhu RAG Assistant</span>
+                            </div>
+                            <p class="font-body-md text-sm leading-relaxed" data-en="Chat history cleared. How can I help you today?" data-mr="संभाषण इतिहास पुसला गेला. आज मी तुम्हाला कशी मदत करू शकेन?">
+                                Chat history cleared. How can I help you today?
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+            alert(getLang() === 'mr' ? "संभाषण इतिहास पुसला!" : "Chat history cleared!");
+            closeSettingsModal();
+        }
+
+        function runDiseasePrediction() {
+            const symptoms = {
+                curling_leaves: document.getElementById('sym-curling').checked ? 1 : 0,
+                yellow_mottling: document.getElementById('sym-yellow').checked ? 1 : 0,
+                purple_brown_spots: document.getElementById('sym-purple').checked ? 1 : 0,
+                spindle_spots_pink_border: document.getElementById('sym-spindle').checked ? 1 : 0,
+                twisted_elongated_neck: document.getElementById('sym-twisted').checked ? 1 : 0,
+                seedling_topple_water_soaked: document.getElementById('sym-topple').checked ? 1 : 0,
+                diamond_straw_lesions: document.getElementById('sym-diamond').checked ? 1 : 0,
+                silvery_white_patches: document.getElementById('sym-silvery').checked ? 1 : 0
+            };
+            closeDiseaseModal();
+            if (window.OnionML) {
+                const data = window.OnionML.predictDisease(symptoms);
+                const lang = getLang();
+                const text = `[ML Decision Tree Diagnosis]\n🌿 Diagnosed Disease: ${data.disease} (${Math.round(data.confidence * 100)}% confidence)\n\n📋 Treatment:\n${data.treatment[lang] || data.treatment['en']}`;
+                const inputEl = document.getElementById('chat-input');
+                if (inputEl) {
+                    inputEl.value = text;
+                    handleChatSubmit();
+                }
+            }
+        }
+
+        function runRiskPrediction() {
+            const tempC = parseFloat(document.getElementById('rf-temp').value);
+            const humPct = parseFloat(document.getElementById('rf-hum').value);
+            const rainMm = parseFloat(document.getElementById('rf-rain').value);
+            const waterlogged = document.getElementById('rf-waterlogged').checked ? 1 : 0;
+            closeRiskModal();
+            if (window.OnionML) {
+                const data = window.OnionML.predictRisk(tempC, humPct, rainMm, 0, waterlogged);
+                const lang = getLang();
+                const riskEmoji = data.risk_level === 'High Risk' ? '🔴' : data.risk_level === 'Moderate Risk' ? '🟡' : '🟢';
+                const text = `[ML Risk Outbreak Assessment]\n${riskEmoji} Risk Level: ${data.risk_level} (${Math.round(data.probability * 100)}% probability)\n\n💡 Advisory:\n${data.advice[lang] || data.advice['en']}`;
+                const inputEl = document.getElementById('chat-input');
+                if (inputEl) {
+                    inputEl.value = text;
+                    handleChatSubmit();
+                }
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('lang') || 'en';
+            const newLang = currentLang === 'en' ? 'mr' : 'en';
+            localStorage.setItem('lang', newLang);
+            applyLanguage(newLang);
+        }
+
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+                        el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+            document.documentElement.lang = lang;
+        }
+
+        const CHAT_STATE_KEY = 'krishi_chat_state';
+
+        function saveChatState() {
+            try {
+                const container = document.getElementById('chat-messages');
+                if (!container) return;
+                sessionStorage.setItem(CHAT_STATE_KEY, container.innerHTML);
+            } catch (e) {}
+        }
+
+        function restoreChatState() {
+            try {
+                const saved = sessionStorage.getItem(CHAT_STATE_KEY);
+                const container = document.getElementById('chat-messages');
+                if (!container || !saved) return;
+                container.innerHTML = saved;
+                container.scrollTop = container.scrollHeight;
+            } catch (e) {}
+        }
+
+        function clearChatState() {
+            try { sessionStorage.removeItem(CHAT_STATE_KEY); } catch (e) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('lang') || 'en';
+            applyLanguage(savedLang);
+
+            restoreChatState();
+
+            if (window.RAGEngine) {
+                window.RAGEngine.initialize();
+            }
+
+            document.querySelectorAll('.lang-switch').forEach(btn => {
+                btn.addEventListener('click', toggleLanguage);
+            });
+
+            // Mobile Menu Drawer
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const closeDrawerBtn = document.getElementById('close-drawer');
+            if (mobileMenuBtn && mobileDrawer && closeDrawerBtn) {
+                mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+                closeDrawerBtn.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            }
+        });
+    </script>
+</body>
+</html>

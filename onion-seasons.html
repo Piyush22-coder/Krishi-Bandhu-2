@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-en="Onion Seasons - Krishi Bandhu" data-mr="कांदा हंगाम - कृषी बंधू">Onion Seasons - Krishi Bandhu</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#8e3e0b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e2e3e0",
+                        "surface-dim": "#dadad7",
+                        "inverse-surface": "#2f312f",
+                        "on-secondary-fixed-variant": "#484740",
+                        "surface-container-low": "#f4f4f1",
+                        "secondary-container": "#e6e2d9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eeeeeb",
+                        "on-tertiary-fixed": "#341100",
+                        "background": "#f9f9f6",
+                        "tertiary-container": "#ad5523",
+                        "on-secondary-fixed": "#1c1c16",
+                        "primary-fixed-dim": "#88d982",
+                        "inverse-on-surface": "#f1f1ee",
+                        "on-background": "#1a1c1b",
+                        "surface-container-high": "#e8e8e5",
+                        "on-primary-fixed": "#002204",
+                        "primary": "#0d631b",
+                        "surface": "#f9f9f6",
+                        "primary-container": "#2e7d32",
+                        "secondary-fixed": "#e6e2d9",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#ffeee7",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e3e0",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#cac6be",
+                        "inverse-primary": "#88d982",
+                        "on-secondary-container": "#66645d",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#bfcaba",
+                        "tertiary-fixed": "#ffdbcb",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "surface-tint": "#1b6d24",
+                        "surface-bright": "#f9f9f6",
+                        "on-surface": "#1a1c1b",
+                        "outline": "#707a6c",
+                        "primary-fixed": "#a3f69c",
+                        "secondary": "#605e58",
+                        "on-surface-variant": "#40493d",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-primary-container": "#cbffc2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "margin-desktop": "64px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "12px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Noto Sans"],
+                        "body-sm": ["Noto Sans"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Noto Sans"],
+                        "headline-sm": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "body-md": ["Noto Sans"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .texture-overlay {
+            background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLtjZ8938KQD9Vz-gWKYc5EJYeVqn0qNilM6kWu7t_63Hc22cCnXDZHYIzC-WazP-Xhqnyh-9xQjT2zyvQkXP6N8Jm9qtkPUKmBvwmQ-dnCVSrWI2Fz2QGqr6JsjJL_NxfioWX6tej10CNRmHAmOp-yKa26DCrU_I7VXVoU6BJ2ZuSQ_TZPo7BSRRiOC-1GSBn_vJ4kTbS95LxLKAXMm0BmbRP3a0Ghu5z-SO6KBCbMV-93YP8nmy3r6TuY');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            mix-blend-mode: multiply;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden flex flex-col">
+    <!-- Floating nature watermarks for organic vibe -->
+    <div class="fixed top-12 left-0 opacity-[0.04] pointer-events-none text-primary z-0 select-none">
+        <span class="material-symbols-outlined text-[300px]">psychiatry</span>
+    </div>
+    <div class="fixed bottom-12 right-0 opacity-[0.04] pointer-events-none text-tertiary z-0 select-none">
+        <span class="material-symbols-outlined text-[350px]">local_florist</span>
+    </div>
+    <!-- Top Navigation App Bar -->
+    <header class="fixed top-0 w-full z-50 bg-primary shadow-md flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 md:h-20 transition-all">
+        <a class="flex items-center gap-sm" href="index.html">
+            <span class="material-symbols-outlined text-on-primary text-3xl">agriculture</span>
+            <span class="font-headline-md text-headline-md font-bold text-on-primary tracking-tight" data-en="Krishi Bandhu" data-mr="कृषी बंधू">Krishi Bandhu</span>
+        </a>
+        <nav class="hidden md:flex gap-md items-center">
+            <a class="text-on-primary/80 font-label-md text-label-md hover:text-on-primary hover:bg-primary-container/20 transition-colors px-3 py-2 rounded" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+            <a class="text-on-primary/80 font-label-md text-label-md hover:text-on-primary hover:bg-primary-container/20 transition-colors px-3 py-2 rounded" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+            <a class="text-on-primary border-b-2 border-on-primary pb-1 font-label-md text-label-md px-3 py-2" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+            <a class="text-on-primary/80 font-label-md text-label-md hover:text-on-primary hover:bg-primary-container/20 transition-colors px-3 py-2 rounded" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+        </nav>
+        <div class="flex gap-sm items-center">
+            <button class="lang-switch flex items-center gap-1 font-label-md text-label-md text-on-primary/80 hover:text-on-primary bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-all">
+                <span class="material-symbols-outlined text-sm">language</span>
+                <span>English ⇄ मराठी</span>
+            </button>
+            <a href="chat.html" class="bg-on-primary-container text-primary-container font-label-md text-label-md px-4 py-2 rounded-full font-bold hover:bg-white transition-colors shadow-sm hidden md:inline-block" data-en="Try Now" data-mr="आता पहा">Try Now</a>
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-on-primary p-2">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/50 hidden backdrop-blur-sm transition-all duration-300">
+        <div class="fixed top-0 right-0 w-72 h-full bg-background p-6 shadow-2xl flex flex-col gap-6">
+            <div class="flex justify-between items-center border-b border-outline-variant/30 pb-4">
+                <span class="font-headline-sm text-headline-sm text-primary font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined">eco</span>
+                    <span data-en="Menu" data-mr="मेनू">Menu</span>
+                </span>
+                <button id="close-drawer" class="text-on-surface p-1 hover:bg-surface-container rounded-full">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-4">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="index.html" data-en="Home" data-mr="मुख्य पृष्ठ">Home</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="chat.html" data-en="AI Chat Assistant" data-mr="एआय चॅट सहाय्यक">AI Chat Assistant</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10 font-bold text-primary" href="knowledge-base.html" data-en="Knowledge Base" data-mr="माहिती केंद्र">Knowledge Base</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="about.html" data-en="About & How it works" data-mr="माहिती व स्वरूप">About & How it works</a>
+            </nav>
+            <button class="lang-switch mt-auto bg-primary text-on-primary font-label-md text-label-md px-4 py-3 rounded-full font-bold flex items-center justify-center gap-2 shadow-md">
+                <span class="material-symbols-outlined text-sm">language</span>
+                <span>English ⇄ मराठी</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-grow pt-16 md:pt-20 relative">
+        <!-- Texture Background -->
+        <div class="absolute inset-0 z-0 texture-overlay pointer-events-none"></div>
+
+        <!-- Hero Section -->
+        <section class="relative z-10 bg-primary px-margin-mobile md:px-margin-desktop py-xl md:py-[100px] rounded-b-[40px] shadow-lg flex flex-col items-start gap-md overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-80 pointer-events-none"></div>
+            <a class="relative z-10 inline-flex items-center gap-2 bg-on-primary/20 hover:bg-on-primary/30 text-on-primary font-label-md text-label-md px-4 py-2 rounded-full transition-colors backdrop-blur-sm border border-on-primary/30" href="knowledge-base.html">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                <span data-en="Back to Knowledge Base" data-mr="माहिती केंद्राकडे परत जा">Back to Knowledge Base</span>
+            </a>
+            <div class="relative z-10 flex items-center gap-md mt-sm">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-on-primary/20 rounded-2xl flex items-center justify-center backdrop-blur-md border border-on-primary/30 shadow-inner">
+                    <span class="material-symbols-outlined text-on-primary text-4xl md:text-5xl" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+                </div>
+                <div>
+                    <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary drop-shadow-sm" data-en="Onion Seasons" data-mr="कांदा लागवड हंगाम">Onion Seasons</h1>
+                    <p class="font-body-lg text-body-lg text-on-primary-container mt-1" data-en="Best sowing windows: Kharif, Rabi & late Rabi." data-mr="बियाणे पेरणीच्या उत्तम वेळा: खरीप, रब्बी आणि लेट रब्बी/रांगडा.">Best sowing windows: Kharif, Rabi & late Rabi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid (Bento Style) -->
+        <div class="relative z-10 container mx-auto px-margin-mobile md:px-margin-desktop -mt-12 mb-xl max-w-5xl">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+                <!-- 1. Overview Card -->
+                <article class="col-span-1 md:col-span-12 bg-surface-container-low rounded-2xl p-md shadow-[0_4px_20px_-4px_rgba(27,58,30,0.08)] border border-outline-variant/30 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-tertiary-container rounded-l-2xl"></div>
+                    <div class="flex items-center gap-sm mb-4">
+                        <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">info</span>
+                        <h2 class="font-headline-md text-headline-md text-on-surface" data-en="Overview" data-mr="आढावा">Overview</h2>
+                    </div>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-4 leading-relaxed" data-en="Onion is a cool-season crop sensitive to day length and temperature. India grows it across three distinct seasons, each with different risk and yield profiles. Choosing the right season for your region's rainfall and irrigation is the single most important planning decision." data-mr="कांदा हे एक थंड हवामानातील पीक असून ते दिवसाचा कालावधी आणि तापमानास संवेदनशील असते. भारतात हे पीक प्रामुख्याने तीन हंगामात घेतले जाते, ज्यांचे उत्पादन व जोखीम वेगवेगळी असते. आपल्या भागातील पाऊस आणि पाण्याची उपलब्धता यानुसार हंगामाची निवड करणे हा सर्वात महत्त्वाचा निर्णय आहे.">
+                        Onion is a cool-season crop sensitive to day length and temperature. India grows it across three distinct seasons, each with different risk and yield profiles. Choosing the right season for your region's rainfall and irrigation is the single most important planning decision.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="bg-surface rounded-xl p-sm border border-outline-variant/20 hover:border-primary-container/30 transition-colors">
+                            <h3 class="font-label-md text-label-md text-on-surface mb-1 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-error"></span>
+                                <span data-en="Kharif Season" data-mr="खरीप हंगाम">Kharif Season</span>
+                            </h3>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant ml-4" data-en="(Jun–Jul sowing, Sep–Oct transplant, Nov–Dec harvest) — riskier due to rain and disease." data-mr="(जून-जुलै पेरणी, सप्टेंबर-ऑक्टोबर पुनर्लागवड, नोव्हेंबर-डिसेंबर काढणी) — अतिवृष्टी आणि रोगांमुळे अधिक जोखीम असते.">
+                                (Jun–Jul sowing, Sep–Oct transplant, Nov–Dec harvest) — riskier due to rain and disease.
+                            </p>
+                        </div>
+                        <div class="bg-primary-container/5 rounded-xl p-sm border border-primary-container/20">
+                            <h3 class="font-label-md text-label-md text-primary mb-1 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                                <span data-en="Rabi Season" data-mr="रब्बी हंगाम">Rabi Season</span>
+                            </h3>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant ml-4" data-en="(Sep–Oct nursery, Nov–Dec transplant, Mar–May harvest) — the most reliable and highest-yielding season." data-mr="(सप्टेंबर-ऑक्टोबर रोपवाटिका, नोव्हेंबर-डिसेंबर पुनर्लागवड, मार्च-मे काढणी) — कांद्यासाठी सर्वाधिक खात्रीशीर आणि जास्त उत्पादन देणारा हंगाम.">
+                                (Sep–Oct nursery, Nov–Dec transplant, Mar–May harvest) — the most reliable and highest-yielding season for most regions.
+                            </p>
+                        </div>
+                        <div class="bg-surface rounded-xl p-sm border border-outline-variant/20 hover:border-primary-container/30 transition-colors">
+                            <h3 class="font-label-md text-label-md text-on-surface mb-1 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                <span data-en="Late Rabi / Rangada" data-mr="लेट रब्बी / रांगडा हंगाम">Late Rabi / Rangada</span>
+                            </h3>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant ml-4" data-en="(Jan–Feb transplant, Jun–Jul harvest) — widely used in Maharashtra and Gujarat; bulbs store well." data-mr="(जानेवारी-फेब्रुवारी पुनर्लागवड, जून-जुलै काढणी) — महाराष्ट्र आणि गुजरातमध्ये प्रामुख्याने घेतला जातो; याचे कांदे साठवणुकीसाठी चांगले असतात.">
+                                (Jan–Feb transplant, Jun–Jul harvest) — used in Maharashtra and Gujarat; bulbs store well.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Farming Steps Card -->
+                <article class="col-span-1 md:col-span-7 bg-surface-container-low rounded-2xl p-md shadow-[0_4px_20px_-4px_rgba(27,58,30,0.08)] border border-outline-variant/30 relative">
+                    <div class="flex items-center gap-sm mb-6">
+                        <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">format_list_numbered</span>
+                        <h2 class="font-headline-sm text-headline-sm text-on-surface" data-en="Farming Steps" data-mr="लागवडीचे टप्पे">Farming Steps</h2>
+                    </div>
+                    <ol class="space-y-4">
+                        <li class="flex gap-sm items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center border border-primary-container/20 text-primary-container font-bold text-sm">1</div>
+                            <p class="font-body-md text-body-md text-on-surface-variant pt-1" data-en="Decide season based on irrigation availability and monsoon pattern." data-mr="पाण्याची उपलब्धता आणि मान्सूनच्या पद्धतीनुसार योग्य हंगामाची निवड करा.">Decide season based on irrigation availability and monsoon pattern.</p>
+                        </li>
+                        <li class="flex gap-sm items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center border border-primary-container/20 text-primary-container font-bold text-sm">2</div>
+                            <p class="font-body-md text-body-md text-on-surface-variant pt-1" data-en="Prepare nursery 45–60 days before transplanting date." data-mr="पुनर्लागवडीच्या नियोजित तारखेच्या ४५ ते ६० दिवस आधी रोपवाटिका तयार करा.">Prepare nursery 45–60 days before transplanting date.</p>
+                        </li>
+                        <li class="flex gap-sm items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center border border-primary-container/20 text-primary-container font-bold text-sm">3</div>
+                            <p class="font-body-md text-body-md text-on-surface-variant pt-1" data-en="Choose season-appropriate variety (Kharif-tolerant for monsoon, long-day types for Rabi)." data-mr="हंगामानुसार योग्य वाण निवडा (पावसाळ्यासाठी खरीप-सहनशील आणि रब्बीसाठी योग्य वाण).">Choose season-appropriate variety (Kharif-tolerant for monsoon, long-day types for Rabi).</p>
+                        </li>
+                        <li class="flex gap-sm items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center border border-primary-container/20 text-primary-container font-bold text-sm">4</div>
+                            <p class="font-body-md text-body-md text-on-surface-variant pt-1" data-en="Align transplanting with the recommended window — even 2 weeks late can cut yield 15–20%." data-mr="पुनर्लागवड योग्य वेळेतच करा — २ आठवडे उशीर झाल्यास उत्पादनात १५-२०% घट होऊ शकते.">Align transplanting with the recommended window — even 2 weeks late can cut yield 15–20%.</p>
+                        </li>
+                    </ol>
+                </article>
+
+                <!-- 3. Best Practices Card -->
+                <article class="col-span-1 md:col-span-5 bg-surface-container-low rounded-2xl p-md shadow-[0_4px_20px_-4px_rgba(27,58,30,0.08)] border border-outline-variant/30 flex flex-col relative overflow-hidden">
+                    <span class="material-symbols-outlined absolute -bottom-10 -right-10 text-[120px] text-primary/5 pointer-events-none" style="font-variation-settings: 'FILL' 1;">eco</span>
+                    <div class="flex items-center gap-sm mb-6 relative z-10">
+                        <span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">stars</span>
+                        <h2 class="font-headline-sm text-headline-sm text-on-surface" data-en="Best Practices" data-mr="सर्वोत्तम पद्धती">Best Practices</h2>
+                    </div>
+                    <ul class="space-y-3 relative z-10 flex-grow">
+                        <li class="flex gap-2 items-start">
+                            <span class="material-symbols-outlined text-tertiary-container mt-0.5 text-[20px]">check_circle</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant" data-en="Rabi gives the highest yield (25–40 t/ha) and best storage bulbs." data-mr="रब्बी हंगाम सर्वाधिक उत्पादन (२५-४० टन/हेक्टर) आणि चांगल्या दर्जाचे साठवणूक कांदे देतो.">Rabi gives the highest yield (25–40 t/ha) and best storage bulbs.</span>
+                        </li>
+                        <li class="flex gap-2 items-start">
+                            <span class="material-symbols-outlined text-tertiary-container mt-0.5 text-[20px]">check_circle</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant" data-en="Avoid Kharif in high-rainfall areas unless drainage is excellent." data-mr="उत्कृष्ट निचरा नसल्यास जास्त पावसाच्या प्रदेशात खरीप कांदा लागवड टाळा.">Avoid Kharif in high-rainfall areas unless drainage is excellent.</span>
+                        </li>
+                        <li class="flex gap-2 items-start">
+                            <span class="material-symbols-outlined text-tertiary-container mt-0.5 text-[20px]">check_circle</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant" data-en="Late Rabi in Maharashtra stores well and sells at lean-season prices." data-mr="महाराष्ट्रातील लेट रब्बी (रांगडा) चांगला टिकतो आणि टंचाईच्या काळात चांगला भाव मिळवतो.">Late Rabi in Maharashtra stores well and sells at lean-season prices.</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- Floating CTA -->
+            <div class="mt-lg flex justify-center">
+                <a href="chat.html?q=seasons" class="bg-tertiary text-on-tertiary px-8 py-4 rounded-full font-label-md text-label-md shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 border-t border-on-tertiary/20 active:scale-95 text-center">
+                    <span class="material-symbols-outlined text-[20px]">forum</span>
+                    <span data-en="Ask AI about Onion Seasons" data-mr="एआयला कांदा हंगामाविषयी विचारा">Ask AI about Onion Seasons</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full flex flex-col md:flex-row justify-between items-center py-lg px-margin-mobile md:px-margin-desktop gap-md bg-surface-dim border-t border-outline-variant mt-auto">
+        <div class="font-headline-sm text-headline-sm text-tertiary" data-en="Krishi Bandhu" data-mr="कृषी बंधू">Krishi Bandhu</div>
+        <div class="flex flex-wrap justify-center gap-md">
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary transition-colors" href="about.html" data-en="About Us" data-mr="आमच्याबद्दल">About Us</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary transition-colors" href="chat.html" data-en="Market Trends" data-mr="बाजार भाव">Market Trends</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary transition-colors" href="#" data-en="Privacy Policy" data-mr="गोपनीयता नियम">Privacy Policy</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-tertiary transition-colors" href="chat.html" data-en="Contact Support" data-mr="मदत मिळवा">Contact Support</a>
+        </div>
+        <div class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-right" data-en="© 2026 Krishi Bandhu. Empowering Indian Onion Farmers." data-mr="© २०२६ कृषी बंधू. भारतीय कांदा उत्पादक शेतकऱ्यांचे सक्षमीकरण.">
+            © 2026 Krishi Bandhu. Empowering Indian Onion Farmers.
+        </div>
+    </footer>
+
+    <!-- Interactive Translation & Mobile Drawer Script -->
+    <script>
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('lang') || 'en';
+            const newLang = currentLang === 'en' ? 'mr' : 'en';
+            localStorage.setItem('lang', newLang);
+            applyLanguage(newLang);
+        }
+
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+                        el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('lang') || 'en';
+            applyLanguage(savedLang);
+            
+            document.querySelectorAll('.lang-switch').forEach(btn => {
+                btn.addEventListener('click', toggleLanguage);
+            });
+
+            // Mobile Menu Drawer Functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const closeDrawerBtn = document.getElementById('close-drawer');
+
+            if (mobileMenuBtn && mobileDrawer && closeDrawerBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileDrawer.classList.remove('hidden');
+                });
+                closeDrawerBtn.addEventListener('click', () => {
+                    mobileDrawer.classList.add('hidden');
+                });
+                mobileDrawer.addEventListener('click', (e) => {
+                    if (e.target === mobileDrawer) {
+                        mobileDrawer.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    image: krishi-bandhu:latest
+    container_name: krishi-bandhu
+    ports:
+      - "8002:8002"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8002
+      # Restrict to your frontend origin in production, e.g.:
+      # ALLOWED_ORIGINS=http://localhost:5500,https://krishibandhu.example.com
+      - ALLOWED_ORIGINS=*
+      - DEVICE=cpu
+    volumes:
+      # Persist/override heavy model artifacts if you don't want them baked in.
+      - krishi_llm:/app/backend/models/llm_models
+      - krishi_cache:/app/backend/models/model_cache
+      - krishi_chroma:/app/backend/chroma_db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8002/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+      retries: 3
+
+volumes:
+  krishi_llm:
+  krishi_cache:
+  krishi_chroma:
