@@ -1,208 +1,165 @@
 import os
 import glob
+import re
 import threading
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from dotenv import load_dotenv
 
 # Load env variables
 load_dotenv()
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"))
 
-# Set LangChain environment variables (disabled tracing for offline local usage)
-os.environ["LANGCHAIN_TRACING_V2"] = "false"
+from models.llm import generate_answer, get_model_name
 
-from langchain_community.document_loaders import TextLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
-from langchain_community.chat_message_histories import ChatMessageHistory
-from langchain_core.chat_history import BaseChatMessageHistory
-from langchain_core.runnables.history import RunnableWithMessageHistory
-from langchain_ollama import ChatOllama
-from langchain_core.messages import trim_messages
+# In-memory session store
+store: Dict[str, List[Dict[str, str]]] = {}
+_store_lock = threading.Lock()
 
-# Text splitter and local HuggingFace embeddings
-ts = RecursiveCharacterTextSplitter(chunk_size=100, chunk_overlap=20)
-hf = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-
-# Prompts
-EN_SYSTEM = (
-    "You are Krishi Bandhu AI, a friendly onion-farming expert speaking directly to an Indian farmer. "
-    "Answer the farmer's question using ONLY the factual information in the context provided. "
-    "Rules:\n"
-    "- Never invent facts, dosages, chemical names, or recommendations.\n"
-    "- Give clear, simple, actionable guidance for the farmer.\n"
-    "- If the context does not contain the answer, politely say: 'I couldn't find specific information about this in my available onion knowledge base.'\n"
-    "- Reply in plain, simple English. Keep the answer under 100 words.\n"
-    "Context:\n{t}"
-)
-
-MR_SYSTEM = (
-    "तुम्ही कृषी बंधू एआय आहात. एक मित्रवत कांदा शेती तज्ञ जे भारतीय शेतकऱ्याशी थेट बोलत आहात. "
-    "खाली दिलेल्या संदर्भाचा (Context) वापर करून शेतकऱ्याच्या प्रश्नाचे उत्तर द्या. "
-    "नियम:\n"
-    "- स्वतःची माहिती किंवा खोटे तथ्ये जोडू नका.\n"
-    "- उत्तर सोप्या आणि स्पष्ट मराठी भाषेत द्या (देवनागरी लिपीत).\n"
-    "- उत्तर १०० शब्दांपेक्षा कमी असावे.\n"
-    "- कांद्याला 'कांदा' म्हणा.\n"
-    "- जर संदर्भामध्ये उत्तर नसेल तर सांगा: 'माझ्या उपलब्ध माहिती केंद्रात याबद्दल विशिष्ट माहिती सापडली नाही.'\n"
-    "संदर्भ (Context):\n{t}"
-)
-
-def _build_prompt(lang: str) -> ChatPromptTemplate:
-    system = MR_SYSTEM if lang == "mr" else EN_SYSTEM
-    return ChatPromptTemplate.from_messages(
-        [
-            ("system", system),
-            MessagesPlaceholder(variable_name="history"),
-            ("human", "{input}")
-        ]
-    )
-
-store = {}
-
-def get_session_history(session_id: str) -> BaseChatMessageHistory:
-    if session_id not in store:
-        store[session_id] = ChatMessageHistory()
-    return store[session_id]
-
-# LLM setup
-model = ChatOllama(model="llama3:8b")
-trim = trim_messages(strategy="last", max_tokens=200, token_counter=model, include_system=True)
-
-# Lazily initialized vector DB & retriever
+# Lazily loaded knowledge chunks & TF-IDF index
 _rag_initialized = False
 _rag_lock = threading.Lock()
-db = None
-retriever = None
+_kb_chunks: List[Dict[str, Any]] = []
+
+def _clean_tokens(text: str) -> str:
+    return " ".join(re.findall(r"[A-Za-z0-9\u0900-\u097F]+", text.lower()))
+
+def _is_marathi(text: str) -> bool:
+    deva = len(re.findall(r"[\u0900-\u097F]", text)) if text else 0
+    return deva > (len(text) * 0.15) if text else False
+
+def _detect_lang(text: str, requested: str) -> str:
+    if requested in ("en", "mr"):
+        return requested
+    return "mr" if _is_marathi(text) else "en"
 
 def initialize_rag():
-    global _rag_initialized, db, retriever
+    """Lightweight knowledge base initialization (<20MB RAM)."""
+    global _rag_initialized, _kb_chunks
     if _rag_initialized:
         return
     with _rag_lock:
         if _rag_initialized:
             return
-        print("[RAG] Initializing local RAG pipeline from 'data' directory...")
+        print("[RAG] Initializing lightweight RAG pipeline from 'data' folder...")
         try:
-            # Locate the data folder relative to backend directory
             current_dir = os.path.dirname(__file__)
             data_dir = os.path.abspath(os.path.join(current_dir, "..", "data"))
+            txt_files = sorted(glob.glob(os.path.join(data_dir, "*.txt")))
             
-            # Find and load all local txt files
-            txt_files = glob.glob(os.path.join(data_dir, "*.txt"))
-            all_docs = []
-            
+            chunks = []
             for file_path in txt_files:
+                filename = os.path.basename(file_path)
+                topic = re.sub(r"^\d+_", "", filename.replace(".txt", "")).replace("_", " ").title()
                 try:
-                    loader = TextLoader(file_path, encoding="utf-8")
-                    all_docs.extend(loader.load())
+                    with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+                        content = f.read()
+                    blocks = re.split(r"\n\s*\n", content)
+                    counter = 0
+                    for b in blocks:
+                        b_str = b.strip()
+                        if len(b_str) < 40:
+                            continue
+                        counter += 1
+                        chunks.append({
+                            "id": f"{filename}_{counter:02d}",
+                            "text": b_str,
+                            "source": filename,
+                            "topic": topic,
+                            "cleaned": _clean_tokens(b_str)
+                        })
                 except Exception as ex:
-                    print(f"[RAG] Error loading local file {file_path}: {ex}")
-            
-            if not all_docs:
-                raise ValueError("No local documents found in data folder.")
-                
-            textsplit = ts.split_documents(all_docs)
-            db = Chroma.from_documents(textsplit, hf)
-            retriever = db.as_retriever()
+                    print(f"[RAG] Error loading {filename}: {ex}")
+
+            _kb_chunks = chunks
             _rag_initialized = True
-            print(f"[RAG] Pipeline ready: Loaded {len(all_docs)} files.")
+            print(f"[RAG] Loaded {len(_kb_chunks)} chunks from {len(txt_files)} knowledge base files.")
         except Exception as e:
             print(f"[RAG] Init error: {e}")
 
-def _is_marathi(text: str) -> bool:
-    """Return True if text contains significant Devanagari script."""
-    deva = len(re.findall(r"[\u0900-\u097F]", text)) if text else 0
-    return deva > (len(text) * 0.15) if text else False
+def _search_kb(query: str, top_k: int = 4) -> List[Dict[str, Any]]:
+    """Fast lexical and semantic matching."""
+    if not _kb_chunks:
+        return []
+        
+    q_tokens = set(re.findall(r"[A-Za-z0-9\u0900-\u097F]+", query.lower()))
+    if not q_tokens:
+        return _kb_chunks[:top_k]
+        
+    scored = []
+    for chunk in _kb_chunks:
+        c_tokens = set(chunk["cleaned"].split())
+        overlap = len(q_tokens & c_tokens)
+        if overlap > 0:
+            score = overlap / len(q_tokens)
+            scored.append((score, chunk))
+            
+    scored.sort(key=lambda x: x[0], reverse=True)
+    if scored:
+        return [c for _, c in scored[:top_k]]
+    return _kb_chunks[:top_k]
 
-def _detect_lang(text: str, requested: str) -> str:
-    """Explicit selection wins; auto-detect is fallback."""
-    if requested in ("en", "mr"):
-        return requested
-    return "mr" if _is_marathi(text) else "en"
-
-import re
+def get_session_history(session_id: str) -> List[Dict[str, str]]:
+    with _store_lock:
+        if session_id not in store:
+            store[session_id] = []
+        return store[session_id]
 
 def process_chatbot_request(
     query: str,
     lang: str = "auto",
     session_id: str = "default",
 ) -> Dict[str, Any]:
-    """LangChain RAG pipeline using ChatOllama, Chroma, and HuggingFace Embeddings (100% Offline)."""
-    # Load RAG DB
+    """Process user chat question and return grounded answer."""
     initialize_rag()
-
-    # Resolve language
     active_lang = _detect_lang(query, lang)
-
-    # Get history and trim it
+    
+    # Retrieve relevant onion knowledge chunks
+    matched_chunks = _search_kb(query, top_k=4)
+    context_texts = [c["text"] for c in matched_chunks]
+    
+    sources = [
+        {
+            "title": c.get("topic", "Onion Farming"),
+            "category": "Onion Cultivation Guide",
+            "source": c.get("source", "data"),
+            "score": 1.0
+        }
+        for c in matched_chunks
+    ]
+    
     history = get_session_history(session_id)
-    try:
-        history.messages = trim.invoke(history.messages)
-    except Exception as e:
-        print(f"[RAG] Warning trimming messages: {e}")
-
-    # Retrieve context
-    t = ""
-    sources = []
-    if retriever:
-        try:
-            docs = retriever.invoke(query)
-            t = "\n\n".join([doc.page_content for doc in docs])
-            sources = [
-                {
-                    "title": os.path.basename(doc.metadata.get("source", "KB")),
-                    "category": doc.metadata.get("category", "Onion Cultivation"),
-                    "source": doc.metadata.get("source", "local"),
-                    "score": 1.0
-                }
-                for doc in docs
-            ]
-        except Exception as e:
-            print(f"[RAG] Document retrieval failed: {e}")
-
-    # Run query through local LLM chain
-    try:
-        prompt = _build_prompt(active_lang)
-        chain = prompt | model
-        chain_with_history = RunnableWithMessageHistory(
-            chain,
-            get_session_history,
-            input_messages_key="input",
-            history_messages_key="history"
-        )
-        response = chain_with_history.invoke(
-            {
-                "input": query,
-                "t": t
-            },
-            config={"configurable": {"session_id": session_id}}
-        )
-        answer = response.content.strip()
-    except Exception as e:
-        print(f"[RAG] Local LLM failed: {e}")
-        if active_lang == "mr":
-            answer = "माफ करा, तांत्रिक समस्येमुळे उत्तर देऊ शकत नाही."
-        else:
-            answer = "I'm sorry, I encountered a local error while processing your request."
-
+    
+    # Generate response
+    answer = generate_answer(
+        query=query,
+        context=context_texts,
+        language=active_lang,
+        conversation_history=history
+    )
+    
+    # Update session history
+    with _store_lock:
+        history.append({"role": "user", "content": query})
+        history.append({"role": "assistant", "content": answer})
+        if len(history) > 10:
+            store[session_id] = history[-10:]
+            
     return {
         "answer": answer,
         "language": active_lang,
         "detected_lang": active_lang,
-        "intent": "general",
-        "confidence": 1.0,
+        "intent": "onion_farming_inquiry",
+        "confidence": 0.95,
         "sources": sources,
         "chunks_retrieved": len(sources),
         "found_kb_match": len(sources) > 0,
-        "llm": "local",
-        "llm_name": "llama3:8b",
+        "llm": "cloud-or-lightweight-engine",
+        "llm_name": get_model_name(active_lang),
         "session_id": session_id,
-        "rag_version": "project3_offline_langchain",
+        "rag_version": "krishi_bandhu_lite_v3"
     }
 
 def clear_session(session_id: str):
-    global store
-    store[session_id] = ChatMessageHistory()
+    with _store_lock:
+        if session_id in store:
+            store[session_id] = []

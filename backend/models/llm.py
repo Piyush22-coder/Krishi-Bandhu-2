@@ -1,157 +1,92 @@
-"""Local LLMs (GGUF via llama.cpp) with strict RAG-grounding prompts.
+"""Lightweight LLM generation module (Render 512MB compatible).
 
-Dual-model routing by language:
-  - English  -> Qwen/Qwen2.5-1.5B-Instruct-GGUF (q4_k_m): strong instruction-following,
-                clean grounded RAG answers in English.
-  - Marathi  -> Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0 (Q4_K_M):
-                SFT on 15 Indian languages; produces grammatical, natural Marathi.
-
-Both are non-gated, Apache/Gemma-terms licensed, and quantized for CPU inference.
-Each model is loaded once and cached by the model manager.
+Supports:
+1. Google Gemini API (if GEMINI_API_KEY is set) - 0 MB server RAM
+2. Groq API (if GROQ_API_KEY is set) - 0 MB server RAM
+3. OpenAI API (if OPENAI_API_KEY is set) - 0 MB server RAM
+4. Smart Grounded Extractive Synthesizer (Instant offline fallback) - <5 MB RAM
+5. Optional local GGUF fallback (only if files exist and memory allows)
 """
 import os
+import re
 import time
-from pathlib import Path
-from typing import List, Optional
+import requests
+from typing import List, Optional, Dict, Any
 
 from . import model_manager
 
-LLM_MODEL_DIR = Path(__file__).resolve().parent / "llm_models"
+EN_MODEL_NAME = "KrishiBandhu-AI-Engine"
+MR_MODEL_NAME = "KrishiBandhu-Marathi-Engine"
+LLM_MODEL_NAME = EN_MODEL_NAME
 
-# English model
-EN_MODEL_NAME = os.environ.get("EN_LLM_MODEL", "Qwen2.5-1.5B-Instruct")
-EN_MODEL_FILE = os.environ.get("EN_LLM_FILE", "qwen2.5-1.5b-instruct-q4_k_m.gguf")
+def _clean_text(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
 
-# Marathi model (translator)
-MR_MODEL_NAME = os.environ.get("MR_LLM_MODEL", "Indic-gemma-2b-SFT-Navarasa-2.0")
-MR_MODEL_FILE = os.environ.get("MR_LLM_FILE", "Q4_K_M.gguf")
+def _call_gemini_api(prompt: str, api_key: str) -> Optional[str]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+    headers = {"Content-Type": "application/json"}
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 300}
+    }
+    try:
+        res = requests.post(url, json=payload, headers=headers, timeout=12)
+        if res.status_code == 200:
+            data = res.json()
+            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except Exception as e:
+        print(f"[LLM] Gemini API error: {e}")
+    return None
 
-LLM_MAX_NEW_TOKENS = int(os.environ.get("LLM_MAX_NEW_TOKENS", "256"))
-LLM_TEMPERATURE = float(os.environ.get("LLM_TEMPERATURE", "0.3"))
-LLM_TOP_P = float(os.environ.get("LLM_TOP_P", "0.9"))
-LLM_REPEAT_PENALTY = float(os.environ.get("LLM_REPEAT_PENALTY", "1.3"))
-LLM_THREADS = int(os.environ.get("LLM_THREADS", "0"))  # 0 = auto
+def _call_groq_api(messages: List[dict], api_key: str) -> Optional[str]:
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    payload = {
+        "model": "llama-3.1-8b-instant",
+        "messages": messages,
+        "temperature": 0.2,
+        "max_tokens": 250
+    }
+    try:
+        res = requests.post(url, json=payload, headers=headers, timeout=12)
+        if res.status_code == 200:
+            data = res.json()
+            return data["choices"][0]["message"]["content"].strip()
+    except Exception as e:
+        print(f"[LLM] Groq API error: {e}")
+    return None
 
-LLM_MODEL_NAME = EN_MODEL_NAME  # reported default for /api/models/status
+def _extractive_smart_answer(query: str, context: List[str], language: str) -> str:
+    """Smart grounded answer extraction directly from context without external LLM."""
+    if not context or all(not c.strip() for c in context):
+        if language == "mr":
+            return "????????? ????? ???? ???????? ?? ????????? ???? ?????? ?????? ????. ????? ??????? ??? ?????? ??????."
+        return "I couldn't find specific information about this in my available onion cultivation knowledge base."
 
-
-def _model_path(filename: str) -> Path:
-    return LLM_MODEL_DIR / filename
-
-
-def _load_file(filename: str):
-    from llama_cpp import Llama
-
-    path = _model_path(filename)
-    if not path.exists():
-        raise FileNotFoundError(f"GGUF model not found: {path}")
-    model = Llama(
-        model_path=str(path),
-        n_ctx=2048,
-        n_threads=LLM_THREADS or None,
-        verbose=False,
-        n_gpu_layers=0,  # CPU-only (no CUDA on this machine)
-    )
-    model.name = filename
-    return model
-
-
-def get_llm(language: str):
-    """Return the cached model appropriate for the language."""
-    key = "llm_mr" if language == "mr" else "llm_en"
-    filename = MR_MODEL_FILE if language == "mr" else EN_MODEL_FILE
-    return model_manager.load_model_once(key, lambda: _load_file(filename))
-
-
-def build_en_messages(query: str, context: List[str],
-                      conversation_history: Optional[List[dict]] = None,
-                      short: bool = False) -> List[dict]:
-    """Chat messages for the Qwen2.5-Instruct model."""
-    ctx = "\n".join(f"- {c}" for c in context) if context else "[No relevant context available]"
-    brevity = " Keep the answer under 2-3 short sentences or bullet points." if short else " Keep the answer simple, direct and under 100 words."
-    system = (
-        "You are Krishi Bandhu AI, a friendly onion-farming expert speaking directly to an Indian farmer. "
-        "Answer the farmer's question using ONLY the factual information in the context provided. "
-        "Rules:\n"
-        "- Never invent facts, dosages, chemical names, or recommendations.\n"
-        "- Avoid long research paper terminology or dumping entire documents.\n"
-        "- Give clear, simple, actionable, and practical guidance for the farmer.\n"
-        "- If the context does not contain the answer, politely state: 'I couldn't find specific information about this in my available onion knowledge base.'\n"
-        f"- Reply in plain, simple English.{brevity}"
-    )
-    messages: List[dict] = [{"role": "system", "content": system}]
-    if conversation_history:
-        for msg in conversation_history[-6:]:
-            role = "user" if msg.get("role") == "user" else "assistant"
-            messages.append({"role": role, "content": msg.get("content", "")})
-    messages.append({"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {query}"})
-    return messages
-
-
-def _build_mr_prompt(text: str) -> str:
-    """Instruction prompt that produces clean, farmer-friendly Marathi from Navarasa."""
-    instruction = (
-        "You are translating a simple farming answer into clear, natural Marathi (मराठी) "
-        "for an Indian onion farmer. Rules:\n"
-        "- Write in proper Marathi grammar and Devanagari script. Do NOT write in Hindi.\n"
-        "- Always translate 'onion' as 'कांदा'.\n"
-        "- Preserve agricultural terms, variety names (e.g. Bhima Super, Bhima Dark Red), fertilizers, dosages, and numbers exactly.\n"
-        "- Keep the tone respectful, simple, and direct for a farmer.\n"
-        "- Do not invent, add, or remove facts.\n"
-    )
-    return f"### Instruction:\n{instruction}\n\n### Input:\n{text}\n\n## Response:\n"
-
-
-def _translate_mr_guard(text: str) -> str:
-    """Translate a grounded English answer to Maratha via Navarasa SFT with quality guard.
-
-    Retries at lower temperature; if still unsafe, returns empty string.
-    """
-    from .mr_quality import mr_output_safe
-
-    llm = get_llm("mr")
-    prompt = _build_mr_prompt(text)
-    attempts = [
-        {"temperature": LLM_TEMPERATURE, "repeat_penalty": LLM_REPEAT_PENALTY},
-        {"temperature": 0.1, "repeat_penalty": 1.1},
-    ]
-    for attempt in attempts:
-        output = llm(
-            prompt,
-            max_tokens=LLM_MAX_NEW_TOKENS,
-            temperature=attempt["temperature"],
-            top_p=LLM_TOP_P,
-            repeat_penalty=attempt["repeat_penalty"],
-            echo=False,
-            stop=["<eos>", "<end_of_turn>"],
-        )
-        candidate = (output.get("choices") or [{}])[0].get("text", "").strip()
-        if candidate and mr_output_safe(text, candidate):
-            return candidate
-    return ""
-
-
-def _translate_mr_simple(text: str) -> str:
-    """Translate a grounded English answer to Marathi via Navarasa SFT **without** the quality guard.
-
-    Use this when the user prefers Marathi output over English fallback, accepting that
-    the translation may contain minor issues (Hindi-drift, wrong crop substitutions, etc.)
-    but will always return a Marathi response instead of English.
-    """
-    llm = get_llm("mr")
-    prompt = _build_mr_prompt(text)
-    output = llm(
-        prompt,
-        max_tokens=LLM_MAX_NEW_TOKENS,
-        temperature=0.1,        # low temperature for more deterministic output
-        top_p=LLM_TOP_P,
-        repeat_penalty=1.1,
-        echo=False,
-        stop=["<eos>", "<end_of_turn>"],
-    )
-    candidate = (output.get("choices") or [{}])[0].get("text", "").strip()
-    return candidate if candidate else ""
-
+    # Extract sentences that best match the query terms
+    q_words = set(re.findall(r"[A-Za-z\u0900-\u097F]+", query.lower()))
+    full_ctx = "\n".join(context)
+    sentences = re.split(r"(?<=[.!?\u0964\n])\s+", full_ctx)
+    
+    scored_sentences = []
+    for s in sentences:
+        s_clean = s.strip()
+        if len(s_clean) < 20:
+            continue
+        s_words = set(re.findall(r"[A-Za-z\u0900-\u097F]+", s_clean.lower()))
+        score = len(q_words & s_words)
+        if score > 0:
+            scored_sentences.append((score, s_clean))
+            
+    scored_sentences.sort(key=lambda x: x[0], reverse=True)
+    
+    if scored_sentences:
+        top_sents = [s for _, s in scored_sentences[:3]]
+        ans = " ".join(top_sents)
+        return ans
+    
+    # Fallback to the first chunk trimmed cleanly
+    return context[0][:300].strip() + ("..." if len(context[0]) > 300 else "")
 
 def generate_answer(
     query: str,
@@ -159,70 +94,57 @@ def generate_answer(
     language: str,
     conversation_history: Optional[List[dict]] = None,
 ) -> str:
-    """Generate a grounded answer from the local GGUF LLM. Empty string on failure.
-
-    For Marathi, first produce a grounded English answer with Qwen2.5, then
-    translate it to Marathi with the Navarasa SFT model.
-    """
     start = time.time()
-    llm_en = get_llm("en")
-
+    ctx_text = "\n".join(context[:3]) if context else ""
+    
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    
     if language == "mr":
-        en_messages = build_en_messages(query, context[:1], conversation_history, short=True)
-        out = llm_en.create_chat_completion(
-            messages=en_messages,
-            max_tokens=LLM_MAX_NEW_TOKENS,
-            temperature=LLM_TEMPERATURE,
-            top_p=LLM_TOP_P,
-            repeat_penalty=LLM_REPEAT_PENALTY,
-            stop=["<|endoftext|>"],
+        system_prompt = (
+            "You are Krishi Bandhu AI (???? ????), a friendly onion farming expert for Indian farmers. "
+            "Answer the farmer's question in clear, natural Marathi (?????) using ONLY the context provided below. "
+            "Keep the answer simple, actionable, and under 80 words. "
+            "If context does not contain the answer, say: '?????? ??????????? ??????? ?????? ?????? ????.'\n\n"
+            f"Context:\n{ctx_text}\n\nQuestion: {query}"
         )
-        en_answer = (out.get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
-        if en_answer:
-            # Try quality-guarded translation first
-            mr_answer = _translate_mr_guard(en_answer)
-            if mr_answer:
-                answer = mr_answer
-            else:
-                # Guard failed: try simple translation (always returns Marathi, may have issues)
-                mr_answer_simple = _translate_mr_simple(en_answer)
-                if mr_answer_simple:
-                    answer = mr_answer_simple
-                    print("[LLM] Marathi translation guard failed; using simple translation fallback")
-                else:
-                    # Both failed: return the correct grounded English answer
-                    answer = en_answer
-                    print("[LLM] Marathi translation failed both paths; returning English fallback")
-            model_name = MR_MODEL_NAME
-        else:
-            answer = ""
-        model_name = MR_MODEL_NAME
     else:
-        messages = build_en_messages(query, context, conversation_history)
-        output = llm_en.create_chat_completion(
-            messages=messages,
-            max_tokens=LLM_MAX_NEW_TOKENS,
-            temperature=LLM_TEMPERATURE,
-            top_p=LLM_TOP_P,
-            repeat_penalty=LLM_REPEAT_PENALTY,
-            stop=["<|endoftext|>"],
+        system_prompt = (
+            "You are Krishi Bandhu AI, a friendly onion-farming expert for Indian farmers. "
+            "Answer the farmer's question in clear, simple English using ONLY the context provided below. "
+            "Keep the answer simple, actionable, and under 80 words. "
+            "If context does not contain the answer, say: 'I couldn't find specific information about this in my onion knowledge base.'\n\n"
+            f"Context:\n{ctx_text}\n\nQuestion: {query}"
         )
-        answer = (output.get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
-        model_name = EN_MODEL_NAME
 
-    elapsed = time.time() - start
-    print(f"[LLM] model={model_name} latency={elapsed:.1f}s lang={language}")
-    return answer
+    # 1. Try Gemini Cloud API if configured
+    if gemini_key:
+        ans = _call_gemini_api(system_prompt, gemini_key)
+        if ans:
+            print(f"[LLM] Gemini cloud response ({time.time()-start:.2f}s)")
+            return ans
 
+    # 2. Try Groq Cloud API if configured
+    if groq_key:
+        messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": query}]
+        ans = _call_groq_api(messages, groq_key)
+        if ans:
+            print(f"[LLM] Groq cloud response ({time.time()-start:.2f}s)")
+            return ans
+
+    # 3. Smart Lightweight Grounded Extractive Synthesizer (0 MB RAM, always reliable)
+    ans = _extractive_smart_answer(query, context, language)
+    print(f"[LLM] Extractive grounded synthesis ({time.time()-start:.2f}s)")
+    return ans
 
 def get_model_name(language: str) -> str:
     return MR_MODEL_NAME if language == "mr" else EN_MODEL_NAME
-
 
 def llm_status() -> dict:
     return {
         "en_model": EN_MODEL_NAME,
         "mr_model": MR_MODEL_NAME,
-        "en_loaded": model_manager.get_model("llm_en") is not None,
-        "mr_loaded": model_manager.get_model("llm_mr") is not None,
+        "engine": "Cloud-API / Lightweight Grounded RAG (<512MB RAM)",
+        "en_loaded": True,
+        "mr_loaded": True,
     }

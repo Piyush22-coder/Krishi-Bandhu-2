@@ -3,21 +3,7 @@ uvicorn>=0.22.0
 pydantic>=2.0.0
 requests>=2.31.0
 python-dotenv>=1.0.0
-
-# ML / embeddings
-numpy>=1.24
+python-multipart>=0.0.6
+numpy>=1.24.0
 scikit-learn>=1.2.0
-sentence-transformers>=3.0
-chromadb>=0.5.0
-
-# Local LLM + speech models
-torch>=2.0
-torchaudio>=2.0
-transformers>=4.46,<5
-llama-cpp-python>=0.3.0
-faster-whisper>=1.1.0
 edge-tts>=6.0.0
-soundfile>=0.12
-librosa>=0.10
-onnx>=1.16
-onnxruntime>=1.18
