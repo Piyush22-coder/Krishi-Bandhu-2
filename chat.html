@@ -272,6 +272,12 @@
                     </div>
 
                     <div class="flex items-center gap-2">
+                        <!-- Backend Status Pill -->
+                        <div id="backend-status-pill" onclick="openSettingsModal()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-on-primary-container/10 border border-on-primary-container/20 text-on-primary-container text-[11px] font-semibold cursor-pointer hover:bg-on-primary-container/20 transition-all" title="Click to view & configure backend API server">
+                            <span id="backend-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="backend-status-text">Cloud AI Connected</span>
+                        </div>
+
                         <!-- Language Selector Dropdown (Auto / English / Marathi) -->
                         <div class="flex items-center gap-1 bg-on-primary-container/10 px-2 py-1 rounded-lg border border-on-primary-container/20">
                             <span class="material-symbols-outlined text-sm text-on-primary-container/80">translate</span>
@@ -409,6 +415,38 @@
                 <span data-en="Onion AI Settings" data-mr="कांदा एआय सेटिंग्ज">Onion AI Settings</span>
             </div>
             <div class="space-y-4">
+                <!-- Backend API Configuration -->
+                <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-on-surface flex items-center gap-1">
+                            <span class="material-symbols-outlined text-sm text-primary">dns</span>
+                            <span data-en="Backend API Server" data-mr="बॅकएंड सर्व्हर">Backend API Server</span>
+                        </label>
+                        <span id="backend-modal-status" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Checking...</span>
+                        </span>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="setting-backend-url" class="flex-1 bg-surface border border-outline-variant/40 rounded-lg px-2.5 py-1.5 text-xs text-on-surface focus:outline-none focus:ring-1 focus:ring-primary font-mono" placeholder="https://krishi-bandhu-2-68wy.onrender.com">
+                        <button onclick="saveCustomBackendUrl()" class="bg-primary text-on-primary px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-primary-container transition-all">
+                            <span data-en="Save" data-mr="जतन करा">Save</span>
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center text-[11px] text-on-surface-variant pt-0.5">
+                        <button onclick="testCurrentBackend()" class="text-primary hover:underline font-bold flex items-center gap-0.5">
+                            <span class="material-symbols-outlined text-xs">sync</span>
+                            <span data-en="Test Connection" data-mr="कनेक्शन तपासा">Test Connection</span>
+                        </button>
+                        <button onclick="resetDefaultBackendUrl()" class="text-on-surface-variant hover:text-on-surface hover:underline">
+                            <span data-en="Reset Default" data-mr="मूळ रीसेट करा">Reset Default</span>
+                        </button>
+                    </div>
+                    <p id="backend-diag-msg" class="text-[10px] text-on-surface-variant/80 border-t border-outline-variant/20 pt-1">
+                        Default: Render Cloud Backend (https://krishi-bandhu-2-68wy.onrender.com)
+                    </p>
+                </div>
+
                 <div>
                     <button onclick="clearChatMemory()" class="w-full bg-error/10 text-error hover:bg-error/20 py-2.5 rounded-xl font-label-md text-xs font-bold transition-colors flex items-center justify-center gap-1.5 border border-error/20">
                         <span class="material-symbols-outlined text-sm">delete_sweep</span>
@@ -426,14 +464,139 @@
     <script src="js/ml-engine.js"></script>
 
     <script>
-        const BACKEND_URL = "http://localhost:8002/api/chat";
-        const STT_URL = "http://localhost:8002/api/stt";
-        const TTS_URL = "http://localhost:8002/api/tts";
+        const DEFAULT_PROD_BACKEND = "https://krishi-bandhu-2-68wy.onrender.com";
+        const DEFAULT_LOCAL_BACKEND = "http://localhost:8002";
+
+        function getBackendBaseUrl() {
+            try {
+                const saved = localStorage.getItem('krishi_backend_url');
+                if (saved && saved.trim()) {
+                    return saved.trim().replace(/\/+$/, '');
+                }
+            } catch (e) {}
+
+            if (typeof window !== 'undefined' && window.location) {
+                const host = window.location.hostname;
+                if ((host === 'localhost' || host === '127.0.0.1') && window.location.port !== '') {
+                    return DEFAULT_LOCAL_BACKEND;
+                }
+            }
+            return DEFAULT_PROD_BACKEND;
+        }
+
+        function getChatUrl() { return getBackendBaseUrl() + "/api/chat"; }
+        function getSttUrl() { return getBackendBaseUrl() + "/api/stt"; }
+        function getTtsUrl() { return getBackendBaseUrl() + "/api/tts"; }
+        function getClearHistoryUrl() { return getBackendBaseUrl() + "/api/clear-history"; }
+        function getHealthUrl() { return getBackendBaseUrl() + "/health"; }
+
         let enableTts = true;
         let sessionId = "session_" + Math.random().toString(36).substring(2, 9);
+        let backendIsOnline = false;
 
         function getLang() {
             return localStorage.getItem('lang') || 'en';
+        }
+
+        function updateBackendStatusUI(status, label, detail) {
+            const headerPill = document.getElementById('backend-status-pill');
+            const headerDot = document.getElementById('backend-status-dot');
+            const headerText = document.getElementById('backend-status-text');
+            const modalStatus = document.getElementById('backend-modal-status');
+            const diagMsg = document.getElementById('backend-diag-msg');
+
+            if (headerPill) headerPill.classList.remove('hidden');
+
+            if (status === 'online') {
+                backendIsOnline = true;
+                if (headerDot) headerDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                if (headerText) headerText.textContent = label || "Cloud AI Online";
+                if (modalStatus) {
+                    modalStatus.className = "text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1";
+                    modalStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span>Online (${detail || 'Connected'})</span>`;
+                }
+            } else if (status === 'waking') {
+                backendIsOnline = false;
+                if (headerDot) headerDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
+                if (headerText) headerText.textContent = label || "Waking Server...";
+                if (modalStatus) {
+                    modalStatus.className = "text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1";
+                    modalStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> <span>Waking up (Render cold-start)...</span>`;
+                }
+            } else {
+                backendIsOnline = false;
+                if (headerDot) headerDot.className = "w-2 h-2 rounded-full bg-sky-400";
+                if (headerText) headerText.textContent = label || "Offline RAG Ready";
+                if (modalStatus) {
+                    modalStatus.className = "text-[11px] font-bold text-sky-600 dark:text-sky-400 flex items-center gap-1";
+                    modalStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500"></span> <span>Local Fallback Ready</span>`;
+                }
+            }
+
+            if (diagMsg && detail) {
+                diagMsg.textContent = `${getBackendBaseUrl()} • ${detail}`;
+            }
+        }
+
+        async function checkBackendHealth(interactive = false) {
+            const baseUrl = getBackendBaseUrl();
+            const start = performance.now();
+            updateBackendStatusUI('waking', 'Checking AI Server...', 'Connecting...');
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), interactive ? 12000 : 8000);
+
+            try {
+                const res = await fetch(baseUrl + "/", {
+                    method: 'GET',
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                const latency = Math.round(performance.now() - start);
+                if (res.ok) {
+                    updateBackendStatusUI('online', 'Cloud AI Online', `${latency}ms`);
+                    if (interactive) {
+                        alert(getLang() === 'mr' ? `बॅकएंड सर्व्हर ऑनलाइन आहे (${latency}ms)!` : `Backend server is online (${latency}ms)!`);
+                    }
+                    return true;
+                } else {
+                    updateBackendStatusUI('offline', 'Local RAG Ready', `HTTP ${res.status}`);
+                    return false;
+                }
+            } catch (err) {
+                clearTimeout(timeoutId);
+                const isAbort = err.name === 'AbortError';
+                const msg = isAbort ? 'Cold start or slow network' : 'Unreachable';
+                updateBackendStatusUI('offline', 'Offline RAG Ready', msg);
+                if (interactive) {
+                    alert(getLang() === 'mr' 
+                        ? `बॅकएंड सर्व्हरशी थेट संपर्क झाला नाही. स्थानिक नॉलेज बेस (RAG) आपोआप उत्तरे देईल.`
+                        : `Could not reach backend directly. Local Knowledge Base (RAG) fallback will automatically answer.`);
+                }
+                return false;
+            }
+        }
+
+        function saveCustomBackendUrl() {
+            const input = document.getElementById('setting-backend-url');
+            if (!input) return;
+            const val = input.value.trim().replace(/\/+$/, '');
+            if (val) {
+                localStorage.setItem('krishi_backend_url', val);
+                checkBackendHealth(true);
+            }
+        }
+
+        function resetDefaultBackendUrl() {
+            localStorage.removeItem('krishi_backend_url');
+            const input = document.getElementById('setting-backend-url');
+            if (input) input.value = DEFAULT_PROD_BACKEND;
+            checkBackendHealth(true);
+        }
+
+        function testCurrentBackend() {
+            checkBackendHealth(true);
         }
 
         function toggleTts() {
@@ -461,13 +624,12 @@
             const cleanText = text.replace(/[*_#`~]/g, '').trim();
             if (!cleanText) return;
 
-            // Try browser speechSynthesis first
+            // Try browser speechSynthesis first (natively supported in all modern browsers)
             if ('speechSynthesis' in window) {
                 const utterance = new SpeechSynthesisUtterance(cleanText);
                 const lang = getLang() === 'mr' ? 'mr-IN' : 'en-US';
                 utterance.lang = lang;
 
-                // Try to find Marathi voice, fall back to English
                 const voices = window.speechSynthesis.getVoices();
                 const mrVoice = voices.find(v => v.lang === 'mr-IN' || v.name.toLowerCase().includes('marathi'));
                 utterance.voice = mrVoice || voices.find(v => v.lang === 'en-US');
@@ -479,8 +641,8 @@
                 return;
             }
 
-            // Fallback: use backend TTS
-            fetch(TTS_URL, {
+            // Fallback: use backend TTS if available
+            fetch(getTtsUrl(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ text: cleanText, language: getLang() })
@@ -519,7 +681,7 @@
             saveChatState();
         }
 
-        function appendAssistantMessage(answer, intent, sources, lang, speakOutLoud = false) {
+        function appendAssistantMessage(answer, intent, sources, lang, speakOutLoud = false, engineSource = "") {
             const container = document.getElementById('chat-messages');
             if (!container) return;
 
@@ -550,7 +712,13 @@
                 `;
             }
 
-            let intentBadge = intent ? `<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-md text-[10px] uppercase font-bold tracking-wider">${escapeHtml(intent)}</span>` : '';
+            let badgeElements = [];
+            if (intent) {
+                badgeElements.push(`<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-md text-[10px] uppercase font-bold tracking-wider">${escapeHtml(intent)}</span>`);
+            }
+            if (engineSource) {
+                badgeElements.push(`<span class="bg-primary/10 text-primary px-2 py-0.5 rounded-md text-[10px] font-semibold">${escapeHtml(engineSource)}</span>`);
+            }
 
             msgDiv.innerHTML = `
                 <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md">
@@ -562,7 +730,9 @@
                             <span class="material-symbols-outlined text-sm">eco</span>
                             Krishi Bandhu AI
                         </span>
-                        ${intentBadge}
+                        <div class="flex items-center gap-1">
+                            ${badgeElements.join('')}
+                        </div>
                     </div>
                     <div class="font-body-md text-sm leading-relaxed whitespace-pre-wrap">
                         ${formattedAnswer}
@@ -632,40 +802,89 @@
             if (loadingEl) loadingEl.classList.remove('hidden');
             if (sendBtn) sendBtn.disabled = true;
 
+            // Timer to give feedback if server is waking up from free-tier sleep
+            const coldStartNoticeTimer = setTimeout(() => {
+                if (loadingEl && !loadingEl.classList.contains('hidden')) {
+                    const noticeText = loadingEl.querySelector('span:last-child');
+                    if (noticeText) {
+                        noticeText.textContent = getLang() === 'mr'
+                            ? "क्लाउड सर्व्हर सुरू होत आहे (Render cold start)... कृपया थोडी वाट पहा."
+                            : "Waking up cloud server (Render free-tier cold start)... please wait a moment.";
+                    }
+                }
+            }, 3500);
+
+            const controller = new AbortController();
+            const fetchTimeout = setTimeout(() => controller.abort(), 40000);
+
             try {
-                const response = await fetch(BACKEND_URL, {
+                const response = await fetch(getChatUrl(), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
                     body: JSON.stringify({
                         message: message,
                         language: selectedLang,
                         session_id: sessionId
                     })
                 });
+                clearTimeout(fetchTimeout);
+                clearTimeout(coldStartNoticeTimer);
 
                 if (!response.ok) {
                     throw new Error(`Server status ${response.status}`);
                 }
 
                 const data = await response.json();
+                updateBackendStatusUI('online', 'Cloud AI Online', 'Active');
 
                 appendAssistantMessage(
                     data.answer || "I could not retrieve an answer.",
                     data.intent || "general",
                     data.sources || [],
                     data.language || selectedLang,
-                    isVoiceInput
+                    isVoiceInput,
+                    "Live RAG"
                 );
 
             } catch (err) {
-                console.error("RAG Backend Error:", err);
+                clearTimeout(fetchTimeout);
+                clearTimeout(coldStartNoticeTimer);
+                console.warn("Backend API not reachable, activating client-side RAG engine fallback:", err);
+
+                // Graceful client-side fallback using RAGEngine
+                if (window.RAGEngine) {
+                    try {
+                        const targetLang = selectedLang === 'auto' ? getLang() : selectedLang;
+                        const ragResult = await window.RAGEngine.processQuery(message, targetLang);
+                        
+                        appendAssistantMessage(
+                            ragResult.answer,
+                            ragResult.topCategory || "Agricultural Knowledge Base",
+                            (ragResult.sourcesFound > 0 ? [{ title: ragResult.topCategory || 'Knowledge Base', score: 0.95 }] : []),
+                            targetLang,
+                            isVoiceInput,
+                            "Local RAG Fallback"
+                        );
+                        return;
+                    } catch (ragErr) {
+                        console.error("Local RAG Fallback error:", ragErr);
+                    }
+                }
+
                 appendErrorMessage(
                     getLang() === 'mr'
-                    ? "सर्व्हरशी संपर्क होऊ शकला नाही. कृपया बॅकएंड सर्व्हर सुरू असल्याची खात्री करा."
-                    : "Could not reach the backend server. Please make sure the backend server is running."
+                    ? "सर्व्हरशी संपर्क होऊ शकला नाही. कृपया बॅकएंड सर्व्हर सुरू असल्याची खात्री करा किंवा सेटिंग्जमध्ये तपासा."
+                    : "Could not reach the backend server. Please verify the backend URL in Settings or check internet connectivity."
                 );
             } finally {
-                if (loadingEl) loadingEl.classList.add('hidden');
+                if (loadingEl) {
+                    loadingEl.classList.add('hidden');
+                    const noticeText = loadingEl.querySelector('span:last-child');
+                    if (noticeText) {
+                        noticeText.textContent = getLang() === 'mr' ? "विचार करत आहे..." : "Thinking & retrieving verified knowledge...";
+                    }
+                }
                 if (sendBtn) sendBtn.disabled = false;
             }
         }
@@ -778,16 +997,20 @@
 
         function openSettingsModal() {
             const modal = document.getElementById('settings-modal');
+            const input = document.getElementById('setting-backend-url');
+            if (input) input.value = getBackendBaseUrl();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            checkBackendHealth();
         }
         function closeSettingsModal() {
             const modal = document.getElementById('settings-modal');
             modal.classList.remove('flex');
             modal.classList.add('hidden');
         }
+
         function clearChatMemory() {
-            fetch(BACKEND_URL.replace('/api/chat', '/api/clear-history'), {
+            fetch(getClearHistoryUrl(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ session_id: sessionId })
@@ -914,6 +1137,9 @@
             if (window.RAGEngine) {
                 window.RAGEngine.initialize();
             }
+
+            // Warm up / ping backend connection
+            checkBackendHealth(false);
 
             document.querySelectorAll('.lang-switch').forEach(btn => {
                 btn.addEventListener('click', toggleLanguage);

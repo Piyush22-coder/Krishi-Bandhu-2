@@ -27,16 +27,17 @@ app = FastAPI(
     version="3.0.0"
 )
 
-# CORS: in production set ALLOWED_ORIGINS to the explicit frontend origin(s).
-# Default to "*" only for local development (single-machine LAN usage).
+# CORS: allow Vercel frontend, local development, and configured origins.
 _allowed_origins_env = os.environ.get("ALLOWED_ORIGINS", "*").strip()
 _allowed_origins = [o.strip() for o in _allowed_origins_env.split(",") if o.strip()] or ["*"]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed_origins,
     allow_credentials=bool(_allowed_origins != ["*"]),
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 # ---------------- Request Models ----------------

@@ -33,7 +33,22 @@
     BM25_B: 0.75,
     TOP_K_CHUNKS: 5,
     MAX_HISTORY: 8,
-    BACKEND_API: "http://localhost:8002/api/chat"
+    DEFAULT_PROD_API: "https://krishi-bandhu-2-68wy.onrender.com/api/chat",
+    getBackendApi: function () {
+      if (typeof localStorage !== "undefined") {
+        const custom = localStorage.getItem("krishi_backend_url");
+        if (custom && custom.trim()) {
+          return custom.trim().replace(/\/+$/, "") + "/api/chat";
+        }
+      }
+      if (typeof window !== "undefined" && window.location) {
+        const host = window.location.hostname;
+        if ((host === "localhost" || host === "127.0.0.1") && window.location.port !== "") {
+          return "http://localhost:8002/api/chat";
+        }
+      }
+      return this.DEFAULT_PROD_API;
+    }
   };
 
   // ================================================================
@@ -327,7 +342,8 @@
    * Call the local backend /api/chat endpoint and return the generated text.
    */
   async function callBackend(query, lang) {
-    const response = await fetch(CONFIG.BACKEND_API, {
+    const apiEndpoint = CONFIG.getBackendApi();
+    const response = await fetch(apiEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(buildPayload(query, lang))
