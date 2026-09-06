@@ -946,8 +946,15 @@
                 const recognition = new SpeechRecognition();
                 window.recognitionInstance = recognition;
                 
-                const lang = getRecognitionLang();
-                recognition.lang = lang === 'mr' ? 'mr-IN' : 'en-IN';
+                // Get the exact language from the dropdown
+                const selectedLang = document.getElementById('chat-lang-select')?.value || 'auto';
+                let targetLang = selectedLang;
+                if (targetLang === 'auto') {
+                    targetLang = getLang(); // fallback to UI language
+                }
+
+                // If user selected Marathi, STRICTLY use mr-IN for Devanagari script
+                recognition.lang = (targetLang === 'mr') ? 'mr-IN' : 'en-US';
                 recognition.continuous = false;
                 recognition.interimResults = false;
 
@@ -971,14 +978,14 @@
                             handleChatSubmit(null, true);
                         }
                     } else {
-                        appendErrorMessage(getLang() === 'mr' ? "आवाज स्पष्ट नाही." : "Could not hear you clearly. Please try again.");
+                        appendErrorMessage(targetLang === 'mr' ? "आवाज स्पष्ट नाही." : "Could not hear you clearly. Please try again.");
                     }
                 };
 
                 recognition.onerror = (event) => {
                     console.error("Speech Recognition Error:", event.error);
                     if (event.error === 'not-allowed') {
-                        appendErrorMessage(getLang() === 'mr' 
+                        appendErrorMessage(targetLang === 'mr' 
                             ? "मायक्रोफोन वापरण्याची परवानगी नाकारली गेली." 
                             : "Microphone access denied.");
                     } else {
