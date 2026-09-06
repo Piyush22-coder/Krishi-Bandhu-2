@@ -14,11 +14,13 @@ def transcribe(audio_bytes: bytes, lang_hint: Optional[str] = None) -> Tuple[str
     url = "https://api.groq.com/openai/v1/audio/transcriptions"
     headers = {"Authorization": f"Bearer {api_key}"}
     files = {
-        "file": ("audio.wav", audio_bytes, "audio/wav")
+        "file": ("audio.webm", audio_bytes, "audio/webm")
     }
     data = {
         "model": "whisper-large-v3"
     }
+    if lang_hint and lang_hint in ["en", "mr"]:
+        data["language"] = lang_hint
     
     try:
         res = requests.post(url, headers=headers, files=files, data=data, timeout=15)

@@ -208,6 +208,7 @@ async def stt_endpoint(audio: UploadFile = File(...), lang: str = "auto"):
             or (len(header) > 2 and header[0] == 0xFF and (header[1] & 0xE0) == 0xE0)
             or header.startswith(b"OggS")
             or header.startswith(b"WebM")
+            or header.startswith(b"\x1a\x45\xdf\xa3")
         )
         if not is_audio:
             print("[STT] rejected non-audio upload")
