@@ -927,94 +927,78 @@
 
         async function startVoiceInput() {
             if (isListening) {
-                if (mediaRecorder && mediaRecorder.state === "recording") {
-                    mediaRecorder.stop();
+                if (window.recognitionInstance) {
+                    window.recognitionInstance.stop();
                 }
                 return;
             }
 
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRecognition) {
                 appendErrorMessage(getLang() === 'mr'
-                    ? "तुमच्या ब्राउझरमध्ये मायक्रोफोनची सुविधा उपलब्ध नाही. कृपया टाईप करा."
-                    : "Microphone is not supported in your browser. Please type your question.");
+                    ? "तुमच्या ब्राउझरमध्ये स्पीच रेकग्निशन उपलब्ध नाही. कृपया टाईप करा."
+                    : "Speech Recognition is not supported in this browser. Please type your question.");
                 return;
             }
 
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                mediaRecorder = new MediaRecorder(stream);
-                audioChunks = [];
-
-                mediaRecorder.ondataavailable = event => {
-                    if (event.data.size > 0) audioChunks.push(event.data);
-                };
+                const recognition = new SpeechRecognition();
+                window.recognitionInstance = recognition;
+                
+                const lang = getRecognitionLang();
+                recognition.lang = lang === 'mr' ? 'mr-IN' : 'en-IN';
+                recognition.continuous = false;
+                recognition.interimResults = false;
 
                 const micBtn = document.querySelector('[onclick="startVoiceInput()"]');
 
-                mediaRecorder.onstart = () => {
+                recognition.onstart = () => {
                     isListening = true;
                     toggleVoiceIndicator(true);
                     if (micBtn) {
                         micBtn.classList.remove('bg-surface', 'text-primary');
-                        micBtn.classList.add('bg-error', 'text-on-error');
-                        micBtn.classList.add('animate-pulse');
+                        micBtn.classList.add('bg-error', 'text-on-error', 'animate-pulse');
                     }
                 };
 
-                mediaRecorder.onstop = async () => {
+                recognition.onresult = (event) => {
+                    const text = event.results[0][0].transcript;
+                    if (text && text.trim()) {
+                        const inputEl = document.getElementById('chat-input');
+                        if (inputEl) {
+                            inputEl.value = text;
+                            handleChatSubmit(null, true);
+                        }
+                    } else {
+                        appendErrorMessage(getLang() === 'mr' ? "आवाज स्पष्ट नाही." : "Could not hear you clearly. Please try again.");
+                    }
+                };
+
+                recognition.onerror = (event) => {
+                    console.error("Speech Recognition Error:", event.error);
+                    if (event.error === 'not-allowed') {
+                        appendErrorMessage(getLang() === 'mr' 
+                            ? "मायक्रोफोन वापरण्याची परवानगी नाकारली गेली." 
+                            : "Microphone access denied.");
+                    } else {
+                        appendErrorMessage("Speech recognition error: " + event.error);
+                    }
+                };
+
+                recognition.onend = () => {
                     isListening = false;
                     toggleVoiceIndicator(false);
                     if (micBtn) {
                         micBtn.classList.add('bg-surface', 'text-primary');
                         micBtn.classList.remove('bg-error', 'text-on-error', 'animate-pulse');
                     }
-                    stream.getTracks().forEach(track => track.stop());
-
-                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-                    const formData = new FormData();
-                    formData.append('file', audioBlob, 'audio.webm');
-                    formData.append('language', getRecognitionLang());
-
-                    try {
-                        const loadingEl = document.getElementById('chat-loading');
-                        if (loadingEl) {
-                            loadingEl.classList.remove('hidden');
-                            const noticeText = loadingEl.querySelector('span:last-child');
-                            if (noticeText) noticeText.textContent = getLang() === 'mr' ? "आवाज प्रक्रिया करत आहे..." : "Transcribing voice...";
-                        }
-
-                        const response = await fetch(getBackendBaseUrl() + "/api/stt", {
-                            method: 'POST',
-                            body: formData
-                        });
-                        
-                        if (!response.ok) throw new Error("STT failed");
-                        const data = await response.json();
-                        
-                        if (data.text && data.text.trim()) {
-                            const inputEl = document.getElementById('chat-input');
-                            if (inputEl) {
-                                inputEl.value = data.text;
-                                handleChatSubmit(null, true);
-                            }
-                        } else {
-                            appendErrorMessage(getLang() === 'mr' ? "आवाज स्पष्ट नाही." : "Could not hear you clearly. Please try again.");
-                        }
-                    } catch (err) {
-                        console.error("STT Error:", err);
-                        appendErrorMessage("Error connecting to Voice API.");
-                    } finally {
-                        const loadingEl = document.getElementById('chat-loading');
-                        if (loadingEl) loadingEl.classList.add('hidden');
-                    }
                 };
 
-                mediaRecorder.start();
+                recognition.start();
             } catch (err) {
                 console.error("Mic error:", err);
-                appendErrorMessage(getLang() === 'mr'
-                    ? "मायक्रोफोन वापरण्याची परवानगी नाकारली गेली."
-                    : "Microphone access denied or not supported.");
+                appendErrorMessage("Failed to start Speech Recognition.");
             }
         }
 
