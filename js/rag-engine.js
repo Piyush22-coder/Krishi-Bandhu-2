@@ -43,6 +43,9 @@
       }
       if (typeof window !== "undefined" && window.location) {
         const host = window.location.hostname;
+        if (window.location.port === "8002" || host.includes("onrender")) {
+            return "/api/chat";
+        }
         if ((host === "localhost" || host === "127.0.0.1") && window.location.port !== "") {
           return "http://localhost:8002/api/chat";
         }

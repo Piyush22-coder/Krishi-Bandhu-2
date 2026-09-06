@@ -1,30 +1,36 @@
-"""Lightweight STT module with safe fallback."""
-import io
 import os
-import sys
-import time
+import requests
+import io
 from typing import Optional, Tuple
 
-from . import model_manager
+STT_MODEL_NAME = "groq-whisper-large-v3"
 
-STT_MODEL_NAME = "web-and-cloud-stt-lite"
-_MODEL_KEY = "stt"
+def transcribe(audio_bytes: bytes, lang_hint: Optional[str] = None) -> Tuple[str, str, float]:
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not api_key:
+        print("[STT] No GROQ_API_KEY provided.")
+        return "", lang_hint or "en", 0.0
 
-def transcribe(
-    audio_bytes: bytes,
-    lang_hint: Optional[str] = None,
-) -> Tuple[str, str, float]:
-    """Transcribe audio bytes safely without exceeding memory limits."""
-    # If whisper is available and requested
+    url = "https://api.groq.com/openai/v1/audio/transcriptions"
+    headers = {"Authorization": f"Bearer {api_key}"}
+    files = {
+        "file": ("audio.wav", audio_bytes, "audio/wav")
+    }
+    data = {
+        "model": "whisper-large-v3"
+    }
+    
     try:
-        if os.environ.get("ENABLE_LOCAL_WHISPER", "false").lower() == "true":
-            from faster_whisper import WhisperModel
-            model = WhisperModel("tiny", device="cpu", compute_type="int8")
-            # process...
+        res = requests.post(url, headers=headers, files=files, data=data, timeout=15)
+        if res.status_code == 200:
+            result = res.json()
+            text = result.get("text", "").strip()
+            return text, lang_hint or "en", 0.95
+        else:
+            print(f"[STT] Groq API error: {res.text}")
     except Exception as e:
-        print(f"[STT] Local whisper skipped: {e}")
-
-    # Default speech recognition fallback
+        print(f"[STT] Exception during transcription: {e}")
+        
     return "", lang_hint or "en", 0.0
 
 def stt_status() -> dict:

@@ -34,17 +34,17 @@ def _cache_path(text: str, lang: str) -> Path:
     import hashlib
 
     key = hashlib.sha256(f"{lang}:{text}".encode("utf-8")).hexdigest()[:24]
-    return TTS_CACHE_DIR / f"{key}.wav"
+    return TTS_CACHE_DIR / f"{key}.mp3"
 
 
-def _save_wav(audio_bytes: bytes, path: Path) -> bytes:
+def _save_mp3(audio_bytes: bytes, path: Path) -> bytes:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(audio_bytes)
     return audio_bytes
 
 
 def synthesize(text: str, language: str) -> Optional[bytes]:
-    """Synthesize `text` in `language`. Returns 24 kHz WAV bytes or None."""
+    """Synthesize `text` in `language`. Returns MP3 bytes or None."""
     lang = "mr" if language == "mr" else "en"
     cache = _cache_path(text, lang)
     if cache.exists():
@@ -53,8 +53,6 @@ def synthesize(text: str, language: str) -> Optional[bytes]:
     start = time.time()
     try:
         import edge_tts
-        import numpy as np
-        import soundfile as sf
 
         voice = _VOICES[lang]
 
@@ -71,19 +69,12 @@ def synthesize(text: str, language: str) -> Optional[bytes]:
             print("[TTS] empty synthesis output")
             return None
 
-        # edge-tts outputs MP3; convert to 24 kHz mono WAV for browser playback
-        audio, sr = sf.read(io.BytesIO(mp3_bytes), dtype="float32")
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-        buf = io.BytesIO()
-        sf.write(buf, audio, samplerate=sr, format="WAV")
-        wav = buf.getvalue()
     except Exception as e:
         print(f"[TTS] synthesis error: {e}")
         return None
 
     print(f"[TTS] lang={lang} voice={voice} latency={time.time() - start:.1f}s text='{text[:50]}'")
-    return _save_wav(wav, cache)
+    return _save_mp3(mp3_bytes, cache)
 
 
 def tts_status() -> dict:

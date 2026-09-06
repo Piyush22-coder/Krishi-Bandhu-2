@@ -144,7 +144,10 @@ class HybridRetriever:
     def semantic_search(self, query: str, top_k: int = 10) -> List[Dict[str, Any]]:
         self._ensure_ready()
         try:
-            return self._semantic_chroma(query, top_k)
+            res = self._semantic_chroma(query, top_k)
+            if not res and self._collection is False:
+                return self._semantic_local(query, top_k)
+            return res
         except Exception as e:
             print(f"[RAG] chroma semantic failed, using local: {e}")
             return self._semantic_local(query, top_k)

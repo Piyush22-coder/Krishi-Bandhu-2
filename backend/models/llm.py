@@ -42,7 +42,7 @@ def _call_groq_api(messages: List[dict], api_key: str) -> Optional[str]:
     url = "https://api.groq.com/openai/v1/chat/completions"
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     payload = {
-        "model": "llama-3.1-8b-instant",
+        "model": "qwen/qwen3.8-27b",
         "messages": messages,
         "temperature": 0.2,
         "max_tokens": 250
@@ -88,6 +88,29 @@ def _extractive_smart_answer(query: str, context: List[str], language: str) -> s
     # Fallback to the first chunk trimmed cleanly
     return context[0][:300].strip() + ("..." if len(context[0]) > 300 else "")
 
+def generate_search_query(query: str) -> str:
+    """Uses the LLM to extract optimized search keywords for the knowledge base."""
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not groq_key:
+        return query
+        
+    system_prompt = (
+        "You are an agricultural search assistant. Extract the 3-5 most important search keywords "
+        "from the user's onion farming question. Return ONLY the keywords separated by spaces. "
+        "Do not include quotes, explanations, or conversational text. "
+        "If the query is in Marathi, keep the keywords in Marathi."
+    )
+    messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": query}]
+    ans = _call_groq_api(messages, groq_key)
+    
+    if ans and len(ans) < 100:
+        try:
+            print(f"[LLM] Query rewritten: '{query}' -> '{ans}'".encode('utf-8', 'replace').decode('cp1252', 'ignore'))
+        except Exception:
+            pass
+        return ans
+    return query
+
 def generate_answer(
     query: str,
     context: List[str],
@@ -102,18 +125,18 @@ def generate_answer(
     
     if language == "mr":
         system_prompt = (
-            "You are Krishi Bandhu AI (???? ????), a friendly onion farming expert for Indian farmers. "
-            "Answer the farmer's question in clear, natural Marathi (?????) using ONLY the context provided below. "
-            "Keep the answer simple, actionable, and under 80 words. "
-            "If context does not contain the answer, say: '?????? ??????????? ??????? ?????? ?????? ????.'\n\n"
+            "You are Krishi Bandhu AI (कृषी बंधू), a friendly onion farming expert for Indian farmers. "
+            "Answer the farmer's question in clear, natural Marathi (मराठी). "
+            "Use the provided context if relevant, but use your general agricultural knowledge for basic questions. "
+            "Keep the answer simple, actionable, and under 80 words.\n\n"
             f"Context:\n{ctx_text}\n\nQuestion: {query}"
         )
     else:
         system_prompt = (
             "You are Krishi Bandhu AI, a friendly onion-farming expert for Indian farmers. "
-            "Answer the farmer's question in clear, simple English using ONLY the context provided below. "
-            "Keep the answer simple, actionable, and under 80 words. "
-            "If context does not contain the answer, say: 'I couldn't find specific information about this in my onion knowledge base.'\n\n"
+            "Answer the farmer's question in clear, simple English. "
+            "Use the provided context if it's relevant, but you can also use your general agricultural knowledge to answer basic questions like 'what is an onion'. "
+            "Keep the answer simple, actionable, and under 80 words.\n\n"
             f"Context:\n{ctx_text}\n\nQuestion: {query}"
         )
 

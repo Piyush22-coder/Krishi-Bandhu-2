@@ -1,3 +1,7 @@
+import sys
+if sys.stdout.encoding.lower() != 'utf-8':
+    sys.stdout.reconfigure(encoding='utf-8')
+
 import os
 from typing import Optional, List, Dict
 
@@ -249,8 +253,8 @@ def tts_endpoint(payload: dict):
 
     return Response(
         content=wav_bytes,
-        media_type="audio/wav",
-        headers={"Content-Disposition": 'inline; filename="speech.wav"'},
+        media_type="audio/mpeg",
+        headers={"Content-Disposition": 'inline; filename="speech.mp3"'},
     )
 
 if __name__ == "__main__":
